@@ -1,0 +1,370 @@
+{
+  "selected_method_from_cal_cv": "platt",
+  "cal_cv_summary": {
+    "uncalibrated": {
+      "cal_oof_brier": 0.0715,
+      "cal_oof_ece": 0.0507
+    },
+    "temperature": {
+      "cal_oof_brier": 0.0685,
+      "cal_oof_ece": 0.0548
+    },
+    "platt": {
+      "cal_oof_brier": 0.0646,
+      "cal_oof_ece": 0.03
+    },
+    "isotonic": {
+      "cal_oof_brier": 0.0673,
+      "cal_oof_ece": 0.033
+    }
+  },
+  "fitted_params": {
+    "temperature": 1.8838,
+    "platt_coef": 0.5552,
+    "platt_intercept": -0.8457,
+    "thr_ai_target_1pct_fpr_cal": 0.9769,
+    "thr_human_target_5pct_fnr_cal": 0.2907
+  },
+  "test_calibration_metrics": {
+    "uncalibrated": {
+      "test_brier": 0.0824,
+      "test_ece": 0.0648,
+      "test_auroc": 0.9632,
+      "reliability_diagram": [
+        {
+          "bin": "0.0-0.1",
+          "count": 421,
+          "mean_pred": 0.0204,
+          "frac_pos": 0.0546
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 44,
+          "mean_pred": 0.1473,
+          "frac_pos": 0.1818
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 16,
+          "mean_pred": 0.2333,
+          "frac_pos": 0.125
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 15,
+          "mean_pred": 0.3466,
+          "frac_pos": 0.1333
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 16,
+          "mean_pred": 0.4396,
+          "frac_pos": 0.375
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 13,
+          "mean_pred": 0.5488,
+          "frac_pos": 0.4615
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 15,
+          "mean_pred": 0.6448,
+          "frac_pos": 0.4667
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 20,
+          "mean_pred": 0.7477,
+          "frac_pos": 0.6
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 26,
+          "mean_pred": 0.8566,
+          "frac_pos": 0.5385
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 703,
+          "mean_pred": 0.9951,
+          "frac_pos": 0.9289
+        }
+      ]
+    },
+    "temperature": {
+      "test_brier": 0.0779,
+      "test_ece": 0.0535,
+      "test_auroc": 0.9632,
+      "reliability_diagram": [
+        {
+          "bin": "0.0-0.1",
+          "count": 258,
+          "mean_pred": 0.054,
+          "frac_pos": 0.0426
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 133,
+          "mean_pred": 0.1423,
+          "frac_pos": 0.0827
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 60,
+          "mean_pred": 0.2437,
+          "frac_pos": 0.1167
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 32,
+          "mean_pred": 0.3341,
+          "frac_pos": 0.125
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 29,
+          "mean_pred": 0.4462,
+          "frac_pos": 0.2759
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 26,
+          "mean_pred": 0.5502,
+          "frac_pos": 0.4231
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 29,
+          "mean_pred": 0.6502,
+          "frac_pos": 0.5862
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 34,
+          "mean_pred": 0.7554,
+          "frac_pos": 0.5294
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 42,
+          "mean_pred": 0.8507,
+          "frac_pos": 0.619
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 646,
+          "mean_pred": 0.985,
+          "frac_pos": 0.9598
+        }
+      ]
+    },
+    "platt": {
+      "test_brier": 0.0717,
+      "test_ece": 0.0214,
+      "test_auroc": 0.9632,
+      "reliability_diagram": [
+        {
+          "bin": "0.0-0.1",
+          "count": 401,
+          "mean_pred": 0.0366,
+          "frac_pos": 0.0549
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 78,
+          "mean_pred": 0.1375,
+          "frac_pos": 0.141
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 33,
+          "mean_pred": 0.25,
+          "frac_pos": 0.2424
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 26,
+          "mean_pred": 0.347,
+          "frac_pos": 0.4231
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 27,
+          "mean_pred": 0.4476,
+          "frac_pos": 0.5556
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 22,
+          "mean_pred": 0.5518,
+          "frac_pos": 0.5909
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 29,
+          "mean_pred": 0.6459,
+          "frac_pos": 0.5172
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 24,
+          "mean_pred": 0.7551,
+          "frac_pos": 0.6667
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 42,
+          "mean_pred": 0.8496,
+          "frac_pos": 0.7381
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 607,
+          "mean_pred": 0.9793,
+          "frac_pos": 0.9736
+        }
+      ]
+    },
+    "isotonic": {
+      "test_brier": 0.0729,
+      "test_ece": 0.0368,
+      "test_auroc": 0.9612,
+      "reliability_diagram": [
+        {
+          "bin": "0.0-0.1",
+          "count": 444,
+          "mean_pred": 0.0208,
+          "frac_pos": 0.0631
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 1,
+          "mean_pred": 0.119,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 3,
+          "mean_pred": 0.2462,
+          "frac_pos": 0.3333
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 56,
+          "mean_pred": 0.334,
+          "frac_pos": 0.1429
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 57,
+          "mean_pred": 0.4023,
+          "frac_pos": 0.5088
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 47,
+          "mean_pred": 0.5947,
+          "frac_pos": 0.5319
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 0,
+          "mean_pred": null,
+          "frac_pos": null
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 86,
+          "mean_pred": 0.7493,
+          "frac_pos": 0.7209
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 20,
+          "mean_pred": 0.8878,
+          "frac_pos": 0.8
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 575,
+          "mean_pred": 0.9885,
+          "frac_pos": 0.9809
+        }
+      ]
+    }
+  },
+  "three_class_test_all": {
+    "n": 1289,
+    "n_human": 556,
+    "n_ai": 733,
+    "thr_human": 0.2907,
+    "thr_ai": 0.9769,
+    "classification_coverage": 0.7556,
+    "abstention_rate": 0.2444,
+    "counts": {
+      "tp_ai_like": 462,
+      "fp_ai_like": 1,
+      "tn_human_like": 470,
+      "fn_human_like": 41,
+      "uncertain_human": 85,
+      "uncertain_ai": 230
+    },
+    "achieved_fpr_all_human": 0.0018,
+    "achieved_fpr_all_human_ci95": [
+      0.0003,
+      0.0101
+    ],
+    "achieved_fnr_all_ai": 0.0559,
+    "achieved_fnr_all_ai_ci95": [
+      0.0415,
+      0.075
+    ],
+    "recall_all_ai": 0.6303,
+    "recall_all_ai_ci95": [
+      0.5947,
+      0.6645
+    ],
+    "decided_precision": 0.9978,
+    "decided_recall": 0.9185,
+    "decided_fpr": 0.0021,
+    "decided_fnr": 0.0815
+  },
+  "three_class_test_ge50words": {
+    "n": 1091,
+    "n_human": 406,
+    "n_ai": 685,
+    "thr_human": 0.2907,
+    "thr_ai": 0.9769,
+    "classification_coverage": 0.7562,
+    "abstention_rate": 0.2438,
+    "counts": {
+      "tp_ai_like": 455,
+      "fp_ai_like": 1,
+      "tn_human_like": 340,
+      "fn_human_like": 29,
+      "uncertain_human": 65,
+      "uncertain_ai": 201
+    },
+    "achieved_fpr_all_human": 0.0025,
+    "achieved_fpr_all_human_ci95": [
+      0.0004,
+      0.0138
+    ],
+    "achieved_fnr_all_ai": 0.0423,
+    "achieved_fnr_all_ai_ci95": [
+      0.0296,
+      0.0601
+    ],
+    "recall_all_ai": 0.6642,
+    "recall_all_ai_ci95": [
+      0.628,
+      0.6986
+    ],
+    "decided_precision": 0.9978,
+    "decided_recall": 0.9401,
+    "decided_fpr": 0.0029,
+    "decided_fnr": 0.0599
+  }
+}

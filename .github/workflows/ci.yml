@@ -34,3 +34,6 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Cloudflare Pages 25 MiB asset check
+        run: npm run check:assets

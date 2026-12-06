@@ -6,13 +6,17 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { MethodView } from './components/MethodView';
 import { PrivacyDialog } from './components/PrivacyDialog';
+import { useBrowserInference } from './hooks/useBrowserInference';
 import { useDocumentInput } from './hooks/useDocumentInput';
+import { useOcrManager } from './hooks/useOcrManager';
 import type { ViewId } from './types/workspace';
 
 export function App() {
   const [activeView, setActiveView] = useState<ViewId>('detector');
   const [privacyOpen, setPrivacyOpen] = useState(false);
-  const documentInput = useDocumentInput();
+  const ocrManager = useOcrManager();
+  const documentInput = useDocumentInput(Boolean(ocrManager.status?.installed));
+  const browserInference = useBrowserInference();
 
   const handleNavigate = useCallback((view: ViewId) => {
     setActiveView(view);
@@ -23,10 +27,12 @@ export function App() {
     <>
       <Header activeView={activeView} onNavigate={handleNavigate} />
       <main>
-        {activeView === 'detector' && <DetectorView input={documentInput} />}
+        {activeView === 'detector' && (
+          <DetectorView input={documentInput} inference={browserInference} />
+        )}
         {activeView === 'method' && <MethodView />}
         {activeView === 'benchmarks' && <BenchmarksView />}
-        {activeView === 'engine' && <EngineView />}
+        {activeView === 'engine' && <EngineView inference={browserInference} ocr={ocrManager} />}
       </main>
       <Footer
         onNavigate={handleNavigate}

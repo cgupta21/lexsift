@@ -741,3 +741,18 @@ dialog .primary {
     display: block;
   }
 }
+
+dialog.lexsift-modal {
+  width: min(760px, calc(100vw - 32px));
+  max-height: 88vh;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  margin: auto;
+}
+
+dialog.lexsift-modal::backdrop {
+  background: rgba(10, 10, 14, 0.78);
+}

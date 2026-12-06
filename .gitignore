@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+dist-local-*/
 dist-ssr/
 
 # Environment & secrets
@@ -27,3 +28,20 @@ yarn-debug.log*
 pnpm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Research environment, downloaded weights, datasets & caches (keep outside Git)
+research/.venv/
+research/cache/
+research/weights/
+research/datasets/
+research/onnx_exports/
+research/hf_dist_bundle/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.onnx.data
+

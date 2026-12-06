@@ -1,7 +1,11 @@
-import { useLexicalEngineCanvas } from '../hooks/useLexicalEngineCanvas';
+import { useLexicalEngineCanvas, type EngineActivity } from '../hooks/useLexicalEngineCanvas';
 
-export function LexicalEngineCanvas() {
-  const { canvasRef, paused, togglePaused } = useLexicalEngineCanvas();
+interface LexicalEngineCanvasProps {
+  activity?: EngineActivity;
+}
+
+export function LexicalEngineCanvas({ activity = 'idle' }: LexicalEngineCanvasProps) {
+  const { canvasRef, paused, togglePaused } = useLexicalEngineCanvas(activity);
 
   return (
     <div className="machine">

@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "raw_collected": 2040,
+  "duplicates_removed": 4,
+  "total_deduplicated": 2036,
+  "calibration_count": 509,
+  "test_count": 1527,
+  "calibration_test_overlap": 0,
+  "by_dataset_test": {
+    "hc3": 300,
+    "jfleg": 120,
+    "mage_test": 450,
+    "raid": 657
+  },
+  "by_label_test": {
+    "0": 765,
+    "1": 762
+  },
+  "by_slice_test": {
+    "academic_professional": 1028,
+    "human": 765,
+    "long": 786,
+    "short": 741,
+    "ai_clean": 648,
+    "non_native_english": 120,
+    "human_edited_like": 114,
+    "unseen_generator": 262
+  }
+}

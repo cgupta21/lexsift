@@ -1,46 +1,82 @@
-# LEXSIFT
+# LEXSIFT (`v1.0.0-beta.1`)
 
-**Look beyond the words.** A private, local-first document intelligence workspace built with React, TypeScript, and Vite.
+**Look beyond the words.** A private, zero-cost, 100% client-side document extraction and experimental AI-text analysis workspace.
 
-## Features
+- **Production**: https://lexsift.pages.dev
+- **Repository**: https://github.com/cgupta21/lexsift
 
-- **Local-First Workspace**: Text and supported files stay in the current browser session with no backend, database, analytics, or external tracking.
-- **The Lexical Engine**: Dedicated HTML5 Canvas visualization (`LexicalEngineCanvas`) with proportional gear rotation ratios, fixed-length slider-crank piston linkages, conveyor belt tokens, `prefers-reduced-motion` support, and full lifecycle cleanup.
-- **Document Input & Extraction**: Paste text or upload/drop local `.txt` and `.md` files with live word/character counters, 5 MiB file-size guard, and 500,000-character limit.
-- **Methodology, Benchmarks & Engine Manager Views**: Clear separation of extraction, segmentation, inference, and reporting stages, plus WebGPU/WASM runtime capability detection.
-- **Strict TypeScript Architecture**: Cleanly separated UI components, animation math, extraction adapters (`DocumentExtractor`), inference interfaces (`InferenceEngine`), hooks, types, and styles.
+---
 
-## Branding
+## Overview
 
-- **Palette**: `#17171A` (Background), `#C9A85C` (Gold Accent), `#FF2E7E` (Pink Highlight), `#F5F5F5` (Primary Text)
-- **Assets**: All 11 SVG/PNG/ICO branding assets (`logo-mark.svg`, `logo-horizontal.svg`, `logo-horizontal-light.svg`, `logo-stacked.svg`, `favicon.svg`, `favicon.ico`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) and `manifest.webmanifest` are served from `public/`.
+LEXSIFT inspects written content locally inside your browser using Web Workers, WebAssembly (ONNX Runtime Web & Tesseract.js), and persistent Cache Storage. No document text, files, or analysis reports are ever uploaded to a backend, stored in a database, or sent to paid APIs.
+
+> **Important Safeguard**: LEXSIFT estimates statistical and linguistic patterns—it cannot prove authorship, plagiarism, or academic misconduct, and does not achieve 100% accuracy.
+
+---
+
+## Supported Document Formats
+
+- **Plain Text & Markdown**: `.txt`, `.md` (`5 MiB` / `500,000` characters)
+- **PDF**: `.pdf` (`20 MiB`, `pdfjs-dist@6.5.438` in Web Worker; detects scanned/image-only pages)
+- **Word Documents**: `.docx` (`20 MiB` compressed / `50 MiB` decompressed, `mammoth@1.13.1` + Central Directory ZIP-bomb pre-scan)
+- **Rich Text**: `.rtf` (`20 MiB`, safe group-depth & embedded-object skipping)
+- **Images & Scanned PDFs (Opt-In OCR)**: `.png`, `.jpg`/`.jpeg`, `.webp`, and scanned/mixed PDF pages (`20 MiB`, `4096px` / `12 MP`, max `20` OCR pages via `tesseract.js@7.0.0` English)
+
+---
+
+## Privacy, Local & Offline Operation
+
+- **Zero Server Uploads**: All extraction, tokenization, neural inference, passage highlighting, and report generation execute locally in the browser.
+- **Explicit Consent & Separate Caches**:
+  - AI inference is **inactive by default** (`NOT CONNECTED`). Using experimental AI detection requires opening **Engine manager** and explicitly opting in to download the `119.67 MiB` INT8 ONNX model (`lexsift-model-cache-v1`).
+  - Client-side OCR requires separate explicit consent to download `eng.traineddata.gz` (`10.42 MiB`) into an isolated cache (`lexsift-ocr-cache-v1`).
+- **Offline Support**: Service Worker (`public/sw.js`) caches the app shell; once the model and/or OCR data are installed, extraction, inference, passage highlighting, and PDF/JSON/CSV/TXT report export work offline.
+- **Report Privacy Default**: Exported PDF, JSON, CSV, and TXT reports **exclude original document text by default**.
+
+---
+
+## Experimental AI Model, Benchmarks & Limitations
+
+- **Model**: `fakespot-ai/roberta-base-ai-text-detection-v1` (revision `f9cdb14d1f8b105f597d80fa7b56f20c6ea0e9db`), dynamic INT8 ONNX (`119.67 MiB`, SHA-256 `b2302357b2e704b66ac5133032169d55b39cf88d068c3244388dab29b22dc051`), served from Hugging Face (`cgupta21/lexsift-roberta-onnx-int8` at immutable commit `7462f5bce6b317b8468c304069d5f302bad15b60`).
+- **Calibration & Windowing**: Phase 03B Platt scaling (`thrAiLike=0.9769`, `thrHumanLike=0.2907`) over overlapping `510`-token windows (`64`-token overlap, deduplicated `cov_logit_platt` aggregation, `MAX_DOCUMENT_WINDOWS=120`).
+- **Independent Release Holdout (`release_holdout.jsonl`, `n = 447`: `201` Human / `246` AI)**:
+  - **FPR**: **`0.0%`** (`0/201`, 95% CI `[0.0%, 1.88%]`), **Precision**: `100.0%`
+  - **Overall AI Recall**: **`59.76%`** (`[53.52%, 65.69%]`) — **`85.71%`** on documents `>= 300` words (`n = 53`), `63.46%` on `100–299` words, `32.73%` on `< 100` words
+  - **Overall Coverage**: **`64.43%`** (`288/447` classified, `159` abstained) — **`83.02%`** on `>= 300` words
+  - **AUROC / ECE**: `0.9698` / `0.0257`
+- **Realistic Document-Font OCR**: `0.0` CER / `0.0` WER / `95%` confidence in `2,407 ms` (`realistic_clean_scan.png`); degraded OCR (`< 60%` confidence) automatically abstains from AI classification.
+- **Known Limitations**: Recommended for **300+ English words**. Reliability is reduced on short text (`< 150` words), paraphrased or human-edited AI text, dialogue/short-fragment text, non-English text, and severely degraded scans.
+
+---
+
+## Browser Compatibility
+
+Verified in desktop **Chromium**, **Firefox**, and **WebKit** (`playwright`):
+- Core extraction, offline caching, multi-window WASM inference, passage highlighting, and offline PDF/JSON/CSV/TXT exports verified across all 3 engines.
+- Hardware tested: Windows desktop browsers (`1280x800` and `390x844` responsive viewports); physical mobile hardware was not tested.
+
+---
 
 ## Installation & Development
 
-Requires **Node.js `26.13.1`** (pinned in `.nvmrc`).
+Requires **Node.js `26.13.1`** (`.nvmrc`).
 
 ```bash
-# Install dependencies cleanly from lockfile
 npm ci
-
-# Start local development server
-npm run dev
-
-# Run TypeScript checking, ESLint, unit tests, and production build
-npm run typecheck
-npm run lint
-npm test
-npm run build
-
-# Preview production build locally
-npm run preview
-
-# Run Playwright desktop & mobile verification
-npm run test:e2e
+npm run dev          # Local dev server
+npm run typecheck    # Strict TypeScript check
+npm run lint         # ESLint
+npm test             # Vitest unit suite (35 tests)
+npm run build        # Production build (dist/)
+npm run check:assets # Verify all dist/ files <= 25 MiB Cloudflare Pages limit
+npm run test:e2e     # Playwright E2E suite
 ```
 
-## Current Limitations (Phase 02B)
+---
 
-- **No AI Detection Model Connected**: `Analyse content`, `View passages`, and `Export report` remain intentionally disabled; no fake detection scores are generated.
-- **Document Formats**: Only local `.txt` and `.md` extraction is active. PDF, DOCX, RTF, and OCR extractors are planned for a future phase.
-- **Benchmarks**: False positive rate, AI recall, and calibration metrics remain unmeasured (`—`) until real model evaluation is performed.
+## Licensing & Attribution
+
+- Application source code: project repository (`cgupta21/lexsift`).
+- Primary model weights & tokenizer: `fakespot-ai/roberta-base-ai-text-detection-v1` (Apache-2.0 License, Fakespot).
+- Runtime libraries: ONNX Runtime Web (MIT), Transformers.js (Apache-2.0), PDF.js (Apache-2.0), Mammoth.js (BSD-2-Clause), Tesseract.js (Apache-2.0).

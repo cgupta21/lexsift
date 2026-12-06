@@ -1,0 +1,225 @@
+{
+  "model_id": "fakespot-ai/roberta-base-ai-text-detection-v1",
+  "revision": "f9cdb14d1f8b105f597d80fa7b56f20c6ea0e9db",
+  "dataset_audit": {
+    "raw_collected": 2220,
+    "exact_duplicates_removed": 14,
+    "unique_total": 2206,
+    "calibration_n": 436,
+    "test_n": 1323,
+    "release_holdout_n": 447,
+    "group_overlap_cal_test": 0,
+    "group_overlap_cal_holdout": 0,
+    "group_overlap_test_holdout": 0,
+    "near_dup_5gram_cal_test_checked300": 0,
+    "skipped_empty_after_cleaning_cal": 7,
+    "skipped_empty_after_cleaning_test": 34
+  },
+  "truncation_rate_test_v2": 0.0295,
+  "mage_by_domain": {
+    "cmv": {
+      "n": 25,
+      "n_human": 1,
+      "n_ai": 24,
+      "acc": 0.76,
+      "fpr": 1.0,
+      "fnr": 0.2083,
+      "auroc": 0.6667
+    },
+    "cnn": {
+      "n": 29,
+      "n_human": 19,
+      "n_ai": 10,
+      "acc": 0.7241,
+      "fpr": 0.4211,
+      "fnr": 0.0,
+      "auroc": 0.9947
+    },
+    "dialogsum": {
+      "n": 27,
+      "n_human": 23,
+      "n_ai": 4,
+      "acc": 0.2222,
+      "fpr": 0.913,
+      "fnr": 0.0,
+      "auroc": 0.5109
+    },
+    "eli5": {
+      "n": 43,
+      "n_human": 7,
+      "n_ai": 36,
+      "acc": 0.814,
+      "fpr": 0.1429,
+      "fnr": 0.1944,
+      "auroc": 0.9167
+    },
+    "hswag": {
+      "n": 4,
+      "n_human": 4,
+      "n_ai": 0,
+      "acc": 0.5,
+      "fpr": 0.5,
+      "fnr": null,
+      "auroc": null
+    },
+    "imdb": {
+      "n": 29,
+      "n_human": 21,
+      "n_ai": 8,
+      "acc": 0.9655,
+      "fpr": 0.0476,
+      "fnr": 0.0,
+      "auroc": 1.0
+    },
+    "pubmed": {
+      "n": 35,
+      "n_human": 28,
+      "n_ai": 7,
+      "acc": 0.6571,
+      "fpr": 0.4286,
+      "fnr": 0.0,
+      "auroc": 0.8929
+    },
+    "roct": {
+      "n": 11,
+      "n_human": 11,
+      "n_ai": 0,
+      "acc": 0.0909,
+      "fpr": 0.9091,
+      "fnr": null,
+      "auroc": null
+    },
+    "sci": {
+      "n": 4,
+      "n_human": 4,
+      "n_ai": 0,
+      "acc": 0.5,
+      "fpr": 0.5,
+      "fnr": null,
+      "auroc": null
+    },
+    "squad": {
+      "n": 3,
+      "n_human": 3,
+      "n_ai": 0,
+      "acc": 0.3333,
+      "fpr": 0.6667,
+      "fnr": null,
+      "auroc": null
+    },
+    "tldr": {
+      "n": 28,
+      "n_human": 5,
+      "n_ai": 23,
+      "acc": 0.7857,
+      "fpr": 0.6,
+      "fnr": 0.1304,
+      "auroc": 0.8174
+    },
+    "wp": {
+      "n": 3,
+      "n_human": 3,
+      "n_ai": 0,
+      "acc": 1.0,
+      "fpr": 0.0,
+      "fnr": null,
+      "auroc": null
+    },
+    "xsum": {
+      "n": 46,
+      "n_human": 5,
+      "n_ai": 41,
+      "acc": 0.8261,
+      "fpr": 0.6,
+      "fnr": 0.122,
+      "auroc": 0.8049
+    },
+    "yelp": {
+      "n": 7,
+      "n_human": 7,
+      "n_ai": 0,
+      "acc": 0.8571,
+      "fpr": 0.1429,
+      "fnr": null,
+      "auroc": null
+    }
+  },
+  "length_buckets": {
+    "<25": {
+      "n": 106,
+      "n_human": 95,
+      "n_ai": 11,
+      "acc": 0.934,
+      "fpr": 0.0737,
+      "fnr": 0.0,
+      "auroc": 0.9971
+    },
+    "25-49": {
+      "n": 92,
+      "n_human": 55,
+      "n_ai": 37,
+      "acc": 0.7283,
+      "fpr": 0.2364,
+      "fnr": 0.3243,
+      "auroc": 0.7646
+    },
+    "50-99": {
+      "n": 120,
+      "n_human": 38,
+      "n_ai": 82,
+      "acc": 0.9,
+      "fpr": 0.1842,
+      "fnr": 0.061,
+      "auroc": 0.9409
+    },
+    "100-149": {
+      "n": 314,
+      "n_human": 119,
+      "n_ai": 195,
+      "acc": 0.8694,
+      "fpr": 0.2185,
+      "fnr": 0.0769,
+      "auroc": 0.9299
+    },
+    "150-299": {
+      "n": 484,
+      "n_human": 203,
+      "n_ai": 281,
+      "acc": 0.9442,
+      "fpr": 0.1034,
+      "fnr": 0.0214,
+      "auroc": 0.9863
+    },
+    ">=300": {
+      "n": 173,
+      "n_human": 46,
+      "n_ai": 127,
+      "acc": 0.9191,
+      "fpr": 0.2391,
+      "fnr": 0.0236,
+      "auroc": 0.986
+    }
+  },
+  "robustness_slices": {
+    "paraphrased_ai": {
+      "n": 122,
+      "recall_at_0.5": 0.9836,
+      "mean_prob_ai": 0.9628
+    },
+    "human_edited_ai": {
+      "n": 96,
+      "recall_at_0.5": 0.8125,
+      "mean_prob_ai": 0.8093
+    },
+    "machine_perturbed_ai": {
+      "n": 61,
+      "recall_at_0.5": 1.0,
+      "mean_prob_ai": 0.9985
+    },
+    "non_native_english": {
+      "n": 96,
+      "fpr_at_0.5": 0.0521,
+      "mean_prob_ai": 0.0975
+    }
+  }
+}

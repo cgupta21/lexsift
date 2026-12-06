@@ -1,0 +1,617 @@
+[
+  {
+    "model_id": "fakespot-ai/roberta-base-ai-text-detection-v1",
+    "available": true,
+    "downloads": 23962,
+    "likes": 26,
+    "license": "apache-2.0",
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "roberta",
+      "text-classification",
+      "en",
+      "base_model:FacebookAI/roberta-base",
+      "base_model:finetune:FacebookAI/roberta-base",
+      "license:apache-2.0",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "datasets": null,
+    "parameters": 124647170,
+    "weight_bytes": 997288062,
+    "weight_mb": 951.09,
+    "has_onnx": false,
+    "files": [
+      {
+        "filename": ".gitattributes",
+        "size_bytes": 1519
+      },
+      {
+        "filename": "README.md",
+        "size_bytes": 1399
+      },
+      {
+        "filename": "config.json",
+        "size_bytes": 848
+      },
+      {
+        "filename": "merges.txt",
+        "size_bytes": 456318
+      },
+      {
+        "filename": "model.safetensors",
+        "size_bytes": 498612824
+      },
+      {
+        "filename": "pytorch_model.bin",
+        "size_bytes": 498669998
+      },
+      {
+        "filename": "tokenizer.json",
+        "size_bytes": 3558896
+      },
+      {
+        "filename": "tokenizer_config.json",
+        "size_bytes": 1216
+      },
+      {
+        "filename": "training_args.bin",
+        "size_bytes": 5240
+      },
+      {
+        "filename": "utils.py",
+        "size_bytes": 1367
+      },
+      {
+        "filename": "vocab.json",
+        "size_bytes": 798293
+      }
+    ],
+    "architectures": [
+      "RobertaForSequenceClassification"
+    ],
+    "model_type": "roberta",
+    "max_position_embeddings": 514,
+    "id2label": {
+      "0": "Human",
+      "1": "AI"
+    },
+    "label2id": {
+      "AI": 1,
+      "Human": 0
+    },
+    "vocab_size": 50265
+  },
+  {
+    "model_id": "AICodexLab/answerdotai-ModernBERT-base-ai-detector",
+    "available": true,
+    "downloads": 8393,
+    "likes": 4,
+    "license": "apache-2.0",
+    "tags": [
+      "transformers",
+      "safetensors",
+      "modernbert",
+      "text-classification",
+      "ai-content-detection",
+      "bert",
+      "generated_from_trainer",
+      "base_model:answerdotai/ModernBERT-base",
+      "base_model:finetune:answerdotai/ModernBERT-base",
+      "license:apache-2.0",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "datasets": null,
+    "parameters": 149606402,
+    "weight_bytes": 598445088,
+    "weight_mb": 570.72,
+    "has_onnx": false,
+    "files": [
+      {
+        "filename": ".gitattributes",
+        "size_bytes": 1519
+      },
+      {
+        "filename": "README.md",
+        "size_bytes": 4132
+      },
+      {
+        "filename": "config.json",
+        "size_bytes": 1362
+      },
+      {
+        "filename": "model.safetensors",
+        "size_bytes": 598439784
+      },
+      {
+        "filename": "tokenizer.json",
+        "size_bytes": 3583228
+      },
+      {
+        "filename": "tokenizer_config.json",
+        "size_bytes": 20840
+      },
+      {
+        "filename": "training_args.bin",
+        "size_bytes": 5304
+      }
+    ],
+    "architectures": [
+      "ModernBertForSequenceClassification"
+    ],
+    "model_type": "modernbert",
+    "max_position_embeddings": 8192,
+    "id2label": null,
+    "label2id": null,
+    "vocab_size": 50368
+  },
+  {
+    "model_id": "GeorgeDrayson/modernbert-ai-detection-raid-mage",
+    "available": true,
+    "downloads": 1264,
+    "likes": 4,
+    "license": "apache-2.0",
+    "tags": [
+      "transformers",
+      "safetensors",
+      "modernbert",
+      "text-classification",
+      "en",
+      "dataset:yaful/MAGE",
+      "dataset:liamdugan/raid",
+      "arxiv:2502.15654",
+      "arxiv:2405.07940",
+      "base_model:answerdotai/ModernBERT-base",
+      "base_model:finetune:answerdotai/ModernBERT-base",
+      "license:apache-2.0",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "datasets": [
+      "yaful/MAGE",
+      "liamdugan/raid"
+    ],
+    "parameters": 149606402,
+    "weight_bytes": 598439784,
+    "weight_mb": 570.72,
+    "has_onnx": false,
+    "files": [
+      {
+        "filename": ".gitattributes",
+        "size_bytes": 1519
+      },
+      {
+        "filename": "README.md",
+        "size_bytes": 1771
+      },
+      {
+        "filename": "config.json",
+        "size_bytes": 1287
+      },
+      {
+        "filename": "model.safetensors",
+        "size_bytes": 598439784
+      },
+      {
+        "filename": "tokenizer.json",
+        "size_bytes": 3583228
+      },
+      {
+        "filename": "tokenizer_config.json",
+        "size_bytes": 20836
+      }
+    ],
+    "architectures": [
+      "ModernBertForSequenceClassification"
+    ],
+    "model_type": "modernbert",
+    "max_position_embeddings": 8192,
+    "id2label": null,
+    "label2id": null,
+    "vocab_size": 50368
+  },
+  {
+    "model_id": "GeorgeDrayson/modernbert-ai-detection",
+    "available": true,
+    "downloads": 1348,
+    "likes": 2,
+    "license": "apache-2.0",
+    "tags": [
+      "transformers",
+      "safetensors",
+      "modernbert",
+      "text-classification",
+      "en",
+      "dataset:yaful/MAGE",
+      "arxiv:2502.15654",
+      "base_model:answerdotai/ModernBERT-base",
+      "base_model:finetune:answerdotai/ModernBERT-base",
+      "license:apache-2.0",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "datasets": [
+      "yaful/MAGE"
+    ],
+    "parameters": 149606402,
+    "weight_bytes": 598439784,
+    "weight_mb": 570.72,
+    "has_onnx": false,
+    "files": [
+      {
+        "filename": ".gitattributes",
+        "size_bytes": 1519
+      },
+      {
+        "filename": "README.md",
+        "size_bytes": 1715
+      },
+      {
+        "filename": "config.json",
+        "size_bytes": 1311
+      },
+      {
+        "filename": "model.safetensors",
+        "size_bytes": 598439784
+      },
+      {
+        "filename": "tokenizer.json",
+        "size_bytes": 3583228
+      },
+      {
+        "filename": "tokenizer_config.json",
+        "size_bytes": 20836
+      }
+    ],
+    "architectures": [
+      "ModernBertForSequenceClassification"
+    ],
+    "model_type": "modernbert",
+    "max_position_embeddings": 8192,
+    "id2label": null,
+    "label2id": null,
+    "vocab_size": 50368
+  },
+  {
+    "model_id": "rasbt/ai-text-detector-modernbert",
+    "available": true,
+    "downloads": 1825,
+    "likes": 0,
+    "license": "apache-2.0",
+    "tags": [
+      "transformers",
+      "safetensors",
+      "modernbert",
+      "text-classification",
+      "ai-text-detection",
+      "binary-classification",
+      "en",
+      "dataset:rasbt/human-vs-ai-50k",
+      "base_model:answerdotai/ModernBERT-base",
+      "base_model:finetune:answerdotai/ModernBERT-base",
+      "license:apache-2.0",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "datasets": [
+      "rasbt/human-vs-ai-50k"
+    ],
+    "parameters": 149606402,
+    "weight_bytes": 299227092,
+    "weight_mb": 285.37,
+    "has_onnx": false,
+    "files": [
+      {
+        "filename": ".gitattributes",
+        "size_bytes": 1519
+      },
+      {
+        "filename": "LICENSE",
+        "size_bytes": 11357
+      },
+      {
+        "filename": "README.md",
+        "size_bytes": 3174
+      },
+      {
+        "filename": "config.json",
+        "size_bytes": 2090
+      },
+      {
+        "filename": "figures/confusion-matrix.svg",
+        "size_bytes": 37357
+      },
+      {
+        "filename": "model.safetensors",
+        "size_bytes": 299227092
+      },
+      {
+        "filename": "tokenizer.json",
+        "size_bytes": 3583228
+      }
+    ],
+    "architectures": [
+      "ModernBertForSequenceClassification"
+    ],
+    "model_type": "modernbert",
+    "max_position_embeddings": 8192,
+    "id2label": {
+      "0": "HUMAN",
+      "1": "AI"
+    },
+    "label2id": {
+      "AI": 1,
+      "HUMAN": 0
+    },
+    "vocab_size": 50368
+  },
+  {
+    "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+    "available": true,
+    "downloads": 28195,
+    "likes": 65,
+    "license": null,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "roberta",
+      "text-classification",
+      "chatgpt",
+      "en",
+      "dataset:Hello-SimpleAI/HC3",
+      "arxiv:2301.07597",
+      "doi:10.57967/hf/1203",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "deploy:azure",
+      "region:us"
+    ],
+    "datasets": [
+      "Hello-SimpleAI/HC3"
+    ],
+    "weight_bytes": 498657517,
+    "weight_mb": 475.56,
+    "has_onnx": false,
+    "files": [
+      {
+        "filename": ".gitattributes",
+        "size_bytes": 1477
+      },
+      {
+        "filename": "README.md",
+        "size_bytes": 1325
+      },
+      {
+        "filename": "config.json",
+        "size_bytes": 858
+      },
+      {
+        "filename": "merges.txt",
+        "size_bytes": 456356
+      },
+      {
+        "filename": "pytorch_model.bin",
+        "size_bytes": 498657517
+      },
+      {
+        "filename": "tokenizer.json",
+        "size_bytes": 2108689
+      },
+      {
+        "filename": "vocab.json",
+        "size_bytes": 798293
+      }
+    ],
+    "architectures": [
+      "RobertaForSequenceClassification"
+    ],
+    "model_type": "roberta",
+    "max_position_embeddings": 514,
+    "id2label": {
+      "0": "Human",
+      "1": "ChatGPT"
+    },
+    "label2id": {
+      "ChatGPT": 1,
+      "Human": 0
+    },
+    "vocab_size": 50265
+  },
+  {
+    "model_id": "openai-community/roberta-base-openai-detector",
+    "available": true,
+    "downloads": 157535,
+    "likes": 138,
+    "license": "mit",
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "roberta",
+      "text-classification",
+      "exbert",
+      "en",
+      "dataset:bookcorpus",
+      "dataset:wikipedia",
+      "arxiv:1904.09751",
+      "arxiv:1910.09700",
+      "arxiv:1908.09203",
+      "license:mit",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ],
+    "datasets": [
+      "bookcorpus",
+      "wikipedia"
+    ],
+    "parameters": 125237762,
+    "weight_bytes": 1001975975,
+    "weight_mb": 955.56,
+    "has_onnx": false,
+    "files": [
+      {
+        "filename": "README.md",
+        "size_bytes": 9751
+      },
+      {
+        "filename": "config.json",
+        "size_bytes": 624
+      },
+      {
+        "filename": "flax_model.msgpack",
+        "size_bytes": 498595901
+      },
+      {
+        "filename": "merges.txt",
+        "size_bytes": 456318
+      },
+      {
+        "filename": "model.safetensors",
+        "size_bytes": 500975390
+      },
+      {
+        "filename": "pytorch_model.bin",
+        "size_bytes": 501000585
+      },
+      {
+        "filename": "tf_model.h5",
+        "size_bytes": 498878272
+      },
+      {
+        "filename": "tokenizer.json",
+        "size_bytes": 1355863
+      },
+      {
+        "filename": "vocab.json",
+        "size_bytes": 898823
+      }
+    ],
+    "architectures": [
+      "RobertaForSequenceClassification"
+    ],
+    "model_type": "roberta",
+    "max_position_embeddings": 514,
+    "id2label": {
+      "0": "Fake",
+      "1": "Real"
+    },
+    "label2id": {
+      "Fake": 0,
+      "Real": 1
+    },
+    "vocab_size": 50265
+  },
+  {
+    "model_id": "desklib/ai-text-detection-v1.01",
+    "available": false,
+    "error": "401 Client Error. (Request ID: Root=1-6b1513ba-1548f3f93b0da5531420f1b9;5a5b70c5-49b3-4542-880f-e31719996afe)\n\nRepository Not Found for url: https://huggingface.co/api/models/desklib/ai-text-detection-v1.01?blobs=true.\nPlease make sure you specified the correct `repo_id` and `repo_type`.\nIf you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions.\nFor more details, see https://huggingface.co/docs/huggingface_hub/authentication\nInvalid username or password."
+  },
+  {
+    "model_id": "andreas122001/roberta-academic-detector",
+    "available": true,
+    "downloads": 1076,
+    "likes": 9,
+    "license": "openrail",
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "roberta",
+      "text-classification",
+      "mgt-detection",
+      "ai-detection",
+      "en",
+      "dataset:NicolaiSivesind/human-vs-machine",
+      "dataset:gfissore/arxiv-abstracts-2021",
+      "license:openrail",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "datasets": [
+      "NicolaiSivesind/human-vs-machine",
+      "gfissore/arxiv-abstracts-2021"
+    ],
+    "parameters": 124647684,
+    "weight_bytes": 997282544,
+    "weight_mb": 951.08,
+    "has_onnx": false,
+    "files": [
+      {
+        "filename": ".gitattributes",
+        "size_bytes": 1477
+      },
+      {
+        "filename": "README.md",
+        "size_bytes": 11151
+      },
+      {
+        "filename": "config.json",
+        "size_bytes": 885
+      },
+      {
+        "filename": "merges.txt",
+        "size_bytes": 456356
+      },
+      {
+        "filename": "model.safetensors",
+        "size_bytes": 498617024
+      },
+      {
+        "filename": "optimizer.pt",
+        "size_bytes": 997344965
+      },
+      {
+        "filename": "pytorch_model.bin",
+        "size_bytes": 498662069
+      },
+      {
+        "filename": "rng_state.pth",
+        "size_bytes": 14575
+      },
+      {
+        "filename": "tokenizer.json",
+        "size_bytes": 2108856
+      },
+      {
+        "filename": "trainer_state.json",
+        "size_bytes": 23979
+      },
+      {
+        "filename": "training_args.bin",
+        "size_bytes": 3451
+      },
+      {
+        "filename": "vocab.json",
+        "size_bytes": 798293
+      }
+    ],
+    "architectures": [
+      "RobertaForSequenceClassification"
+    ],
+    "model_type": "roberta",
+    "max_position_embeddings": 514,
+    "id2label": {
+      "0": "human-produced",
+      "1": "machine-generated"
+    },
+    "label2id": {
+      "human-produced": 0,
+      "machine-generated": 1
+    },
+    "vocab_size": 50265
+  }
+]

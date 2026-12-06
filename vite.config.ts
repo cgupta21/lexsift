@@ -1,8 +1,87 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
+const MIME_TYPES: Record<string, string> = {
+  '.json': 'application/json; charset=utf-8',
+  '.onnx': 'application/octet-stream',
+  '.wasm': 'application/wasm',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+function serveDirectoryPrefix(urlPrefix: string, targetDir: string) {
+  return (req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    const reqUrl = (req.url ?? '').split('?')[0] ?? '';
+    if (!reqUrl.startsWith(urlPrefix)) {
+      next();
+      return;
+    }
+    const relPath = reqUrl.slice(urlPrefix.length).replace(/^\/+/, '');
+    const safePath = path.normalize(relPath);
+    if (safePath.startsWith('..') || path.isAbsolute(safePath)) {
+      res.statusCode = 403;
+      res.end('Forbidden');
+      return;
+    }
+    const fullPath = path.join(targetDir, safePath);
+    if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) {
+      res.statusCode = 404;
+      res.end('Not Found');
+      return;
+    }
+    const ext = path.extname(fullPath).toLowerCase();
+    res.setHeader('Content-Type', MIME_TYPES[ext] ?? 'application/octet-stream');
+    res.setHeader('Content-Length', String(fs.statSync(fullPath).size));
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    fs.createReadStream(fullPath).pipe(res);
+  };
+}
+
+function localExperimentalInferencePlugin(): Plugin {
+  const modelDir = path.resolve(__dirname, 'research/onnx_exports/fakespot-roberta-prod');
+  const ortWasmDir = path.resolve(__dirname, 'node_modules/onnxruntime-web/dist');
+
+  return {
+    name: 'lexsift-local-experimental-models',
+    configureServer(server) {
+      if (process.env.VITE_ENABLE_EXPERIMENTAL_INFERENCE !== 'true') {
+        return;
+      }
+      server.middlewares.use(serveDirectoryPrefix('/local-models/fakespot-roberta-int8/', modelDir));
+      server.middlewares.use(serveDirectoryPrefix('/ort-wasm/', ortWasmDir));
+    },
+    configurePreviewServer(server) {
+      if (process.env.VITE_ENABLE_EXPERIMENTAL_INFERENCE !== 'true') {
+        return;
+      }
+      server.middlewares.use(serveDirectoryPrefix('/local-models/fakespot-roberta-int8/', modelDir));
+      server.middlewares.use(serveDirectoryPrefix('/ort-wasm/', ortWasmDir));
+    },
+    generateBundle(_options, bundle) {
+      // Exclude >25 MiB asyncify/jsep WASM variants unsupported on Cloudflare Pages;
+      // single-threaded WASM uses ort-wasm-simd-threaded.wasm (14.16 MiB).
+      for (const fileName of Object.keys(bundle)) {
+        if (
+          fileName.endsWith('.wasm') &&
+          (fileName.includes('.asyncify') || fileName.includes('.jsep'))
+        ) {
+          Reflect.deleteProperty(bundle, fileName);
+        }
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), localExperimentalInferencePlugin()],
+  worker: {
+    format: 'es',
+  },
   test: {
     environment: 'jsdom',
     globals: true,

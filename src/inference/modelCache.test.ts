@@ -1,0 +1,180 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  getModelCacheStatus,
+  loadOrFetchVerifiedModel,
+  removeCachedModel,
+  resolveArtifactUrl,
+  sha256Hex,
+} from './modelCache';
+import { isApprovedModelUrl } from './modelManifest';
+import { InferenceError, type ModelIntegritySpec } from '../types/inference';
+
+describe('modelCache & security allowlist', () => {
+  const origin = 'https://lexsift.pages.dev';
+
+  it('allows only approved local paths and HTTPS Hugging Face / jsDelivr origins', () => {
+    expect(isApprovedModelUrl('/local-models/fakespot-roberta-int8/model_int8.onnx', origin)).toBe(
+      true,
+    );
+    expect(
+      isApprovedModelUrl(
+        'https://huggingface.co/cgupta21/lexsift-roberta-onnx-int8/resolve/main/model_int8.onnx',
+        origin,
+      ),
+    ).toBe(true);
+    expect(isApprovedModelUrl('http://huggingface.co/insecure.onnx', origin)).toBe(false);
+    expect(isApprovedModelUrl('https://evil.example.com/model.onnx', origin)).toBe(false);
+    expect(() =>
+      resolveArtifactUrl('https://evil.example.com', 'model_int8.onnx', origin),
+    ).toThrowError(InferenceError);
+  });
+
+  describe('Cache Storage lifecycle', () => {
+    let store: Map<string, Response>;
+    let spec: ModelIntegritySpec;
+    let payload: Uint8Array;
+
+    beforeEach(async () => {
+      store = new Map<string, Response>();
+      payload = new TextEncoder().encode('fake-onnx-binary-payload');
+      const digest = await sha256Hex(payload.buffer);
+      spec = {
+        modelId: 'fakespot-ai/roberta-base-ai-text-detection-v1',
+        revision: 'rev123',
+        artifactName: 'model_int8.onnx',
+        sha256: digest,
+        expectedBytes: payload.byteLength,
+      };
+
+      const fakeCache = {
+        match: vi.fn((req: string) => Promise.resolve(store.get(req)?.clone())),
+        put: vi.fn((req: string, resp: Response) => {
+          store.set(req, resp.clone());
+          return Promise.resolve();
+        }),
+        delete: vi.fn((req: string) => Promise.resolve(store.delete(req))),
+      };
+
+      vi.stubGlobal('caches', {
+        open: vi.fn(() => Promise.resolve(fakeCache)),
+      });
+
+      vi.stubGlobal(
+        'fetch',
+        vi.fn((url: string) => {
+          if (url.endsWith('model_int8.onnx')) {
+            return Promise.resolve(new Response(payload.slice(0)));
+          }
+          return Promise.resolve(new Response('{}'));
+        }),
+      );
+
+      Object.defineProperty(navigator, 'storage', {
+        configurable: true,
+        value: {
+          estimate: vi.fn(() => Promise.resolve({ usage: 1000, quota: 1_000_000_000 })),
+        },
+      });
+    });
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+    });
+
+    it('downloads, verifies SHA-256, caches, hits cache, recovers corrupt cache, and removes', async () => {
+      const controller = new AbortController();
+
+      // 1. Fresh download
+      const first = await loadOrFetchVerifiedModel({
+        spec,
+        baseUrl: '/local-models/fakespot-roberta-int8',
+        origin,
+        verifyIntegrity: true,
+        signal: controller.signal,
+      });
+      expect(first.fromCache).toBe(false);
+      expect(first.recoveredFromCorruptCache).toBe(false);
+
+      const statusAfterInstall = await getModelCacheStatus(
+        spec,
+        '/local-models/fakespot-roberta-int8',
+        origin,
+      );
+      expect(statusAfterInstall.installed).toBe(true);
+      expect(statusAfterInstall.cachedBytes).toBeGreaterThan(payload.byteLength);
+
+      // 2. Warm cache hit
+      const second = await loadOrFetchVerifiedModel({
+        spec,
+        baseUrl: '/local-models/fakespot-roberta-int8',
+        origin,
+        verifyIntegrity: true,
+        signal: controller.signal,
+      });
+      expect(second.fromCache).toBe(true);
+      expect(second.recoveredFromCorruptCache).toBe(false);
+
+      // 3. Corrupt cached model -> purge & recover
+      const modelUrl = resolveArtifactUrl(
+        '/local-models/fakespot-roberta-int8',
+        spec.artifactName,
+        origin,
+      );
+      store.set(modelUrl, new Response(new TextEncoder().encode('corrupted-bytes-mismatch!')));
+
+      const third = await loadOrFetchVerifiedModel({
+        spec,
+        baseUrl: '/local-models/fakespot-roberta-int8',
+        origin,
+        verifyIntegrity: true,
+        signal: controller.signal,
+      });
+      expect(third.fromCache).toBe(false);
+      expect(third.recoveredFromCorruptCache).toBe(true);
+
+      // 4. Remove model
+      await removeCachedModel(spec, '/local-models/fakespot-roberta-int8', origin);
+      const statusAfterRemove = await getModelCacheStatus(
+        spec,
+        '/local-models/fakespot-roberta-int8',
+        origin,
+      );
+      expect(statusAfterRemove.installed).toBe(false);
+    });
+
+    it('rejects download when storage quota is insufficient', async () => {
+      Object.defineProperty(navigator, 'storage', {
+        configurable: true,
+        value: {
+          estimate: vi.fn(() => Promise.resolve({ usage: 999, quota: 1000 })),
+        },
+      });
+
+      await expect(
+        loadOrFetchVerifiedModel({
+          spec,
+          baseUrl: '/local-models/fakespot-roberta-int8',
+          origin,
+          verifyIntegrity: true,
+          signal: new AbortController().signal,
+        }),
+      ).rejects.toThrowError(/Insufficient browser storage quota/);
+    });
+
+    it('falls back gracefully when Cache Storage is unavailable', async () => {
+      vi.unstubAllGlobals();
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() => Promise.resolve(new Response(payload.slice(0)))),
+      );
+      const status = await getModelCacheStatus(
+        spec,
+        '/local-models/fakespot-roberta-int8',
+        origin,
+      );
+      expect(status.storageAvailable).toBe(false);
+      expect(status.installed).toBe(false);
+    });
+  });
+});

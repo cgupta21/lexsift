@@ -1,0 +1,24 @@
+{
+  "raw_combined": 1759,
+  "exact_dedup": 1759,
+  "near_dup_removed_from_eval": 0,
+  "dev_train_n": 974,
+  "dev_cal_n": 387,
+  "dev_eval_n": 398,
+  "group_overlap": 0,
+  "hash_overlap": 0,
+  "dev_eval_slices": {
+    "ai_clean": 99,
+    "human": 97,
+    "machine_perturbed_ai": 19,
+    "paraphrased_ai": 37,
+    "human_edited_ai": 29,
+    "mage_ai": 45,
+    "mage_human": 43,
+    "non_native_english": 29
+  },
+  "dev_eval_labels": {
+    "1": 229,
+    "0": 169
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "modelId": "fakespot-ai/roberta-base-ai-text-detection-v1",
+  "revision": "f9cdb14d1f8b105f597d80fa7b56f20c6ea0e9db",
+  "distributionRepo": "cgupta21/lexsift-roberta-onnx-int8",
+  "distributionCommitSha": "7462f5bce6b317b8468c304069d5f302bad15b60",
+  "downloadUrl": "https://huggingface.co/cgupta21/lexsift-roberta-onnx-int8/resolve/7462f5bce6b317b8468c304069d5f302bad15b60/model_int8.onnx",
+  "license": "Apache-2.0",
+  "format": "onnx-dynamic-int8",
+  "artifactName": "model_int8.onnx",
+  "expectedBytes": 125487506,
+  "sha256": "b2302357b2e704b66ac5133032169d55b39cf88d068c3244388dab29b22dc051",
+  "maxModelTokens": 512,
+  "labels": {
+    "0": "Human",
+    "1": "AI"
+  },
+  "calibration": {
+    "method": "platt",
+    "plattCoef": 0.5552,
+    "plattIntercept": -0.8457,
+    "thrAiLike": 0.9769,
+    "thrHumanLike": 0.2907,
+    "minRecommendedWords": 50,
+    "preferredWords": 150
+  }
+}

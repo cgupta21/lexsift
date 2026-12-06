@@ -13,17 +13,22 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+export type EngineActivity = 'idle' | 'loading' | 'inferring';
+
 export interface UseLexicalEngineCanvasResult {
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   paused: boolean;
   togglePaused: () => void;
 }
 
-export function useLexicalEngineCanvas(): UseLexicalEngineCanvasResult {
+export function useLexicalEngineCanvas(
+  activity: EngineActivity = 'idle',
+): UseLexicalEngineCanvasResult {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [paused, setPaused] = useState<boolean>(() => prefersReducedMotion());
 
   const engineRef = useRef<EngineState>(createInitialEngineState());
+  const activityRef = useRef<EngineActivity>(activity);
   const pausedRef = useRef<boolean>(paused);
   const visibleRef = useRef<boolean>(true);
   const sizeRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
@@ -33,6 +38,7 @@ export function useLexicalEngineCanvas(): UseLexicalEngineCanvasResult {
   const syncLoopRef = useRef<(() => void) | null>(null);
 
   pausedRef.current = paused;
+  activityRef.current = activity;
 
   const togglePaused = useCallback(() => {
     setPaused((prev) => !prev);
@@ -71,7 +77,10 @@ export function useLexicalEngineCanvas(): UseLexicalEngineCanvasResult {
       }
 
       if (lastFrameRef.current !== null) {
-        const dt = Math.min((now - lastFrameRef.current) / 1000, 0.05);
+        const baseDt = Math.min((now - lastFrameRef.current) / 1000, 0.05);
+        const speedMultiplier =
+          activityRef.current === 'inferring' ? 1.55 : activityRef.current === 'loading' ? 1.25 : 1;
+        const dt = baseDt * speedMultiplier;
         phaseRef.current += dt;
         updateEngineState(engineRef.current, dt);
       }

@@ -1,0 +1,12 @@
+{
+  "fp32_mb": 475.79,
+  "int8_mb": 119.74,
+  "max_prob_diff_fp32_vs_int8": 0.5274,
+  "int8_mean_latency_ms": 107.72,
+  "int8_p95_latency_ms": 284.71,
+  "int8_fpr": 0.0178,
+  "int8_ai_recall": 0.8341,
+  "int8_human_specificity": 0.8757,
+  "int8_coverage": 0.8819,
+  "int8_auroc": 0.9826
+}

@@ -1,21 +1,29 @@
 import { useRef, useState } from 'react';
-import { ACCEPTED_FILE_EXTENSIONS, MAX_CHARACTERS } from '../extraction/textExtractor';
+import {
+  ACCEPTED_FILE_EXTENSIONS,
+  MAX_CHARACTERS,
+  PREVIEW_CHARACTERS,
+} from '../extraction/textExtractor';
+import type { BrowserInferenceController } from '../hooks/useBrowserInference';
 import type { DocumentInputState } from '../hooks/useDocumentInput';
 import type { InputMode } from '../types/workspace';
 
 interface InputPanelProps {
   input: DocumentInputState;
+  inference?: BrowserInferenceController;
 }
 
-export function InputPanel({ input }: InputPanelProps) {
+export function InputPanel({ input, inference }: InputPanelProps) {
   const {
     mode,
     setMode,
     textValue,
     setTextValue,
     extraction,
+    extractionProgress,
     formattedMetrics,
     handleFileSelect,
+    cancelExtraction,
     clear,
   } = input;
 
@@ -56,6 +64,7 @@ export function InputPanel({ input }: InputPanelProps) {
       fileInputRef.current.value = '';
     }
     clear();
+    inference?.clearReport();
   };
 
   const handleDrop = (event: React.DragEvent<HTMLLabelElement>) => {
@@ -64,12 +73,30 @@ export function InputPanel({ input }: InputPanelProps) {
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
+    inference?.clearReport();
     const droppedFile = event.dataTransfer.files[0];
     void handleFileSelect(droppedFile);
   };
 
   const previewText = extraction?.previewText ?? '';
   const hasPreview = extraction?.status === 'ready' && previewText.length > 0;
+  const isExtracting = extraction?.status === 'reading';
+  const activeText = mode === 'text' ? textValue : (extraction?.text ?? '');
+  const lowOcrQuality = mode === 'file' && Boolean(extraction?.ocrQuality?.lowQualityAbstain);
+
+  const isExperimental = Boolean(inference?.enabled);
+  const isModelReady = isExperimental && inference?.modelState === 'ready';
+  const isRunning = isExperimental && inference?.inferenceState === 'running';
+  const canAnalyse = isModelReady && activeText.trim().length > 0 && !lowOcrQuality;
+
+  const noticeText = lowOcrQuality
+    ? (extraction?.ocrQuality?.abstainReason ??
+      'OCR recognition quality is insufficient for reliable AI classification.')
+    : !isExperimental || !isModelReady
+      ? 'Detection engine not connected. No analysis scores will be generated.'
+      : isRunning
+        ? (inference.analysisProgress?.message ?? 'Running local multi-window inference inside Web Worker…')
+        : 'Experimental INT8 RoBERTa engine ready (local browser execution only).';
 
   return (
     <section className="panel input-panel" aria-labelledby="input-title">
@@ -128,6 +155,7 @@ export function InputPanel({ input }: InputPanelProps) {
           maxLength={MAX_CHARACTERS}
           value={textValue}
           onChange={(event) => {
+            inference?.clearReport();
             setTextValue(event.target.value);
           }}
         />
@@ -155,7 +183,7 @@ export function InputPanel({ input }: InputPanelProps) {
             <path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6" />
           </svg>
           <strong>Drop a document or browse</strong>
-          <span>TXT and Markdown ready · PDF, DOCX, RTF &amp; OCR planned</span>
+          <span>TXT, Markdown, PDF, DOCX, RTF &amp; PNG/JPG/WebP ready</span>
         </label>
         <input
           ref={fileInputRef}
@@ -164,14 +192,38 @@ export function InputPanel({ input }: InputPanelProps) {
           accept={ACCEPTED_FILE_EXTENSIONS}
           className="sr"
           onChange={(event) => {
+            inference?.clearReport();
             void handleFileSelect(event.target.files?.[0]);
           }}
         />
         <p id="file-info" className="file-info" aria-live="polite">
           {extraction?.infoMessage ?? ''}
         </p>
+        {isExtracting && (
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px' }}>
+            <span id="extraction-progress" className="small-note" style={{ marginTop: 0 }}>
+              {extractionProgress?.message ?? 'Extracting document locally…'}
+            </span>
+            <button
+              id="cancel-extraction"
+              type="button"
+              className="text-btn"
+              onClick={cancelExtraction}
+            >
+              Cancel
+            </button>
+          </div>
+        )}
+        {extraction?.warnings && extraction.warnings.length > 0 && (
+          <p id="extraction-warnings" className="small-note" style={{ color: 'var(--gold)' }}>
+            {extraction.warnings.join(' ')}
+          </p>
+        )}
         <pre id="file-preview" hidden={!hasPreview}>
           {previewText}
+          {extraction && extraction.text.length > PREVIEW_CHARACTERS
+            ? `\n\n[Preview shows first ${PREVIEW_CHARACTERS.toLocaleString()} of ${extraction.text.length.toLocaleString()} extracted characters]`
+            : ''}
         </pre>
       </div>
 
@@ -180,12 +232,52 @@ export function InputPanel({ input }: InputPanelProps) {
         <span>English-first scope</span>
       </div>
 
-      <button className="primary" id="analyse" type="button" disabled>
-        Analyse content <span>→</span>
-      </button>
+      {isRunning ? (
+        <button
+          className="primary"
+          id="cancel-analyse"
+          type="button"
+          onClick={() => {
+            inference.cancelAnalysis();
+          }}
+        >
+          Cancel analysis <span>×</span>
+        </button>
+      ) : (
+        <button
+          className="primary"
+          id="analyse"
+          type="button"
+          disabled={!canAnalyse}
+          onClick={() => {
+            if (canAnalyse) {
+              const extractionContext =
+                mode === 'file' && extraction
+                  ? {
+                      extractionCoverage: extraction.extractionCoverage ?? null,
+                      warnings: extraction.warnings ?? [],
+                      unsupportedContent: extraction.unsupportedContent ?? [],
+                      ocrMeanConfidence: extraction.ocrQuality?.meanConfidence ?? null,
+                      lowQualityAbstain: Boolean(extraction.ocrQuality?.lowQualityAbstain),
+                      ...(extraction.paragraphs ? { paragraphs: extraction.paragraphs } : {}),
+                      ...(extraction.pages ? { pages: extraction.pages } : {}),
+                    }
+                  : undefined;
+              void inference.analyseText(
+                activeText,
+                mode === 'text' ? 'paste' : 'file',
+                extraction?.fileName,
+                extractionContext,
+              );
+            }
+          }}
+        >
+          Analyse content <span>→</span>
+        </button>
+      )}
 
       <p className="small-note" id="notice" aria-live="polite">
-        Detection engine not connected. No analysis scores will be generated.
+        {noticeText}
       </p>
     </section>
   );

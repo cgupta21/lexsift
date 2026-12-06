@@ -1,13 +1,23 @@
+import type { BrowserInferenceController } from '../hooks/useBrowserInference';
 import type { DocumentInputState } from '../hooks/useDocumentInput';
+import type { EngineActivity } from '../hooks/useLexicalEngineCanvas';
 import { InputPanel } from './InputPanel';
 import { LexicalEngineCanvas } from './LexicalEngineCanvas';
 import { ResultsPanel } from './ResultsPanel';
 
 interface DetectorViewProps {
   input: DocumentInputState;
+  inference?: BrowserInferenceController;
 }
 
-export function DetectorView({ input }: DetectorViewProps) {
+export function DetectorView({ input, inference }: DetectorViewProps) {
+  const activity: EngineActivity =
+    inference?.inferenceState === 'running'
+      ? 'inferring'
+      : inference?.modelState === 'loading'
+        ? 'loading'
+        : 'idle';
+
   return (
     <section id="detector" className="view">
       <div className="hero">
@@ -21,7 +31,7 @@ export function DetectorView({ input }: DetectorViewProps) {
         <p>Inspect written content with a private, precision-built analysis workspace.</p>
       </div>
 
-      <LexicalEngineCanvas />
+      <LexicalEngineCanvas activity={activity} />
 
       <div className="sectionhead">
         <div>
@@ -34,8 +44,8 @@ export function DetectorView({ input }: DetectorViewProps) {
       </div>
 
       <div className="workspace">
-        <InputPanel input={input} />
-        <ResultsPanel />
+        <InputPanel input={input} {...(inference ? { inference } : {})} />
+        <ResultsPanel input={input} {...(inference ? { inference } : {})} />
       </div>
 
       <div className="features">
