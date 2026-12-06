@@ -84,6 +84,7 @@
 ## Phase 10 — Official Experimental Production Release (`v1.0.0-beta.1`, Completed)
 - Configured `1.0.0-beta.1` (`package.json`, `CHANGELOG.md`, `README.md`), enabled opt-in experimental inference availability (`VITE_ENABLE_EXPERIMENTAL_INFERENCE !== 'false'`, inactive by default until explicit consent), and pushed `73ba38fe5964eafa6128b68fabbed431e3873632` + annotated tag `v1.0.0-beta.1` (`e1fec2cb6bb0e950c0eb0ecba13632e1fc289649`) to GitHub.
 - Verified live `https://lexsift.pages.dev` deployment (`index-qhQ5aJ4z.js`, CSP headers, `0` automatic model downloads, `390x844` responsive, local DOCX extraction, offline reload, `0` CSP/console errors in Chromium & WebKit; `PHASE-10-REPORT.md`).
+- **Phase 10A Release Closure (Completed)**: Confirmed `v1.0.0-beta.1` tag points to `73ba38fe5964eafa6128b68fabbed431e3873632`, `https://lexsift.pages.dev` serves identical bundle `index-qhQ5aJ4z.js` after docs commit `97ae7d9`, and documented private-repo CI/prerelease owner actions plus live HF `143 KB/s` `300s` WebKit download timeout (`PHASE-10-REPORT.md`).
 
 ## Phase 02B — Extended Local Document Extraction (Planned)
 - Implement `DocumentExtractor` adapters for PDF, DOCX, RTF, and client-side OCR (PNG/JPG) while preserving the 5 MiB / 500k character safety bounds or updated streaming limits.
