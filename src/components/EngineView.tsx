@@ -30,7 +30,7 @@ export function EngineView({ inference, ocr }: EngineViewProps) {
         : inference?.modelState === 'error'
           ? 'ERROR'
           : isInstalled
-            ? 'INSTALLED (CACHED)'
+            ? 'INSTALLED (CACHED) — NOT LOADED'
             : 'NOT INSTALLED';
 
   const progressPct =
@@ -58,7 +58,7 @@ export function EngineView({ inference, ocr }: EngineViewProps) {
           : 'Candidate models will be evaluated before integration. No model files are bundled or downloaded.'}
       </p>
       <div className="models">
-        {CANDIDATE_MODELS.map((model) => {
+        {CANDIDATE_MODELS.filter((model) => model.id !== 'modernbert').map((model) => {
           const status =
             model.id === 'roberta'
               ? robertaStatus

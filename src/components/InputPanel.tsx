@@ -91,12 +91,44 @@ export function InputPanel({ input, inference, ocr }: InputPanelProps) {
   const isModelLoading = isExperimental && inference?.modelState === 'loading';
   const isModelInstalled = Boolean(inference?.cacheStatus?.installed);
   const isRunning = isExperimental && inference?.inferenceState === 'running';
-  const canAnalyse = isModelReady && activeText.trim().length > 0 && !lowOcrQuality;
+  const hasInputText = activeText.trim().length > 0 && !lowOcrQuality;
+  const canAnalyse =
+    hasInputText && !isModelLoading && (isModelReady || isModelInstalled);
 
   const aiProgressPct =
     inference?.downloadProgress?.ratio !== null && inference?.downloadProgress?.ratio !== undefined
       ? Math.round(inference.downloadProgress.ratio * 100)
       : null;
+  const aiLoadedMb = inference?.downloadProgress
+    ? (inference.downloadProgress.loadedBytes / (1024 * 1024)).toFixed(1)
+    : null;
+  const aiTotalMb = inference?.downloadProgress?.totalBytes
+    ? (inference.downloadProgress.totalBytes / (1024 * 1024)).toFixed(1)
+    : null;
+
+  const runAnalysisNow = () => {
+    if (!inference) {
+      return;
+    }
+    const extractionContext =
+      mode === 'file' && extraction
+        ? {
+            extractionCoverage: extraction.extractionCoverage ?? null,
+            warnings: extraction.warnings ?? [],
+            unsupportedContent: extraction.unsupportedContent ?? [],
+            ocrMeanConfidence: extraction.ocrQuality?.meanConfidence ?? null,
+            lowQualityAbstain: Boolean(extraction.ocrQuality?.lowQualityAbstain),
+            ...(extraction.paragraphs ? { paragraphs: extraction.paragraphs } : {}),
+            ...(extraction.pages ? { pages: extraction.pages } : {}),
+          }
+        : undefined;
+    void inference.analyseText(
+      activeText,
+      mode === 'text' ? 'paste' : 'file',
+      extraction?.fileName,
+      extractionContext,
+    );
+  };
 
   const ocrInstalled = Boolean(ocr?.status?.installed);
   const ocrInstalling = ocr?.installState === 'installing';
@@ -333,11 +365,13 @@ export function InputPanel({ input, inference, ocr }: InputPanelProps) {
             }}
           >
             {isModelLoading
-              ? `Loading local AI engine${aiProgressPct !== null ? ` (${String(aiProgressPct)}%)` : '…'}`
+              ? aiLoadedMb && aiTotalMb
+                ? `Downloading & verifying AI model: ${aiLoadedMb} / ${aiTotalMb} MB (${String(aiProgressPct ?? 0)}%)`
+                : `Loading local AI engine${aiProgressPct !== null ? ` (${String(aiProgressPct)}%)` : '…'}`
               : inference.modelState === 'error'
-                ? (inference.errorMessage ?? 'AI model initialization failed.')
+                ? `${inference.errorMessage ?? 'AI model initialization failed.'} Check your network or browser storage and retry.`
                 : isModelInstalled
-                  ? 'Cached INT8 model (119.67 MB) ready to initialize.'
+                  ? 'Cached INT8 model (119.67 MB) stored locally — not yet loaded in runtime.'
                   : 'One-time 119.67 MB INT8 model download (SHA-256 verified, cached locally).'}
           </span>
           {isModelLoading ? (
@@ -355,14 +389,23 @@ export function InputPanel({ input, inference, ocr }: InputPanelProps) {
               type="button"
               className="text-btn"
               onClick={() => {
-                void inference.loadModel('wasm');
+                void (async () => {
+                  const ok = await inference.loadModel('wasm');
+                  if (ok && hasInputText) {
+                    runAnalysisNow();
+                  }
+                })();
               }}
             >
               {inference.modelState === 'error'
                 ? 'Retry AI setup'
                 : isModelInstalled
-                  ? 'Initialize local AI'
-                  : 'Download & enable AI (119.67 MB)'}
+                  ? hasInputText
+                    ? 'Initialize & analyse'
+                    : 'Initialize local AI'
+                  : hasInputText
+                    ? 'Download & analyse (119.67 MB)'
+                    : 'Download & enable AI (119.67 MB)'}
             </button>
           )}
         </div>
@@ -386,25 +429,17 @@ export function InputPanel({ input, inference, ocr }: InputPanelProps) {
           type="button"
           disabled={!canAnalyse}
           onClick={() => {
-            if (canAnalyse) {
-              const extractionContext =
-                mode === 'file' && extraction
-                  ? {
-                      extractionCoverage: extraction.extractionCoverage ?? null,
-                      warnings: extraction.warnings ?? [],
-                      unsupportedContent: extraction.unsupportedContent ?? [],
-                      ocrMeanConfidence: extraction.ocrQuality?.meanConfidence ?? null,
-                      lowQualityAbstain: Boolean(extraction.ocrQuality?.lowQualityAbstain),
-                      ...(extraction.paragraphs ? { paragraphs: extraction.paragraphs } : {}),
-                      ...(extraction.pages ? { pages: extraction.pages } : {}),
-                    }
-                  : undefined;
-              void inference.analyseText(
-                activeText,
-                mode === 'text' ? 'paste' : 'file',
-                extraction?.fileName,
-                extractionContext,
-              );
+            if (canAnalyse && inference) {
+              if (isModelReady) {
+                runAnalysisNow();
+              } else if (isModelInstalled) {
+                void (async () => {
+                  const ok = await inference.loadModel('wasm');
+                  if (ok) {
+                    runAnalysisNow();
+                  }
+                })();
+              }
             }
           }}
         >

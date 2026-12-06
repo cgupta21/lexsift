@@ -189,9 +189,23 @@ export function ResultsPanel({ input, inference }: ResultsPanelProps) {
               </g>
             </svg>
           </div>
-          <h3>Awaiting real inference</h3>
+          <h3>
+            {!isExperimental
+              ? 'Detection engine disabled'
+              : inference?.modelState === 'ready'
+                ? 'Engine ready'
+                : inference?.cacheStatus?.installed
+                  ? 'Cached model not loaded'
+                  : 'Local AI engine not initialized'}
+          </h3>
           <p id="result-message">
-            Your detection report will appear here after a validated model is integrated.
+            {!isExperimental
+              ? 'Experimental local inference is disabled in this build.'
+              : inference?.modelState === 'ready'
+                ? 'Paste text or upload a document, then click Analyse content.'
+                : inference?.cacheStatus?.installed
+                  ? 'The 119.67 MB INT8 model is cached locally. Initialize it in the Input panel to run analysis.'
+                  : 'Download and enable the local INT8 RoBERTa model (119.67 MB) in the Input panel to analyse content on-device.'}
           </p>
         </div>
       )}

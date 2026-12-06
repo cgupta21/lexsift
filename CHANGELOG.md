@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.0.0-beta.2 (2026-12-06) — Production WASM Hotfix & Workspace UX Closure
+
+### Fixed
+- **Production ONNX Runtime WASM (`Unexpected token '<'`)**: Bundled `ort-wasm-simd-threaded.mjs` and `ort-wasm-simd-threaded.wasm` (`14.16 MiB`) into `dist/ort-wasm/` via `vite.config.ts` so Cloudflare Pages serves valid WASM/JS assets instead of SPA `index.html` fallback.
+- **Poisoned Cache Recovery**: Added `/ort-wasm/` payload validation (`text/html` rejection and `\0asm` magic-byte check) and automatic healing in `src/inference/modelCache.ts` without invalidating or re-downloading cached `model_int8.onnx` weights.
+- **Worker Error & Stalled Loading Guards**: Added `error` and `messageerror` listeners in `BrowserInferenceEngine` (`loadModel` and `analyse`) and duplicate-call guards in `useBrowserInference` to prevent indefinite loading states.
+
+### Improved
+- **Seamless Workspace AI & OCR Initialization**: Added explicit-consent inline AI (`#workspace-init-ai-btn`) and OCR (`#workspace-init-ocr-btn`) controls directly in the Detector `InputPanel` with genuine MB/percentage download progress, cancellation, retry, automatic analysis continuation once initialized, and automatic image/scan re-extraction after OCR setup. **Engine manager** is now optional for normal analysis.
+- **Clearer Status & No Misleading Placeholders**: Removed unavailable `ModernBERT` placeholder card from `EngineView`, updated `ResultsPanel` empty-state messaging, and distinguished local cache storage (`INSTALLED (CACHED) — NOT LOADED`) from runtime readiness (`READY`).
+
 ## v1.0.0-beta.1 (2026-12-06) — Official Experimental Release
 
 ### Added

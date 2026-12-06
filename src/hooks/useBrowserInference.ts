@@ -36,7 +36,7 @@ export interface BrowserInferenceController {
   readonly analysisProgress: InferenceProgressEvent | null;
   readonly report: ExtendedDetectionReport | null;
   readonly errorMessage: string | null;
-  readonly loadModel: (provider: BrowserExecutionProvider) => Promise<void>;
+  readonly loadModel: (provider: BrowserExecutionProvider) => Promise<boolean>;
   readonly cancelLoad: () => void;
   readonly unloadModel: () => Promise<void>;
   readonly removeModel: () => Promise<void>;
@@ -112,15 +112,17 @@ export function useBrowserInference(): BrowserInferenceController {
   }, []);
 
   const loadModel = useCallback(
-    async (provider: BrowserExecutionProvider) => {
+    async (provider: BrowserExecutionProvider): Promise<boolean> => {
       if (!EXPERIMENTAL_INFERENCE_ENABLED) {
-        return;
+        return false;
+      }
+      if (loadAbortRef.current) {
+        return false;
       }
       if (!engineRef.current) {
         engineRef.current = new BrowserInferenceEngine();
       }
 
-      loadAbortRef.current?.abort();
       const controller = new AbortController();
       loadAbortRef.current = controller;
 
@@ -140,15 +142,17 @@ export function useBrowserInference(): BrowserInferenceController {
         setLoadInfo(res);
         setModelState('ready');
         await refreshCacheStatus();
+        return true;
       } catch (err) {
         await refreshCacheStatus();
         if (err instanceof InferenceError && err.code === 'ABORTED') {
           setModelState('idle');
           setErrorMessage('Model loading cancelled.');
-          return;
+          return false;
         }
         setModelState('error');
         setErrorMessage(err instanceof Error ? err.message : 'Failed to load model.');
+        return false;
       } finally {
         if (loadAbortRef.current === controller) {
           loadAbortRef.current = null;

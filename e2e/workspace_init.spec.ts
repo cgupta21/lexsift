@@ -55,15 +55,17 @@ test.describe('Phase 10B Workspace AI & OCR Initialization', () => {
     await expect(page.locator('#result-tag')).toHaveText('NOT CONNECTED');
     await expect(page.locator('#analyse')).toBeDisabled();
 
-    // Explicit download consent in workspace
-    await expect(page.locator('#workspace-init-ai-btn')).toBeVisible();
-    await page.locator('#workspace-init-ai-btn').click();
-    await expect(page.locator('#result-tag')).toHaveText('READY', { timeout: 60_000 });
+    // Verify no horizontal overflow on desktop or mobile
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(hasOverflow).toBe(false);
 
+    // Paste text first, then give explicit download consent -> auto-continues to analysis
     await page.locator('#content').fill(samples.ai);
-    await expect(page.locator('#analyse')).toBeEnabled();
-    await page.locator('#analyse').click();
-    await expect(page.locator('#result-tag')).toHaveText('AI-LIKE', { timeout: 30_000 });
+    await expect(page.locator('#workspace-init-ai-btn')).toContainText('Download & analyse');
+    await page.locator('#workspace-init-ai-btn').click();
+    await expect(page.locator('#result-tag')).toHaveText('AI-LIKE', { timeout: 60_000 });
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);

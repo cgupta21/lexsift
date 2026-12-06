@@ -90,7 +90,19 @@ export class BrowserInferenceEngine implements InferenceEngine {
     return new Promise<ModelLoadResult>((resolve, reject) => {
       const cleanup = () => {
         worker.removeEventListener('message', onMessage);
+        worker.removeEventListener('error', onWorkerError);
+        worker.removeEventListener('messageerror', onWorkerError);
         options.signal?.removeEventListener('abort', onAbort);
+      };
+
+      const onWorkerError = () => {
+        cleanup();
+        reject(
+          new InferenceError(
+            'MODEL_LOAD_FAILED',
+            'Inference worker encountered an unexpected error while loading the model.',
+          ),
+        );
       };
 
       const onAbort = () => {
@@ -129,6 +141,8 @@ export class BrowserInferenceEngine implements InferenceEngine {
       };
 
       worker.addEventListener('message', onMessage);
+      worker.addEventListener('error', onWorkerError);
+      worker.addEventListener('messageerror', onWorkerError);
       options.signal?.addEventListener('abort', onAbort, { once: true });
 
       const loadMsg: WorkerRequest = {
@@ -169,7 +183,19 @@ export class BrowserInferenceEngine implements InferenceEngine {
       const cleanup = () => {
         clearTimeout(timeoutHandle);
         worker.removeEventListener('message', onMessage);
+        worker.removeEventListener('error', onWorkerError);
+        worker.removeEventListener('messageerror', onWorkerError);
         request.signal?.removeEventListener('abort', onAbort);
+      };
+
+      const onWorkerError = () => {
+        cleanup();
+        reject(
+          new InferenceError(
+            'INFERENCE_FAILED',
+            'Inference worker encountered an unexpected error during analysis.',
+          ),
+        );
       };
 
       const onAbort = () => {
@@ -200,6 +226,8 @@ export class BrowserInferenceEngine implements InferenceEngine {
       };
 
       worker.addEventListener('message', onMessage);
+      worker.addEventListener('error', onWorkerError);
+      worker.addEventListener('messageerror', onWorkerError);
       request.signal?.addEventListener('abort', onAbort, { once: true });
 
       const inferMsg: WorkerRequest = {

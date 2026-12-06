@@ -30,3 +30,21 @@
 
 1. Holdout metrics (`release_holdout.jsonl`, `n = 447`): `0.0%` FPR (`[0.0%, 1.88%]`), `59.76%` overall AI recall (`85.71%` on `>= 300w`), `64.43%` overall coverage (`83.02%` on `>= 300w`).
 2. Physical mobile devices were not tested (verified at `390x844` responsive desktop emulation).
+
+---
+
+## Phase 10B, 10C & 10D Closure (`v1.0.0-beta.2`)
+
+- **Phase 10B Production Hotfix (`879b171`)**:
+  - Fixed production `Unexpected token '<'` by emitting `dist/ort-wasm/ort-wasm-simd-threaded.mjs` (`24.7 KB`) and `dist/ort-wasm/ort-wasm-simd-threaded.wasm` (`14.16 MiB`) in `vite.config.ts` and adding poisoned `/ort-wasm/` cache detection/healing in `src/inference/modelCache.ts` while preserving cached `model_int8.onnx`.
+  - Added explicit-consent inline AI & OCR initialization in `InputPanel.tsx` (`#workspace-init-ai-btn`, `#workspace-init-ocr-btn`), making Engine Manager optional.
+- **Live `https://lexsift.pages.dev` Verification After `879b171` (`task-2126`)**:
+  - Full remote Hugging Face install (`14,718 ms`), `/ort-wasm/` execution, and inference on `https://lexsift.pages.dev`: `AI-LIKE` (`aiScore: "0.990"`), `0` console/page errors.
+  - Poisoned `/ort-wasm/ort-wasm-simd-threaded.mjs` (`text/html`) cache recovery on `https://lexsift.pages.dev`: healed runtime and completed inference (`AI-LIKE`, `0.990`) with **`0` Hugging Face `model_int8.onnx` re-downloads** (`hfModelHitsOnRecovery: 0`).
+- **Phase 10C Backend Feasibility Prototype (`backend/`, isolated, NOT deployed)**:
+  - Prototyped FastAPI + `onnxruntime` CPU (`1.32.0`) + `tokenizers` (`0.23.3`) with exact preprocessing, Platt calibration, aggregation, and abstention parity (`8/8` fixtures matched, `0` token mismatches, `maxLogitDiff: 0.0`, `maxProbDiff: 0.0`).
+  - Measured under Render free-tier constraints (`512 MB RAM / 0.1 CPU`): `2,469.82 ms` cold startup, `386.97 MB` peak RSS (`within512MbLimit: true`), `515.62 ms` CPU / `5.16 s` projected at `0.1 CPU` (450w), `1,046.88 ms` CPU / `10.47 s` projected at `0.1 CPU` (900w), `5,281.25 ms` CPU / `52.81 s` projected at `0.1 CPU` (4,500w, 12 windows).
+  - **Decision**: **NO-GO** for Render free tier (`512 MB RAM / 0.1 CPU`) due to `0.1 CPU` latency exceeding the `<= 5s` warm target on ordinary `300–1000`-word documents. Client-side architecture retained; `backend/` preserved isolated for future `>= 1 vCPU / >= 1 GB RAM` evaluation.
+- **Phase 10D UX Closure (`v1.0.0-beta.2`)**:
+  - Added automatic analysis continuation after workspace AI initialization, genuine MB/percentage download progress, worker `error`/`messageerror` guards, distinct cache vs. runtime readiness labels, and removed unavailable `ModernBERT` placeholder card from `EngineView`.
+  - Verified `typecheck`, `lint`, `35/35` unit tests, `build`, `check:assets`, and `e2e/workspace_init.spec.ts` (`4/4` passed across `[desktop]` and `[mobile]` `390x844`).
