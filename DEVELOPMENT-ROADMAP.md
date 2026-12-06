@@ -81,6 +81,10 @@
 - **Release Decision**: **CONDITIONAL GO** — public extraction workspace ready; keep `VITE_ENABLE_EXPERIMENTAL_INFERENCE=false` until recall/coverage targets and WebKit offline-cache E2E are met.
 - **Phase 09A Blocker Closure (Completed)**: Closed WebKit verification via same-origin streaming server (`e2e/webkit_same_origin_closure.spec.ts` passed in Chromium `13.5s`, Firefox `16.2s`, WebKit `14.8s` with `0` skips), verified realistic-font OCR (`0.0` CER/WER, `95%` confidence, `2,407 ms`, downstream `AI-LIKE`), added `#experimental-disclosure` (`300+` English words recommended), and verified `35/35` unit tests + `31` `dist/` assets `<= 25 MiB` (`PHASE-09A-REPORT.md`). Limited experimental opt-in mode is technically ready; general public AI inference remains disabled.
 
+## Phase 10 — Official Experimental Production Release (`v1.0.0-beta.1`, Completed)
+- Configured `1.0.0-beta.1` (`package.json`, `CHANGELOG.md`, `README.md`), enabled opt-in experimental inference availability (`VITE_ENABLE_EXPERIMENTAL_INFERENCE !== 'false'`, inactive by default until explicit consent), and pushed `73ba38fe5964eafa6128b68fabbed431e3873632` + annotated tag `v1.0.0-beta.1` (`e1fec2cb6bb0e950c0eb0ecba13632e1fc289649`) to GitHub.
+- Verified live `https://lexsift.pages.dev` deployment (`index-qhQ5aJ4z.js`, CSP headers, `0` automatic model downloads, `390x844` responsive, local DOCX extraction, offline reload, `0` CSP/console errors in Chromium & WebKit; `PHASE-10-REPORT.md`).
+
 ## Phase 02B — Extended Local Document Extraction (Planned)
 - Implement `DocumentExtractor` adapters for PDF, DOCX, RTF, and client-side OCR (PNG/JPG) while preserving the 5 MiB / 500k character safety bounds or updated streaming limits.
 - Register new extractors in `src/extraction/textExtractor.ts` without modifying UI components.
