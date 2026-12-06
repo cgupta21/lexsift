@@ -258,8 +258,8 @@ export class BrowserInferenceEngine implements InferenceEngine {
         : Math.round((1 - Math.abs(calibratedAiProb - 0.5) * 2) * 1000) / 1000;
 
     return {
-      humanLikeScore: Math.round((1 - calibratedAiProb) * 1000) / 1000,
-      aiLikeScore: Math.round(calibratedAiProb * 1000) / 1000,
+      humanLikeScore: Math.round((1 - calibratedAiProb) * 10000) / 10000,
+      aiLikeScore: Math.round(calibratedAiProb * 10000) / 10000,
       uncertainScore,
       passages: agg.passages,
       modelId: 'roberta',

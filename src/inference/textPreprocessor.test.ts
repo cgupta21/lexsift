@@ -47,6 +47,16 @@ describe('textPreprocessor & Python parity', () => {
     const medAssess = validateAndAssessInput(medText);
     expect(medAssess.insufficientLength).toBe(false);
     expect(medAssess.shortTextWarning).toBe(true);
+    expect(medAssess.warnings[0]).toContain('300+ English words');
+
+    const below300Text = Array.from({ length: 220 }, () => 'word').join(' ');
+    const below300Assess = validateAndAssessInput(below300Text);
+    expect(below300Assess.shortTextWarning).toBe(true);
+    expect(below300Assess.warnings[0]).toContain('does not guarantee accurate classification');
+
+    const longEnoughText = Array.from({ length: 320 }, () => 'word').join(' ');
+    const longEnoughAssess = validateAndAssessInput(longEnoughText);
+    expect(longEnoughAssess.shortTextWarning).toBe(false);
     expect(classifyCalibratedScore(0.99, PRIMARY_CALIBRATION_CONFIG, medAssess)).toBe('AI-like');
     expect(classifyCalibratedScore(0.1, PRIMARY_CALIBRATION_CONFIG, medAssess)).toBe('Human-like');
     expect(classifyCalibratedScore(0.5, PRIMARY_CALIBRATION_CONFIG, medAssess)).toBe('Uncertain');

@@ -5,6 +5,10 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
+const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'package.json'), 'utf-8')) as {
+  version: string;
+};
+
 const MIME_TYPES: Record<string, string> = {
   '.json': 'application/json; charset=utf-8',
   '.onnx': 'application/octet-stream',
@@ -84,11 +88,23 @@ function localExperimentalInferencePlugin(): Plugin {
           fs.copyFileSync(srcPath, path.join(targetWasmDir, fileName));
         }
       }
+      const swDistPath = path.join(outDir, 'sw.js');
+      if (fs.existsSync(swDistPath)) {
+        const swContent = fs.readFileSync(swDistPath, 'utf-8');
+        const versionedSw = swContent.replace(
+          /const SHELL_CACHE_NAME = '[^']+';/,
+          `const SHELL_CACHE_NAME = 'lexsift-shell-v${pkg.version}';`,
+        );
+        fs.writeFileSync(swDistPath, versionedSw, 'utf-8');
+      }
     },
   };
 }
 
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
   plugins: [react(), localExperimentalInferencePlugin()],
   worker: {
     format: 'es',

@@ -36,13 +36,16 @@ button {
 
 button:disabled {
   cursor: not-allowed;
+  opacity: 0.48;
 }
 
 button:focus-visible,
 a:focus-visible,
+input:focus-visible,
+select:focus-visible,
 textarea:focus-visible {
   outline: 2px solid var(--gold);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 a {
@@ -480,7 +483,8 @@ footer {
   align-items: center;
   gap: 10px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .small img {
@@ -494,8 +498,14 @@ footer {
 }
 
 footer button {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+footer button:hover {
+  color: var(--text);
 }
 
 .dropzone {
@@ -544,7 +554,8 @@ pre {
   max-height: 120px;
   overflow: auto;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .sr {
@@ -755,4 +766,15 @@ dialog.lexsift-modal {
 
 dialog.lexsift-modal::backdrop {
   background: rgba(10, 10, 14, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

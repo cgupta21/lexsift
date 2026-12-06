@@ -1,4 +1,4 @@
-# LEXSIFT (`v1.0.0-beta.1`)
+# LEXSIFT (`v1.0.0-beta.3`)
 
 **Look beyond the words.** A private, zero-cost, 100% client-side document extraction and experimental AI-text analysis workspace.
 
@@ -29,9 +29,10 @@ LEXSIFT inspects written content locally inside your browser using Web Workers, 
 
 - **Zero Server Uploads**: All extraction, tokenization, neural inference, passage highlighting, and report generation execute locally in the browser.
 - **Explicit Consent & Separate Caches**:
-  - AI inference is **inactive by default** (`NOT CONNECTED`). Using experimental AI detection requires opening **Engine manager** and explicitly opting in to download the `119.67 MiB` INT8 ONNX model (`lexsift-model-cache-v1`).
+  - AI inference is **inactive by default** (`NOT CONNECTED`). Using experimental AI detection requires explicit user consent directly in the Detector workspace (or **Engine manager**) to download the `119.67 MiB` INT8 ONNX model (`lexsift-model-cache-v1`).
   - Client-side OCR requires separate explicit consent to download `eng.traineddata.gz` (`10.42 MiB`) into an isolated cache (`lexsift-ocr-cache-v1`).
-- **Offline Support**: Service Worker (`public/sw.js`) caches the app shell; once the model and/or OCR data are installed, extraction, inference, passage highlighting, and PDF/JSON/CSV/TXT report export work offline.
+- **Service Worker & Cache Lifecycle**: `public/sw.js` uses build-versioned shell caching (`lexsift-shell-v1.0.0-beta.3`) and purges obsolete shell caches while preserving `lexsift-model-cache-v1` and `lexsift-ocr-cache-v1`.
+- **Documentation**: Historical phase, research, security, and release reports are organized under `docs/phases/`, `docs/research/`, `docs/security/`, and `docs/release/`.
 - **Report Privacy Default**: Exported PDF, JSON, CSV, and TXT reports **exclude original document text by default**.
 
 ---

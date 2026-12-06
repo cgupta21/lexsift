@@ -41,7 +41,7 @@ describe('textExtractor', () => {
     const result = await extractLocalDocument(oversized);
 
     expect(result.status).toBe('too-large');
-    expect(result.infoMessage).toContain('5 MiB prototype limit');
+    expect(result.infoMessage).toContain('5 MiB local extraction limit');
   });
 
   it('rejects text exceeding 500,000 characters', async () => {

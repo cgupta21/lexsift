@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { BrowserInferenceController } from '../hooks/useBrowserInference';
 import type { DocumentInputState } from '../hooks/useDocumentInput';
+import { describeClassificationGuidance } from '../inference/classificationGuidance';
 import {
   resolvePassageSpans,
   summarizeSpanDistribution,
@@ -57,13 +58,19 @@ export function ResultsPanel({ input, inference }: ResultsPanelProps) {
 
   const humanScore =
     report?.humanLikeScore !== null && report?.humanLikeScore !== undefined
-      ? report.humanLikeScore.toFixed(3)
+      ? report.humanLikeScore.toFixed(4)
       : '—';
   const aiScore =
     report?.aiLikeScore !== null && report?.aiLikeScore !== undefined
-      ? report.aiLikeScore.toFixed(3)
+      ? report.aiLikeScore.toFixed(4)
       : '—';
-  const uncertainScore = report?.classification === 'Uncertain' ? 'ABSTAINED' : '—';
+
+  const guidance = useMemo(() => {
+    if (!report) {
+      return null;
+    }
+    return describeClassificationGuidance(report, input?.metrics.words ?? 0);
+  }, [report, input?.metrics.words]);
 
   const totalTokens = report?.tokenCoverage?.totalTokens ?? 0;
   const analyzedTokens = report?.tokenCoverage?.analyzedTokens ?? 0;
@@ -144,33 +151,41 @@ export function ResultsPanel({ input, inference }: ResultsPanelProps) {
       ) : report ? (
         <div className="empty" style={{ minHeight: '164px', textAlign: 'left', alignItems: 'flex-start' }}>
           <h3>
-            {report.classification ?? 'Uncertain'}
-            {report.heterogeneous ? ' (Mixed signals)' : ''}
+            {report.heterogeneous ? 'Mixed passage signals' : 'Calibrated assessment'}
           </h3>
           <p id="result-message" style={{ maxWidth: '100%' }}>
-            Platt-calibrated likelihood ({report.activeProvider.toUpperCase()},{' '}
-            {String(report.inferenceTimeMs)} ms
-            {report.windowCount
-              ? `, ${String(report.windowCount)} window${report.windowCount === 1 ? '' : 's'}`
-              : ''}
-            ).{' '}
-            {report.tokenCoverage
-              ? `Analysed ${String(analyzedTokens)} of ${String(totalTokens)} tokens (${String(
-                  coveragePct,
-                )}% coverage${unanalysedTokens > 0 ? `, ${String(unanalysedTokens)} unanalysed` : ''}).`
-              : ''}
-            {report.uncertainRegionCount && report.uncertainRegionCount > 0
-              ? ` ${String(report.uncertainRegionCount)} uncertain window${report.uncertainRegionCount === 1 ? '' : 's'}.`
-              : ''}
+            {guidance?.explanation}{' '}
+            <span style={{ color: 'var(--muted)' }}>
+              ({report.activeProvider.toUpperCase()}, {String(report.inferenceTimeMs)} ms
+              {report.windowCount
+                ? `, ${String(report.windowCount)} window${report.windowCount === 1 ? '' : 's'}`
+                : ''}
+              )
+            </span>
+          </p>
+          {guidance?.borderlineNote && (
+            <p className="small-note" id="result-borderline" style={{ color: 'var(--gold)', marginTop: '4px' }}>
+              {guidance.borderlineNote}
+            </p>
+          )}
+          <p className="small-note" id="result-thresholds" style={{ marginTop: '4px' }}>
+            {guidance?.thresholdBandText}
           </p>
           <p className="small-note" id="result-meta-details" style={{ marginTop: '4px' }}>
-            {String(metadata.wordCount)} words · {String(metadata.characterCount)} chars · Spans:
-            AI-like {String(distribution.aiSpans)}, Human-like {String(distribution.humanSpans)},
-            Uncertain {String(distribution.uncertainSpans)}
+            {String(metadata.wordCount)} words · {String(metadata.characterCount)} chars
+            {report.tokenCoverage
+              ? ` · ${String(analyzedTokens)}/${String(totalTokens)} tokens (${String(coveragePct)}%${unanalysedTokens > 0 ? `, ${String(unanalysedTokens)} unanalysed` : ''})`
+              : ''}
+            {' · '}Spans: AI-like {String(distribution.aiSpans)}, Human-like{' '}
+            {String(distribution.humanSpans)}, Uncertain {String(distribution.uncertainSpans)}
             {distribution.unanalysedSpans > 0
               ? `, Unanalysed ${String(distribution.unanalysedSpans)}`
-              : ''}{' '}
-            · Model {report.modelRevision?.slice(0, 8) ?? 'f9cdb14d'} ({report.calibrationMethod ?? 'platt'})
+              : ''}
+            {report.windowCount === 1
+              ? ' · Single-window granularity (entire input evaluated as one 512-token window)'
+              : ''}
+            {' · '}Model {report.modelRevision?.slice(0, 8) ?? 'f9cdb14d'} (
+            {report.calibrationMethod ?? 'platt'})
           </p>
           {combinedWarnings.length > 0 && (
             <p className="small-note" id="result-warnings" style={{ color: 'var(--gold)' }}>
@@ -213,18 +228,24 @@ export function ResultsPanel({ input, inference }: ResultsPanelProps) {
       <div className="result-stats">
         <div>
           <i className="gold" />
-          <span>Human-like</span>
+          <span>Human-like likelihood</span>
           <b id="stat-human">{humanScore}</b>
         </div>
         <div>
           <i className="pink" />
-          <span>AI-like</span>
+          <span>AI-like likelihood</span>
           <b id="stat-ai">{aiScore}</b>
         </div>
         <div>
           <i className="gray" />
-          <span>Uncertain</span>
-          <b id="stat-uncertain">{uncertainScore}</b>
+          <span>Threshold band</span>
+          <b id="stat-uncertain">
+            {report
+              ? report.classification === 'Uncertain'
+                ? 'Uncertain'
+                : 'Resolved'
+              : '—'}
+          </b>
         </div>
       </div>
 

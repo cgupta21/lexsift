@@ -2,6 +2,7 @@ import type { BrowserInferenceController } from '../hooks/useBrowserInference';
 import type { DocumentInputState } from '../hooks/useDocumentInput';
 import type { EngineActivity } from '../hooks/useLexicalEngineCanvas';
 import type { OcrManagerController } from '../hooks/useOcrManager';
+import { APP_VERSION } from '../version';
 import { InputPanel } from './InputPanel';
 import { LexicalEngineCanvas } from './LexicalEngineCanvas';
 import { ResultsPanel } from './ResultsPanel';
@@ -41,7 +42,7 @@ export function DetectorView({ input, inference, ocr }: DetectorViewProps) {
           <h2>Content analysis</h2>
         </div>
         <span className="status">
-          <span className="dot" /> Frontend preview
+          <span className="dot" /> Beta · v{APP_VERSION}
         </span>
       </div>
 
@@ -68,7 +69,7 @@ export function DetectorView({ input, inference, ocr }: DetectorViewProps) {
         <div>
           <span>03 / ACCESS</span>
           <strong>No account required</strong>
-          <p>No paid API or server inference planned.</p>
+          <p>Runs entirely in your browser with no document uploads.</p>
         </div>
       </div>
     </section>

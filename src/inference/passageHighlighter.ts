@@ -26,6 +26,21 @@ export interface PassageDistributionSummary {
   readonly totalChars: number;
 }
 
+function isPureMarkdownFormattingOrWhitespace(slice: string): boolean {
+  // Strip Markdown formatting markers (headings, bold/italic, lists, blockquotes, rules, inline/fenced code delimiters, table pipes, link punctuation)
+  const stripped = slice
+    .replace(/```[^\n]*/g, '')
+    .replace(/~~~[^\n]*/g, '')
+    .replace(/`/g, '')
+    .replace(/^\s*#{1,6}\s*/gm, '')
+    .replace(/^\s*>\s*/gm, '')
+    .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, '')
+    .replace(/^\s*[-*_]{3,}\s*$/gm, '')
+    .replace(/[*_~|[\]()#>-]/g, '')
+    .trim();
+  return stripped.length === 0;
+}
+
 /**
  * Resolves potentially overlapping token-window PassageEvidence into disjoint, contiguous
  * character spans over originalText without double-counting. Disagreements across overlapping
@@ -108,9 +123,45 @@ export function resolvePassageSpans(
     });
   }
 
+  // Absorb Unanalysed spans that consist exclusively of Markdown formatting markers/whitespace
+  // into adjacent analysed spans so formatting syntax is not misreported as unanalysed prose.
+  const hasAnalysed = atomic.some((s) => s.label !== 'Unanalysed');
+  const normalized: Array<Omit<ResolvedPassageSpan, 'spanIndex'>> = [];
+  for (let i = 0; i < atomic.length; i += 1) {
+    const cur = atomic[i];
+    if (!cur) {
+      continue;
+    }
+    if (
+      hasAnalysed &&
+      cur.label === 'Unanalysed' &&
+      isPureMarkdownFormattingOrWhitespace(cur.text)
+    ) {
+      const prev = normalized[normalized.length - 1];
+      const next = atomic[i + 1];
+      if (prev && prev.label !== 'Unanalysed' && prev.pageNumber === cur.pageNumber) {
+        normalized[normalized.length - 1] = {
+          ...prev,
+          endOffset: cur.endOffset,
+          text: originalText.slice(prev.startOffset, cur.endOffset),
+        };
+        continue;
+      }
+      if (next && next.label !== 'Unanalysed' && next.pageNumber === cur.pageNumber) {
+        atomic[i + 1] = {
+          ...next,
+          startOffset: cur.startOffset,
+          text: originalText.slice(cur.startOffset, next.endOffset),
+        };
+        continue;
+      }
+    }
+    normalized.push(cur);
+  }
+
   // Merge consecutive spans that share identical label, disagreement, pageNumber, and windows
   const merged: ResolvedPassageSpan[] = [];
-  for (const cur of atomic) {
+  for (const cur of normalized) {
     const prev = merged[merged.length - 1];
     const sameWindows =
       prev !== undefined &&

@@ -365,7 +365,8 @@ export function buildClipboardSummary(payload: ExportReportPayload): string {
   return [
     `LEXSIFT Analysis (${payload.document.fileName})`,
     `Assessment: ${payload.assessment.classification}${payload.assessment.heterogeneous ? ' (Mixed signals)' : ''}`,
-    `Scores: Human-like=${payload.assessment.humanLikeScore !== null ? payload.assessment.humanLikeScore.toFixed(3) : '—'}, AI-like=${payload.assessment.aiLikeScore !== null ? payload.assessment.aiLikeScore.toFixed(3) : '—'}`,
+    `Scores (calibrated likelihood, not % AI-written): Human-like=${payload.assessment.humanLikeScore !== null ? payload.assessment.humanLikeScore.toFixed(4) : '—'}, AI-like=${payload.assessment.aiLikeScore !== null ? payload.assessment.aiLikeScore.toFixed(4) : '—'}`,
+    `Thresholds: Human-like <= 0.2907 | Uncertain 0.2908–0.9768 | AI-like >= 0.9769`,
     `Coverage: ${String(payload.assessment.analyzedTokens)}/${String(payload.assessment.totalTokens)} tokens (${String(Math.round(payload.assessment.coverageRatio * 100))}%), ${String(payload.assessment.windowCount)} window(s)`,
     `Model: ${payload.model.modelId} (${payload.model.revision.slice(0, 8)}, ${payload.model.calibrationMethod})`,
     `Note: ${payload.disclaimer}`,

@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.0-beta.3 (2026-12-06) — Consolidated UX, SEO & Production Polish
+
+### Improved
+- **Classification Clarity & Results Presentation**: Displayed exact 4-decimal calibrated thresholds (`Human-like <= 0.2907`, `Uncertain 0.2907–0.9769`, `AI-like >= 0.9769`), threshold-based vs. non-threshold safeguard explanations, contextual borderline guidance, single-window granularity notices, consistent 4-decimal report exports/clipboard summaries, and removed redundant `ABSTAINED` / duplicate verdict labels.
+- **Short-Text & Markdown Mapping**: Extended short-text guidance to `< 300` words while preserving `< 50`-word mandatory abstention; absorbed pure Markdown formatting markers (`#`, `**`, `*`, `-`, `` ` ``, ```` ``` ````) into adjacent analysed spans without concealing genuinely unanalysed prose.
+- **Production Terminology & Single-Source Version**: Replaced `prototype` / `Frontend preview` wording with `Beta · v1.0.0-beta.3` derived from `package.json` (`APP_VERSION`), plus `Runs entirely in your browser`, `No document uploads`, `No account required`, and `On-device AI analysis`.
+- **SEO, Social Preview & PWA Manifest**: Added canonical URL, Open Graph, Twitter `summary_large_image` metadata, `1200x630` `public/assets/og-preview.png`, `<noscript>` fallback, and updated `public/manifest.webmanifest` (`id`, `start_url`, `scope`, `maskable` `512x512` icon).
+- **Service Worker, Cloudflare Headers, CSP & Accessibility**: Injected build-versioned `SHELL_CACHE_NAME` into `dist/sw.js` during `vite build` (preserving `lexsift-model-cache-v1` and `lexsift-ocr-cache-v1`), added `immutable` caching for `/assets/*` and `must-revalidate` for mutable files in `public/_headers`, removed unused `https://cdn.jsdelivr.net` from CSP `connect-src`, improved `:focus-visible`, `:disabled`, footer contrast/readability, and `prefers-reduced-motion` support, and organized historical `.md` reports under `docs/`.
+
 ## v1.0.0-beta.2 (2026-12-06) — Production WASM Hotfix & Workspace UX Closure
 
 ### Fixed

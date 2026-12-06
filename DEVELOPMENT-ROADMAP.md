@@ -89,6 +89,9 @@
   - Fixed production `/ort-wasm/` `Unexpected token '<'` (`879b171`) and verified live `https://lexsift.pages.dev` inference (`AI-LIKE`, `0.990`) plus poisoned-cache recovery (`0` model re-downloads).
   - Evaluated isolated FastAPI + ONNX Runtime CPU prototype (`backend/`) under Render `512 MB / 0.1 CPU` constraints (`8/8` parity, `386.97 MB` peak RSS, `5.16–10.47 s` projected `0.1 CPU` warm latency) -> **NO-GO** for free tier; retained client-side architecture and preserved `backend/` unlinked.
   - Added workspace auto-continuation, worker error guards, genuine download progress, and removed unavailable model placeholder cards (`v1.0.0-beta.2`, `4/4` desktop & mobile workspace E2E).
+- **Phase 10F Consolidated UX, SEO & Production Polish (`v1.0.0-beta.3`, Completed)**:
+  - Added 4-decimal threshold clarity & borderline/safeguard guidance (`classificationGuidance.ts`), `< 300`-word guidance, pure Markdown formatting span absorption (`passageHighlighter.ts`), single-source `APP_VERSION`, SEO/OG/Twitter metadata + `og-preview.png`, `<noscript>` fallback, build-versioned `dist/sw.js` shell cache, Cloudflare `public/_headers` caching, tightened CSP (removed unused `cdn.jsdelivr.net`), accessibility/reduced-motion CSS, and `docs/{phases,research,security,release}/` organization.
+  - Investigated WASM threading (`crossOriginIsolated: false`, `numThreads: 1`, `2616 ms` warm) and retained single-threaded WASM after confirming HF/Tessdata lack `CORP: cross-origin` and WebKit lacks `COEP: credentialless`.
 
 ## Phase 02B — Extended Local Document Extraction (Planned)
 - Implement `DocumentExtractor` adapters for PDF, DOCX, RTF, and client-side OCR (PNG/JPG) while preserving the 5 MiB / 500k character safety bounds or updated streaming limits.

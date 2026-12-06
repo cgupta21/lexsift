@@ -127,7 +127,7 @@ export async function extractLocalDocument(file: File): Promise<ExtractionResult
       extension,
       text: '',
       previewText: '',
-      infoMessage: `${baseInfo} — File exceeds the 5 MiB prototype limit.`,
+      infoMessage: `${baseInfo} — File exceeds the 5 MiB local extraction limit.`,
     };
   }
 

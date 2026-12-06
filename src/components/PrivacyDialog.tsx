@@ -33,9 +33,9 @@ export function PrivacyDialog({ open, onClose }: PrivacyDialogProps) {
     <dialog ref={dialogRef} id="privacy" onClose={onClose}>
       <h2>Privacy</h2>
       <p>
-        This prototype processes TXT and Markdown locally. It does not send text or documents to
-        a server, use analytics, or persist input. Reloading clears your content. Future model
-        distribution and processing will require separate verification.
+        LEXSIFT runs entirely in your browser. Document extraction, OCR, and on-device AI analysis
+        happen locally with no document uploads, no analytics, and no account required. Reloading
+        clears your current input.
       </p>
       <button id="close-privacy" type="button" className="primary" onClick={onClose}>
         Close

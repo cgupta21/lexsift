@@ -108,18 +108,18 @@ export function validateAndAssessInput(rawText: string): InputSafeguardResult {
 
   const wordCount = cleanedText.split(/\s+/u).filter(Boolean).length;
   const insufficientLength = wordCount < 50;
-  const shortTextWarning = wordCount >= 50 && wordCount < 150;
+  const shortTextWarning = wordCount >= 50 && wordCount < 300;
   const unsupportedLanguage = isUnsupportedNonLatinScript(cleanedText);
   const dialogueFragmentWarning = isDialogueOrShortFragment(rawText);
 
   const warnings: string[] = [];
   if (insufficientLength) {
     warnings.push(
-      `Insufficient text (${String(wordCount)} words). Minimum 50 words required for a calibrated classification; 150+ words recommended.`,
+      `Insufficient text (${String(wordCount)} words). Minimum 50 words required for a calibrated classification; 300+ English words recommended (longer text does not guarantee accurate classification).`,
     );
   } else if (shortTextWarning) {
     warnings.push(
-      `Short text (${String(wordCount)} words). Reliability is reduced below 150 words.`,
+      `Short text (${String(wordCount)} words). 300+ English words recommended for more reliable analysis; longer text does not guarantee accurate classification.`,
     );
   }
 

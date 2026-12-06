@@ -48,3 +48,16 @@
 - **Phase 10D UX Closure (`v1.0.0-beta.2`)**:
   - Added automatic analysis continuation after workspace AI initialization, genuine MB/percentage download progress, worker `error`/`messageerror` guards, distinct cache vs. runtime readiness labels, and removed unavailable `ModernBERT` placeholder card from `EngineView`.
   - Verified `typecheck`, `lint`, `35/35` unit tests, `build`, `check:assets`, and `e2e/workspace_init.spec.ts` (`4/4` passed across `[desktop]` and `[mobile]` `390x844`).
+
+---
+
+## Phase 10F Consolidated UX, SEO & Production Polish (`v1.0.0-beta.3`)
+
+- **P1/P2/P3 Implementation**:
+  - Exact 4-decimal calibrated thresholds (`0.2907` / `0.9769`), `describeClassificationGuidance` (`classificationGuidance.ts`), `< 300`-word guidance, pure Markdown formatting span absorption (`passageHighlighter.ts`), single-source `APP_VERSION` (`package.json`), and removal of `prototype`/`Frontend preview` wording.
+  - Added `index.html` SEO/OG/Twitter metadata, `1200x630` `public/assets/og-preview.png`, `public/assets/icon-512-maskable.png`, `<noscript>` fallback, build-versioned `SHELL_CACHE_NAME` in `dist/sw.js`, Cloudflare `public/_headers` caching rules, tightened CSP (removed unused `cdn.jsdelivr.net`), accessibility/reduced-motion CSS updates, and organized reports into `docs/{phases,research,security,release}/`.
+- **WASM Threading & COOP/COEP Investigation**:
+  - Measured `crossOriginIsolated: false`, `numThreads: 1`, `warmInferenceMs: 2616 ms`, `jsHeapMb: 9.54 MB`.
+  - Verified `huggingface.co` and `tessdata.projectnaptha.com` do not emit `Cross-Origin-Resource-Policy: cross-origin` and WebKit does not support `COEP: credentialless`. Retained single-threaded WASM without `COOP/COEP` to preserve cross-origin downloads and WebKit compatibility.
+- **Verification**:
+  - `typecheck`, `lint`, `38/38` unit tests (`12` files), `build`, `check:assets` (`35` files `<= 25 MiB`), `e2e/workspace_init.spec.ts` (`4/4` desktop & mobile), and Phase 10F SW/SEO/offline verification (`task-2265`) passed.

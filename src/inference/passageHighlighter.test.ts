@@ -89,4 +89,34 @@ describe('passageHighlighter', () => {
     expect(spans.some((s) => s.pageNumber === 1 && s.paragraphIds?.includes('p-1'))).toBe(true);
     expect(spans.some((s) => s.pageNumber === 2 && s.paragraphIds?.includes('p-2'))).toBe(true);
   });
+
+  it('absorbs pure Markdown formatting markers without concealing genuinely unanalysed prose', () => {
+    const mdText = '# Heading\n\n**Bold** and *italic* prose.\n\n- List item\n\n```\n```\n\nUnanalysed tail prose';
+    const proseStart = mdText.indexOf('Heading');
+    const proseEnd = mdText.indexOf('List item') + 'List item'.length;
+    const passages: PassageEvidence[] = [
+      {
+        windowIndex: 0,
+        tokenStart: 0,
+        tokenEnd: 20,
+        tokenCount: 20,
+        uniqueTokenWeight: 20,
+        startOffset: proseStart,
+        endOffset: proseEnd,
+        text: mdText.slice(proseStart, proseEnd),
+        aiProbability: 0.15,
+        classification: 'Human-like',
+        uncertain: false,
+        shortWindow: false,
+      },
+    ];
+
+    const spans = resolvePassageSpans(mdText, passages);
+    expect(spans[0]?.label).toBe('Human-like');
+    expect(spans[0]?.startOffset).toBe(0);
+    // Pure markdown formatting between proseEnd and 'Unanalysed tail prose' is absorbed or does not create a fake Unanalysed formatting-only span
+    const unanalysed = spans.filter((s) => s.label === 'Unanalysed');
+    expect(unanalysed.length).toBe(1);
+    expect(unanalysed[0]?.text).toContain('Unanalysed tail prose');
+  });
 });
