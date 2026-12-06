@@ -65,6 +65,22 @@ describe('modelCache & security allowlist', () => {
           if (url.endsWith('model_int8.onnx')) {
             return Promise.resolve(new Response(payload.slice(0)));
           }
+          if (url.endsWith('.mjs')) {
+            return Promise.resolve(
+              new Response('export default function ortWasm() { return {}; }', {
+                headers: { 'Content-Type': 'application/javascript; charset=utf-8' },
+              }),
+            );
+          }
+          if (url.endsWith('.wasm')) {
+            const wasmBytes = new Uint8Array(32);
+            wasmBytes.set([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]);
+            return Promise.resolve(
+              new Response(wasmBytes, {
+                headers: { 'Content-Type': 'application/wasm' },
+              }),
+            );
+          }
           return Promise.resolve(new Response('{}'));
         }),
       );
@@ -113,6 +129,25 @@ describe('modelCache & security allowlist', () => {
         signal: controller.signal,
       });
       expect(second.fromCache).toBe(true);
+
+      // 2b. Poisoned HTML /ort-wasm/ entry is healed without re-downloading model_int8.onnx
+      store.set(
+        `${origin}/ort-wasm/ort-wasm-simd-threaded.mjs`,
+        new Response('<!doctype html><html><body>SPA fallback</body></html>', {
+          headers: { 'Content-Type': 'text/html; charset=utf-8' },
+        }),
+      );
+      const healed = await loadOrFetchVerifiedModel({
+        spec,
+        baseUrl: '/local-models/fakespot-roberta-int8',
+        origin,
+        verifyIntegrity: true,
+        signal: controller.signal,
+      });
+      expect(healed.fromCache).toBe(true);
+      expect(healed.recoveredFromCorruptCache).toBe(false);
+      const healedMjs = await store.get(`${origin}/ort-wasm/ort-wasm-simd-threaded.mjs`)?.text();
+      expect(healedMjs).toContain('ortWasm');
       expect(second.recoveredFromCorruptCache).toBe(false);
 
       // 3. Corrupt cached model -> purge & recover

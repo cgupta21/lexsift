@@ -18,6 +18,7 @@ export interface DocumentInputState {
   metrics: TextMetrics;
   formattedMetrics: string;
   handleFileSelect: (file: File | undefined) => Promise<void>;
+  reprocessLastFile: () => Promise<void>;
   cancelExtraction: () => void;
   clear: () => void;
 }
@@ -31,6 +32,7 @@ export function useDocumentInput(ocrEnabled = false): DocumentInputState {
   );
   const fileReadIdRef = useRef<number>(0);
   const abortRef = useRef<AbortController | null>(null);
+  const lastFileRef = useRef<File | undefined>(undefined);
   const ocrEnabledRef = useRef<boolean>(ocrEnabled);
   ocrEnabledRef.current = ocrEnabled;
 
@@ -41,10 +43,11 @@ export function useDocumentInput(ocrEnabled = false): DocumentInputState {
     };
   }, []);
 
-  const handleFileSelect = useCallback(async (file: File | undefined) => {
+  const handleFileSelect = useCallback(async (file: File | undefined, overrideOcrEnabled?: boolean) => {
     if (!file) {
       return;
     }
+    lastFileRef.current = file;
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -64,7 +67,7 @@ export function useDocumentInput(ocrEnabled = false): DocumentInputState {
 
     const result = await extractDocumentWithWorker(file, {
       signal: controller.signal,
-      ocrEnabled: ocrEnabledRef.current,
+      ocrEnabled: overrideOcrEnabled ?? ocrEnabledRef.current,
       onProgress: (prog) => {
         if (readId === fileReadIdRef.current) {
           setExtractionProgress(prog);
@@ -78,6 +81,12 @@ export function useDocumentInput(ocrEnabled = false): DocumentInputState {
     setExtraction(result);
   }, []);
 
+  const reprocessLastFile = useCallback(async () => {
+    if (lastFileRef.current) {
+      await handleFileSelect(lastFileRef.current, true);
+    }
+  }, [handleFileSelect]);
+
   const cancelExtraction = useCallback(() => {
     abortRef.current?.abort();
     setExtractionProgress(null);
@@ -89,6 +98,7 @@ export function useDocumentInput(ocrEnabled = false): DocumentInputState {
       setTextValue('');
     } else {
       fileReadIdRef.current += 1;
+      lastFileRef.current = undefined;
       setExtractionProgress(null);
       setExtraction(null);
     }
@@ -109,6 +119,7 @@ export function useDocumentInput(ocrEnabled = false): DocumentInputState {
     metrics,
     formattedMetrics,
     handleFileSelect,
+    reprocessLastFile,
     cancelExtraction,
     clear,
   };

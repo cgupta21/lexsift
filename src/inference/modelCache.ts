@@ -296,6 +296,78 @@ async function readTokenizerJsonPair(
   };
 }
 
+const ORT_WASM_RUNTIME_FILES: ReadonlyArray<readonly [string, string]> = [
+  ['/ort-wasm/ort-wasm-simd-threaded.mjs', 'application/javascript; charset=utf-8'],
+  ['/ort-wasm/ort-wasm-simd-threaded.wasm', 'application/wasm'],
+];
+
+function isValidOrtRuntimePayload(
+  rtPath: string,
+  contentType: string | null,
+  buf: ArrayBuffer,
+): boolean {
+  if ((contentType ?? '').toLowerCase().includes('text/html') || buf.byteLength < 16) {
+    return false;
+  }
+  const bytes = new Uint8Array(buf, 0, Math.min(64, buf.byteLength));
+  if (rtPath.endsWith('.wasm')) {
+    return bytes[0] === 0x00 && bytes[1] === 0x61 && bytes[2] === 0x73 && bytes[3] === 0x6d;
+  }
+  if (rtPath.endsWith('.mjs')) {
+    const head = new TextDecoder().decode(bytes).trimStart();
+    return !head.startsWith('<');
+  }
+  return true;
+}
+
+async function ensureCachedOrtWasmRuntime(
+  cache: Cache,
+  origin: string,
+  signal: AbortSignal,
+): Promise<{ cachedUrls: string[]; addedBytes: number }> {
+  const cachedUrls: string[] = [];
+  let addedBytes = 0;
+
+  for (const [rtPath, contentType] of ORT_WASM_RUNTIME_FILES) {
+    const rtUrl = new URL(rtPath, origin).href;
+    const existing = await cache.match(rtUrl);
+    if (existing) {
+      const existingBuf = await existing.arrayBuffer();
+      if (isValidOrtRuntimePayload(rtPath, existing.headers.get('content-type'), existingBuf)) {
+        cachedUrls.push(rtUrl);
+        continue;
+      }
+      // Purge poisoned SPA/HTML fallback entry before re-fetching
+      await cache.delete(rtUrl);
+    }
+
+    const rtResp = await fetch(rtUrl, { signal, cache: 'no-store' });
+    if (!rtResp.ok) {
+      throw new InferenceError(
+        'MODEL_LOAD_FAILED',
+        `Failed to fetch ONNX WASM runtime asset (${rtPath}): HTTP ${String(rtResp.status)}.`,
+      );
+    }
+    const rtBuf = await rtResp.arrayBuffer();
+    if (!isValidOrtRuntimePayload(rtPath, rtResp.headers.get('content-type'), rtBuf)) {
+      throw new InferenceError(
+        'MODEL_LOAD_FAILED',
+        `Invalid ONNX WASM runtime asset returned for ${rtPath}.`,
+      );
+    }
+    addedBytes += rtBuf.byteLength;
+    cachedUrls.push(rtUrl);
+    await cache.put(
+      rtUrl,
+      new Response(rtBuf, {
+        headers: { 'Content-Type': contentType },
+      }),
+    );
+  }
+
+  return { cachedUrls, addedBytes };
+}
+
 export async function loadOrFetchVerifiedModel(options: {
   spec: ModelIntegritySpec;
   baseUrl: string;
@@ -318,6 +390,13 @@ export async function loadOrFetchVerifiedModel(options: {
         const sizeOk = cachedBuf.byteLength === spec.expectedBytes;
         const shaOk = !verifyIntegrity || (await sha256Hex(cachedBuf)) === spec.sha256.toLowerCase();
         if (sizeOk && shaOk) {
+          try {
+            await ensureCachedOrtWasmRuntime(cache, origin, signal);
+          } catch (err) {
+            if (err instanceof InferenceError && err.code === 'MODEL_LOAD_FAILED') {
+              throw err;
+            }
+          }
           const { tokenizerJson, tokenizerConfig } = await readTokenizerJsonPair(
             baseUrl,
             origin,
@@ -406,25 +485,9 @@ export async function loadOrFetchVerifiedModel(options: {
         }
       }
 
-      const runtimeFiles: ReadonlyArray<readonly [string, string]> = [
-        ['/ort-wasm/ort-wasm-simd-threaded.mjs', 'application/javascript; charset=utf-8'],
-        ['/ort-wasm/ort-wasm-simd-threaded.wasm', 'application/wasm'],
-      ];
-      for (const [rtPath, contentType] of runtimeFiles) {
-        const rtUrl = new URL(rtPath, origin).href;
-        const rtResp = await fetch(rtUrl, { signal });
-        if (rtResp.ok) {
-          const rtBuf = await rtResp.arrayBuffer();
-          totalCachedBytes += rtBuf.byteLength;
-          cachedUrls.push(rtUrl);
-          await cache.put(
-            rtUrl,
-            new Response(rtBuf, {
-              headers: { 'Content-Type': contentType },
-            }),
-          );
-        }
-      }
+      const runtimeResult = await ensureCachedOrtWasmRuntime(cache, origin, signal);
+      totalCachedBytes += runtimeResult.addedBytes;
+      cachedUrls.push(...runtimeResult.cachedUrls);
 
       const meta: CacheMetaRecord = {
         modelId: spec.modelId,

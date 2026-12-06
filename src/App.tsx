@@ -28,7 +28,7 @@ export function App() {
       <Header activeView={activeView} onNavigate={handleNavigate} />
       <main>
         {activeView === 'detector' && (
-          <DetectorView input={documentInput} inference={browserInference} />
+          <DetectorView input={documentInput} inference={browserInference} ocr={ocrManager} />
         )}
         {activeView === 'method' && <MethodView />}
         {activeView === 'benchmarks' && <BenchmarksView />}

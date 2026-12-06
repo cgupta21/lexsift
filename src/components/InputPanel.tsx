@@ -6,14 +6,16 @@ import {
 } from '../extraction/textExtractor';
 import type { BrowserInferenceController } from '../hooks/useBrowserInference';
 import type { DocumentInputState } from '../hooks/useDocumentInput';
+import type { OcrManagerController } from '../hooks/useOcrManager';
 import type { InputMode } from '../types/workspace';
 
 interface InputPanelProps {
   input: DocumentInputState;
   inference?: BrowserInferenceController;
+  ocr?: OcrManagerController;
 }
 
-export function InputPanel({ input, inference }: InputPanelProps) {
+export function InputPanel({ input, inference, ocr }: InputPanelProps) {
   const {
     mode,
     setMode,
@@ -86,17 +88,43 @@ export function InputPanel({ input, inference }: InputPanelProps) {
 
   const isExperimental = Boolean(inference?.enabled);
   const isModelReady = isExperimental && inference?.modelState === 'ready';
+  const isModelLoading = isExperimental && inference?.modelState === 'loading';
+  const isModelInstalled = Boolean(inference?.cacheStatus?.installed);
   const isRunning = isExperimental && inference?.inferenceState === 'running';
   const canAnalyse = isModelReady && activeText.trim().length > 0 && !lowOcrQuality;
+
+  const aiProgressPct =
+    inference?.downloadProgress?.ratio !== null && inference?.downloadProgress?.ratio !== undefined
+      ? Math.round(inference.downloadProgress.ratio * 100)
+      : null;
+
+  const ocrInstalled = Boolean(ocr?.status?.installed);
+  const ocrInstalling = ocr?.installState === 'installing';
+  const ocrProgressPct =
+    ocr?.progress ? Math.round(ocr.progress.ratio * 100) : null;
+  const needsOcrHint =
+    mode === 'file' &&
+    !ocrInstalled &&
+    (extraction?.warnings?.some((w) => w.toLowerCase().includes('ocr')) ||
+      extraction?.unsupportedContent?.includes('ocr-consent-required') ||
+      extraction?.unsupportedContent?.includes('scanned-pages-require-ocr') ||
+      ['png', 'jpg', 'jpeg', 'webp'].includes(extraction?.extension ?? '') ||
+      extraction?.status === 'empty');
 
   const noticeText = lowOcrQuality
     ? (extraction?.ocrQuality?.abstainReason ??
       'OCR recognition quality is insufficient for reliable AI classification.')
-    : !isExperimental || !isModelReady
+    : !isExperimental
       ? 'Detection engine not connected. No analysis scores will be generated.'
-      : isRunning
-        ? (inference.analysisProgress?.message ?? 'Running local multi-window inference inside Web Worker…')
-        : 'Experimental INT8 RoBERTa engine ready (local browser execution only).';
+      : isModelLoading
+        ? `Initializing local AI engine${aiProgressPct !== null ? ` (${String(aiProgressPct)}%)` : '…'}`
+        : !isModelReady
+          ? isModelInstalled
+            ? 'Cached INT8 model available. Initialize below to analyse content locally.'
+            : 'Explicit consent required before downloading the 119.67 MB INT8 model.'
+          : isRunning
+            ? (inference.analysisProgress?.message ?? 'Running local multi-window inference inside Web Worker…')
+            : 'Experimental INT8 RoBERTa engine ready (local browser execution only).';
 
   return (
     <section className="panel input-panel" aria-labelledby="input-title">
@@ -219,6 +247,56 @@ export function InputPanel({ input, inference }: InputPanelProps) {
             {extraction.warnings.join(' ')}
           </p>
         )}
+        {ocr && !ocrInstalled && (
+          <div
+            id="workspace-ocr-init"
+            style={{
+              marginTop: '8px',
+              padding: '8px 10px',
+              border: '1px solid var(--line)',
+              borderRadius: '4px',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '8px',
+              flexWrap: 'wrap',
+            }}
+          >
+            <span className="small-note" style={{ marginTop: 0, color: needsOcrHint ? 'var(--gold)' : undefined }}>
+              {ocrInstalling
+                ? `Downloading English OCR data${ocrProgressPct !== null ? ` (${String(ocrProgressPct)}%)` : '…'}`
+                : ocr.installState === 'error'
+                  ? (ocr.errorMessage ?? 'OCR download failed.')
+                  : 'Scanned PDF or image? Download English OCR (~10.4 MB, cached locally).'}
+            </span>
+            {ocrInstalling ? (
+              <button
+                id="workspace-cancel-ocr-btn"
+                type="button"
+                className="text-btn"
+                onClick={ocr.cancelInstall}
+              >
+                Cancel
+              </button>
+            ) : (
+              <button
+                id="workspace-init-ocr-btn"
+                type="button"
+                className="text-btn"
+                onClick={() => {
+                  void (async () => {
+                    await ocr.installOcr();
+                    if (extraction && extraction.status !== 'reading') {
+                      await input.reprocessLastFile();
+                    }
+                  })();
+                }}
+              >
+                {ocr.installState === 'error' ? 'Retry OCR download' : 'Download & enable OCR'}
+              </button>
+            )}
+          </div>
+        )}
         <pre id="file-preview" hidden={!hasPreview}>
           {previewText}
           {extraction && extraction.text.length > PREVIEW_CHARACTERS
@@ -231,6 +309,64 @@ export function InputPanel({ input, inference }: InputPanelProps) {
         <span id="count">{formattedMetrics}</span>
         <span>English-first scope</span>
       </div>
+
+      {isExperimental && inference && !isModelReady && (
+        <div
+          id="workspace-ai-init"
+          style={{
+            marginBottom: '10px',
+            padding: '10px 12px',
+            border: '1px solid var(--line)',
+            borderRadius: '4px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '8px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <span
+            className="small-note"
+            style={{
+              marginTop: 0,
+              color: inference.modelState === 'error' ? 'var(--pink)' : undefined,
+            }}
+          >
+            {isModelLoading
+              ? `Loading local AI engine${aiProgressPct !== null ? ` (${String(aiProgressPct)}%)` : '…'}`
+              : inference.modelState === 'error'
+                ? (inference.errorMessage ?? 'AI model initialization failed.')
+                : isModelInstalled
+                  ? 'Cached INT8 model (119.67 MB) ready to initialize.'
+                  : 'One-time 119.67 MB INT8 model download (SHA-256 verified, cached locally).'}
+          </span>
+          {isModelLoading ? (
+            <button
+              id="workspace-cancel-ai-btn"
+              type="button"
+              className="text-btn"
+              onClick={inference.cancelLoad}
+            >
+              Cancel
+            </button>
+          ) : (
+            <button
+              id="workspace-init-ai-btn"
+              type="button"
+              className="text-btn"
+              onClick={() => {
+                void inference.loadModel('wasm');
+              }}
+            >
+              {inference.modelState === 'error'
+                ? 'Retry AI setup'
+                : isModelInstalled
+                  ? 'Initialize local AI'
+                  : 'Download & enable AI (119.67 MB)'}
+            </button>
+          )}
+        </div>
+      )}
 
       {isRunning ? (
         <button

@@ -74,6 +74,17 @@ function localExperimentalInferencePlugin(): Plugin {
         }
       }
     },
+    writeBundle(options) {
+      const outDir = options.dir ?? path.resolve(__dirname, 'dist');
+      const targetWasmDir = path.join(outDir, 'ort-wasm');
+      fs.mkdirSync(targetWasmDir, { recursive: true });
+      for (const fileName of ['ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm']) {
+        const srcPath = path.join(ortWasmDir, fileName);
+        if (fs.existsSync(srcPath)) {
+          fs.copyFileSync(srcPath, path.join(targetWasmDir, fileName));
+        }
+      }
+    },
   };
 }
 

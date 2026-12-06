@@ -42,9 +42,6 @@ export async function startSameOriginDistServer(
         modelHits += 1;
       }
       filePath = path.join(bundleDir, rel);
-    } else if (reqPath.startsWith('/ort-wasm/')) {
-      const rel = reqPath.slice('/ort-wasm/'.length).replace(/[^A-Za-z0-9._-]/g, '');
-      filePath = path.resolve(process.cwd(), 'node_modules/onnxruntime-web/dist', rel);
     } else {
       const safeRel = reqPath === '/' ? 'index.html' : reqPath.replace(/^\/+/, '');
       filePath = path.join(distDir, safeRel);
@@ -86,6 +83,7 @@ export async function startSameOriginDistServer(
         server.close(() => {
           resolve();
         });
+        server.closeAllConnections();
       }),
   };
 }

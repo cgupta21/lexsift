@@ -1,6 +1,7 @@
 import type { BrowserInferenceController } from '../hooks/useBrowserInference';
 import type { DocumentInputState } from '../hooks/useDocumentInput';
 import type { EngineActivity } from '../hooks/useLexicalEngineCanvas';
+import type { OcrManagerController } from '../hooks/useOcrManager';
 import { InputPanel } from './InputPanel';
 import { LexicalEngineCanvas } from './LexicalEngineCanvas';
 import { ResultsPanel } from './ResultsPanel';
@@ -8,9 +9,10 @@ import { ResultsPanel } from './ResultsPanel';
 interface DetectorViewProps {
   input: DocumentInputState;
   inference?: BrowserInferenceController;
+  ocr?: OcrManagerController;
 }
 
-export function DetectorView({ input, inference }: DetectorViewProps) {
+export function DetectorView({ input, inference, ocr }: DetectorViewProps) {
   const activity: EngineActivity =
     inference?.inferenceState === 'running'
       ? 'inferring'
@@ -44,7 +46,11 @@ export function DetectorView({ input, inference }: DetectorViewProps) {
       </div>
 
       <div className="workspace">
-        <InputPanel input={input} {...(inference ? { inference } : {})} />
+        <InputPanel
+          input={input}
+          {...(inference ? { inference } : {})}
+          {...(ocr ? { ocr } : {})}
+        />
         <ResultsPanel input={input} {...(inference ? { inference } : {})} />
       </div>
 
