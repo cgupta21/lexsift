@@ -38,7 +38,7 @@ describe('modelCache & security allowlist', () => {
     beforeEach(async () => {
       store = new Map<string, Response>();
       payload = new TextEncoder().encode('fake-onnx-binary-payload');
-      const digest = await sha256Hex(payload.buffer);
+      const digest = await sha256Hex(new Uint8Array(payload).buffer);
       spec = {
         modelId: 'fakespot-ai/roberta-base-ai-text-detection-v1',
         revision: 'rev123',

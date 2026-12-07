@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-beta.5 (2026-12-07) — TypeScript Maintenance Release
+
+### Fixed
+- **TypeScript `ArrayBuffer` Narrowing in Tests**: Preserved `new Uint8Array(payload).buffer` in `src/inference/modelCache.test.ts` so `sha256Hex` receives `ArrayBuffer` rather than `ArrayBufferLike` under `tsc -b --noEmit`.
+
 ## v1.0.0-beta.4 (2026-12-07) — Phase 10G Independent Audit Corrections
 
 ### Fixed
