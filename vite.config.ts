@@ -7,7 +7,9 @@ import react from '@vitejs/plugin-react';
 
 const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'package.json'), 'utf-8')) as {
   version: string;
+  dependencies?: Record<string, string>;
 };
+const ortRuntimeVersion = pkg.dependencies?.['onnxruntime-web'] ?? '1.31.1';
 
 const MIME_TYPES: Record<string, string> = {
   '.json': 'application/json; charset=utf-8',
@@ -104,6 +106,7 @@ function localExperimentalInferencePlugin(): Plugin {
 export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    __ORT_RUNTIME_VERSION__: JSON.stringify(ortRuntimeVersion),
   },
   plugins: [react(), localExperimentalInferencePlugin()],
   worker: {

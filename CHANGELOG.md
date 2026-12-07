@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.0.0-beta.4 (2026-12-07) — Phase 10G Independent Audit Corrections
+
+### Fixed
+- **Method & Benchmarks Views**: Replaced obsolete `"planned"` / `"Not evaluated"` text in `MethodView` and `BenchmarksView` with accurate descriptions of the live extraction/OCR/WASM pipeline and centralized `release_holdout.jsonl` (`n = 447`) and controlled OCR metrics (`src/inference/benchmarkMetadata.ts`).
+- **Mobile Overflow (`320px–430px`)**: Fixed `EngineView` `390px -> 431px` horizontal expansion by wrapping `.panel-title`, `.models article`, `.tag`, and long filenames cleanly in `src/styles/global.css`.
+- **Download Inactivity Timeout & Rolling ETA**: Added a configurable `60s` chunk inactivity timeout in `src/inference/modelCache.ts` (`fetchBufferWithProgress`) with clean timer/reader/abort cleanup, rolling MB/s speed, and indeterminate-until-ready ETA display in `InputPanel`.
+- **Stale Input Protection**: Added `inputRevision` tracking in `useDocumentInput` and ref snapshots in `InputPanel` so editing, clearing, replacing files, or switching modes during model/OCR setup cancels automatic analysis continuation.
+- **WASM Runtime Cache Versioning**: Versioned `/ort-wasm/` entries in `lexsift-model-cache-v1` against `ORT_RUNTIME_VERSION` (`_ort_runtime_version.json`), refreshing incompatible runtime assets while preserving `model_int8.onnx`, tokenizers, and `lexsift-ocr-cache-v1`; removed dead `/ort-wasm/` branch in `public/sw.js`.
+- **Modal Focus Management**: Added shared `useDialogFocus` hook for `PrivacyDialog`, `PassageViewerDialog`, and `ExportReportDialog` to manage initial focus and restore focus to the trigger element on close.
+
+### Added
+- **Try Sample Text**: Added a `Try sample text` button (`src/inference/sampleDemoText.ts`, 320+ original demonstration words, clearly marked not benchmark evidence) with overwrite confirmation when user text is already present.
+- **Strengthened CI**: Added `npm audit --omit=dev` and Playwright desktop/mobile production smoke tests (`e2e/lexsift.spec.ts`, `e2e/document_extraction.spec.ts`) to `.github/workflows/ci.yml`.
+
 ## v1.0.0-beta.3 (2026-12-06) — Consolidated UX, SEO & Production Polish
 
 ### Improved

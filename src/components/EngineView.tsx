@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { BrowserInferenceController } from '../hooks/useBrowserInference';
 import type { OcrManagerController } from '../hooks/useOcrManager';
+import { EXPERIMENTAL_DISCLOSURE_SUMMARY } from '../inference/benchmarkMetadata';
 import { PRIMARY_MODEL_ID, PRIMARY_MODEL_REVISION, PRIMARY_MODEL_SPEC } from '../inference/modelManifest';
 import { CANDIDATE_MODELS, detectRuntimeCapabilities } from '../inference/runtimeCapabilities';
 import type { BrowserExecutionProvider } from '../types/inference';
@@ -90,9 +91,7 @@ export function EngineView({ inference, ocr }: EngineViewProps) {
             {formatMb(PRIMARY_MODEL_SPEC.expectedBytes)}, Apache-2.0, SHA-256 verified)
           </p>
           <p id="experimental-disclosure" className="small-note" style={{ marginTop: 0, marginBottom: '8px', color: 'var(--gold)' }}>
-            Experimental opt-in only. Recommended: 300+ English words. Holdout benchmarks: 0.0% FPR,
-            59.76% overall AI recall (85.71% on &gt;=300 words), 64.43% coverage (83.02% on &gt;=300 words).
-            Results estimate linguistic patterns and are not proof of authorship.
+            {EXPERIMENTAL_DISCLOSURE_SUMMARY}
           </p>
           <p id="cache-storage-info" className="small-note" style={{ marginTop: 0, marginBottom: '12px' }}>
             Storage: {isInstalled ? `${formatMb(inference.cacheStatus?.cachedBytes ?? 0)} cached` : '0.00 MB cached'}

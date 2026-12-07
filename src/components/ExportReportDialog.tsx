@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import {
   buildExportReportPayload,
   downloadExportReport,
@@ -29,25 +30,7 @@ export function ExportReportDialog({
   const [includeOriginalText, setIncludeOriginalText] = useState(false);
   const [lastExported, setLastExported] = useState<string | null>(null);
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) {
-      return;
-    }
-    if (open && !dialog.open) {
-      if (typeof dialog.showModal === 'function') {
-        dialog.showModal();
-      } else {
-        dialog.setAttribute('open', '');
-      }
-    } else if (!open && dialog.open) {
-      if (typeof dialog.close === 'function') {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
-      }
-    }
-  }, [open]);
+  useDialogFocus(dialogRef, open);
 
   const handleExport = (format: ReportExportFormat) => {
     const payload = buildExportReportPayload({

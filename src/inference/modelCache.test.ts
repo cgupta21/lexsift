@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  fetchBufferWithProgress,
   getModelCacheStatus,
   loadOrFetchVerifiedModel,
   removeCachedModel,
@@ -146,8 +147,24 @@ describe('modelCache & security allowlist', () => {
       });
       expect(healed.fromCache).toBe(true);
       expect(healed.recoveredFromCorruptCache).toBe(false);
-      const healedMjs = await store.get(`${origin}/ort-wasm/ort-wasm-simd-threaded.mjs`)?.text();
+      const healedMjs = await store.get(`${origin}/ort-wasm/ort-wasm-simd-threaded.mjs`)?.clone().text();
       expect(healedMjs).toContain('ortWasm');
+
+      // 2c. Runtime version upgrade refreshes /ort-wasm/ without re-downloading model_int8.onnx
+      const fetchMock = globalThis.fetch as ReturnType<typeof vi.fn>;
+      fetchMock.mockClear();
+      const upgraded = await loadOrFetchVerifiedModel({
+        spec,
+        baseUrl: '/local-models/fakespot-roberta-int8',
+        origin,
+        verifyIntegrity: true,
+        signal: controller.signal,
+        ortRuntimeVersion: '9.99.0',
+      });
+      expect(upgraded.fromCache).toBe(true);
+      const fetchedUrls = fetchMock.mock.calls.map((c) => String(c[0]));
+      expect(fetchedUrls.some((u) => u.endsWith('model_int8.onnx'))).toBe(false);
+      expect(fetchedUrls.some((u) => u.endsWith('.wasm'))).toBe(true);
       expect(second.recoveredFromCorruptCache).toBe(false);
 
       // 3. Corrupt cached model -> purge & recover
@@ -210,6 +227,56 @@ describe('modelCache & security allowlist', () => {
       );
       expect(status.storageAvailable).toBe(false);
       expect(status.installed).toBe(false);
+    });
+
+    it('aborts stalled streams on inactivity timeout while allowing slow progressing streams', async () => {
+      // Stalled stream -> rejects
+      const stalledStream = new ReadableStream<Uint8Array>({
+        start(ctrl) {
+          ctrl.enqueue(new Uint8Array([1, 2, 3]));
+          // Never enqueues again or closes
+        },
+      });
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() => Promise.resolve(new Response(stalledStream))),
+      );
+
+      await expect(
+        fetchBufferWithProgress(
+          `${origin}/local-models/stalled.onnx`,
+          'stalled.onnx',
+          100,
+          new AbortController().signal,
+          undefined,
+          40,
+        ),
+      ).rejects.toThrowError(/stalled/i);
+
+      // Slow-but-progressing stream (chunks every 20ms, timeout 80ms) -> succeeds
+      const slowStream = new ReadableStream<Uint8Array>({
+        async start(ctrl) {
+          for (let i = 0; i < 5; i += 1) {
+            await new Promise((r) => setTimeout(r, 20));
+            ctrl.enqueue(new Uint8Array([i]));
+          }
+          ctrl.close();
+        },
+      });
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(() => Promise.resolve(new Response(slowStream))),
+      );
+
+      const buf = await fetchBufferWithProgress(
+        `${origin}/local-models/slow.onnx`,
+        'slow.onnx',
+        5,
+        new AbortController().signal,
+        undefined,
+        80,
+      );
+      expect(buf.byteLength).toBe(5);
     });
   });
 });

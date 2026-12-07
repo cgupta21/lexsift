@@ -149,8 +149,7 @@ self.addEventListener('fetch', (event) => {
           networkResp.ok &&
           (url.pathname.startsWith('/assets/') ||
             url.pathname === '/' ||
-            url.pathname === '/index.html' ||
-            url.pathname.startsWith('/ort-wasm/'))
+            url.pathname === '/index.html')
         ) {
           const clone = networkResp.clone();
           void caches.open(SHELL_CACHE_NAME).then((cache) => cache.put(request, clone));

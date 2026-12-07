@@ -3,9 +3,11 @@ import {
   type DownloadProgressCallback,
   type ModelIntegritySpec,
 } from '../types/inference';
-import { isApprovedModelUrl, TOKENIZER_ARTIFACTS } from './modelManifest';
+import { isApprovedModelUrl, ORT_RUNTIME_VERSION, TOKENIZER_ARTIFACTS } from './modelManifest';
 
 export const MODEL_CACHE_NAME = 'lexsift-model-cache-v1';
+export const DEFAULT_DOWNLOAD_INACTIVITY_TIMEOUT_MS = 60_000;
+const ORT_RUNTIME_META_URL = 'https://lexsift.local-cache/v1/_ort_runtime_version.json';
 
 export interface ModelCacheStatus {
   readonly storageAvailable: boolean;
@@ -189,12 +191,13 @@ export async function removeCachedModel(
   }
 }
 
-async function fetchBufferWithProgress(
+export async function fetchBufferWithProgress(
   url: string,
   fileName: string,
   expectedBytes: number,
   signal: AbortSignal,
   onProgress?: DownloadProgressCallback,
+  inactivityTimeoutMs: number = DEFAULT_DOWNLOAD_INACTIVITY_TIMEOUT_MS,
 ): Promise<ArrayBuffer> {
   const existing = inFlightDownloads.get(url);
   if (existing) {
@@ -202,49 +205,159 @@ async function fetchBufferWithProgress(
   }
 
   const promise = (async () => {
-    const response = await fetch(url, { signal });
-    if (!response.ok) {
-      throw new InferenceError(
-        'MODEL_LOAD_FAILED',
-        `HTTP ${String(response.status)} fetching ${url}`,
-      );
-    }
+    const timeoutController = new AbortController();
+    const timeoutState = { timedOut: false, aborted: false };
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+    let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
 
-    const headerLen = response.headers.get('content-length');
-    const totalBytes = headerLen ? Number.parseInt(headerLen, 10) : expectedBytes || null;
-
-    if (!response.body) {
-      const buf = await response.arrayBuffer();
-      onProgress?.({ file: fileName, loadedBytes: buf.byteLength, totalBytes, ratio: 1 });
-      return buf;
-    }
-
-    const reader = response.body.getReader();
-    const chunks: Uint8Array[] = [];
-    let loadedBytes = 0;
-
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) {
-        break;
+    const clearTimer = () => {
+      if (timerId !== null) {
+        clearTimeout(timerId);
+        timerId = null;
       }
-      chunks.push(value);
-      loadedBytes += value.byteLength;
-      onProgress?.({
-        file: fileName,
-        loadedBytes,
-        totalBytes,
-        ratio: totalBytes ? Math.min(1, loadedBytes / totalBytes) : null,
-      });
-    }
+    };
 
-    const combined = new Uint8Array(loadedBytes);
-    let offset = 0;
-    for (const chunk of chunks) {
-      combined.set(chunk, offset);
-      offset += chunk.byteLength;
+    const cancelActiveReader = () => {
+      const r = reader;
+      if (r) {
+        void r.cancel().catch(() => undefined);
+      }
+    };
+
+    const resetTimer = () => {
+      clearTimer();
+      timerId = setTimeout(() => {
+        timeoutState.timedOut = true;
+        timeoutController.abort();
+        cancelActiveReader();
+      }, inactivityTimeoutMs);
+    };
+
+    const onParentAbort = () => {
+      timeoutState.aborted = true;
+      clearTimer();
+      timeoutController.abort();
+      cancelActiveReader();
+    };
+
+    if (signal.aborted) {
+      throw new DOMException('Aborted', 'AbortError');
     }
-    return combined.buffer;
+    signal.addEventListener('abort', onParentAbort, { once: true });
+
+    try {
+      resetTimer();
+      const response = await fetch(url, { signal: timeoutController.signal });
+      if (!response.ok) {
+        throw new InferenceError(
+          'MODEL_LOAD_FAILED',
+          `HTTP ${String(response.status)} fetching ${url}`,
+        );
+      }
+
+      const headerLen = response.headers.get('content-length');
+      const totalBytes = headerLen ? Number.parseInt(headerLen, 10) : expectedBytes || null;
+
+      if (!response.body) {
+        const buf = await response.arrayBuffer();
+        clearTimer();
+        onProgress?.({
+          file: fileName,
+          loadedBytes: buf.byteLength,
+          totalBytes,
+          ratio: 1,
+          bytesPerSecond: null,
+          estimatedRemainingSeconds: 0,
+        });
+        return buf;
+      }
+
+      reader = response.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let loadedBytes = 0;
+      const samples: Array<{ t: number; b: number }> = [{ t: performance.now(), b: 0 }];
+
+      for (;;) {
+        resetTimer();
+        const { done, value } = await reader.read();
+        if (done) {
+          clearTimer();
+          break;
+        }
+        if (value.byteLength === 0) {
+          continue;
+        }
+        chunks.push(value);
+        loadedBytes += value.byteLength;
+
+        const now = performance.now();
+        samples.push({ t: now, b: loadedBytes });
+        while (samples.length > 2 && now - (samples[0]?.t ?? now) > 6000) {
+          samples.shift();
+        }
+
+        const oldest = samples[0];
+        const elapsedSec = oldest ? (now - oldest.t) / 1000 : 0;
+        const deltaBytes = oldest ? loadedBytes - oldest.b : 0;
+        let bytesPerSecond: number | null = null;
+        let estimatedRemainingSeconds: number | null = null;
+
+        if (elapsedSec >= 1.5 && loadedBytes >= 262_144 && deltaBytes > 0) {
+          bytesPerSecond = deltaBytes / elapsedSec;
+          if (totalBytes !== null && totalBytes > loadedBytes && bytesPerSecond > 0) {
+            estimatedRemainingSeconds = Math.ceil((totalBytes - loadedBytes) / bytesPerSecond);
+          }
+        }
+
+        onProgress?.({
+          file: fileName,
+          loadedBytes,
+          totalBytes,
+          ratio: totalBytes ? Math.min(1, loadedBytes / totalBytes) : null,
+          bytesPerSecond,
+          estimatedRemainingSeconds,
+        });
+      }
+
+      if (timeoutState.timedOut) {
+        throw new InferenceError(
+          'MODEL_LOAD_FAILED',
+          `Model download stalled (no data received for ${String(Math.round(inactivityTimeoutMs / 1000))}s). Check your connection and retry.`,
+        );
+      }
+      if (timeoutState.aborted) {
+        throw new DOMException('Aborted', 'AbortError');
+      }
+
+      const combined = new Uint8Array(loadedBytes);
+      let offset = 0;
+      for (const chunk of chunks) {
+        combined.set(chunk, offset);
+        offset += chunk.byteLength;
+      }
+      return combined.buffer;
+    } catch (err) {
+      if (timeoutState.timedOut) {
+        throw new InferenceError(
+          'MODEL_LOAD_FAILED',
+          `Model download stalled (no data received for ${String(Math.round(inactivityTimeoutMs / 1000))}s). Check your connection and retry.`,
+        );
+      }
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        throw err;
+      }
+      throw err;
+    } finally {
+      clearTimer();
+      signal.removeEventListener('abort', onParentAbort);
+      if (reader) {
+        try {
+          reader.releaseLock();
+        } catch {
+          // Reader may already be closed/cancelled
+        }
+      }
+    }
   })();
 
   inFlightDownloads.set(url, promise);
@@ -324,24 +437,50 @@ async function ensureCachedOrtWasmRuntime(
   cache: Cache,
   origin: string,
   signal: AbortSignal,
+  expectedOrtVersion: string = ORT_RUNTIME_VERSION,
 ): Promise<{ cachedUrls: string[]; addedBytes: number }> {
   const cachedUrls: string[] = [];
   let addedBytes = 0;
+
+  let versionMatches = false;
+  try {
+    const verResp = await cache.match(ORT_RUNTIME_META_URL);
+    if (verResp) {
+      const parsed = (await verResp.json()) as { ortVersion?: string };
+      versionMatches = parsed.ortVersion === expectedOrtVersion;
+    }
+  } catch {
+    versionMatches = false;
+  }
 
   for (const [rtPath, contentType] of ORT_WASM_RUNTIME_FILES) {
     const rtUrl = new URL(rtPath, origin).href;
     const existing = await cache.match(rtUrl);
     if (existing) {
       const existingBuf = await existing.arrayBuffer();
-      if (isValidOrtRuntimePayload(rtPath, existing.headers.get('content-type'), existingBuf)) {
+      if (
+        versionMatches &&
+        isValidOrtRuntimePayload(rtPath, existing.headers.get('content-type'), existingBuf)
+      ) {
         cachedUrls.push(rtUrl);
         continue;
       }
-      // Purge poisoned SPA/HTML fallback entry before re-fetching
+      // Purge poisoned or version-mismatched runtime entry before re-fetching
       await cache.delete(rtUrl);
     }
 
-    const rtResp = await fetch(rtUrl, { signal, cache: 'no-store' });
+    let rtResp: Response;
+    try {
+      rtResp = await fetch(rtUrl, { signal, cache: 'no-store' });
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        throw err;
+      }
+      throw new InferenceError(
+        'MODEL_LOAD_FAILED',
+        `Unable to refresh ONNX WASM runtime (${rtPath}) while offline. Connect to update runtime assets; your cached AI model remains preserved.`,
+      );
+    }
     if (!rtResp.ok) {
       throw new InferenceError(
         'MODEL_LOAD_FAILED',
@@ -365,6 +504,13 @@ async function ensureCachedOrtWasmRuntime(
     );
   }
 
+  await cache.put(
+    ORT_RUNTIME_META_URL,
+    new Response(JSON.stringify({ ortVersion: expectedOrtVersion }), {
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    }),
+  );
+
   return { cachedUrls, addedBytes };
 }
 
@@ -375,8 +521,19 @@ export async function loadOrFetchVerifiedModel(options: {
   verifyIntegrity: boolean;
   signal: AbortSignal;
   onProgress?: DownloadProgressCallback;
+  inactivityTimeoutMs?: number;
+  ortRuntimeVersion?: string;
 }): Promise<LoadOrFetchModelResult> {
-  const { spec, baseUrl, origin, verifyIntegrity, signal, onProgress } = options;
+  const {
+    spec,
+    baseUrl,
+    origin,
+    verifyIntegrity,
+    signal,
+    onProgress,
+    inactivityTimeoutMs = DEFAULT_DOWNLOAD_INACTIVITY_TIMEOUT_MS,
+    ortRuntimeVersion = ORT_RUNTIME_VERSION,
+  } = options;
   const modelUrl = resolveArtifactUrl(baseUrl, spec.artifactName, origin);
   const storageAvailable = isCacheStorageAvailable();
   let recoveredFromCorruptCache = false;
@@ -390,13 +547,7 @@ export async function loadOrFetchVerifiedModel(options: {
         const sizeOk = cachedBuf.byteLength === spec.expectedBytes;
         const shaOk = !verifyIntegrity || (await sha256Hex(cachedBuf)) === spec.sha256.toLowerCase();
         if (sizeOk && shaOk) {
-          try {
-            await ensureCachedOrtWasmRuntime(cache, origin, signal);
-          } catch (err) {
-            if (err instanceof InferenceError && err.code === 'MODEL_LOAD_FAILED') {
-              throw err;
-            }
-          }
+          await ensureCachedOrtWasmRuntime(cache, origin, signal, ortRuntimeVersion);
           const { tokenizerJson, tokenizerConfig } = await readTokenizerJsonPair(
             baseUrl,
             origin,
@@ -420,7 +571,10 @@ export async function loadOrFetchVerifiedModel(options: {
         await removeCachedModel(spec, baseUrl, origin);
         recoveredFromCorruptCache = true;
       }
-    } catch {
+    } catch (err) {
+      if (err instanceof InferenceError) {
+        throw err;
+      }
       // Fall through to network fetch if Cache Storage read fails
     }
   }
@@ -444,6 +598,7 @@ export async function loadOrFetchVerifiedModel(options: {
     spec.expectedBytes,
     signal,
     onProgress,
+    inactivityTimeoutMs,
   );
 
   if (verifyIntegrity) {
@@ -485,7 +640,12 @@ export async function loadOrFetchVerifiedModel(options: {
         }
       }
 
-      const runtimeResult = await ensureCachedOrtWasmRuntime(cache, origin, signal);
+      const runtimeResult = await ensureCachedOrtWasmRuntime(
+        cache,
+        origin,
+        signal,
+        ortRuntimeVersion,
+      );
       totalCachedBytes += runtimeResult.addedBytes;
       cachedUrls.push(...runtimeResult.cachedUrls);
 

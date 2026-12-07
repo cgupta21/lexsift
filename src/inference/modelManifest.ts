@@ -7,6 +7,8 @@ export const PRIMARY_MODEL_ID = 'fakespot-ai/roberta-base-ai-text-detection-v1';
 export const PRIMARY_MODEL_REVISION = 'f9cdb14d1f8b105f597d80fa7b56f20c6ea0e9db';
 export const PRIMARY_MODEL_LICENSE = 'Apache-2.0';
 export const PRIMARY_MODEL_MAX_TOKENS = 512;
+export const ORT_RUNTIME_VERSION =
+  typeof __ORT_RUNTIME_VERSION__ !== 'undefined' ? __ORT_RUNTIME_VERSION__ : '1.31.1';
 
 export const REMOTE_HF_REPO = 'cgupta21/lexsift-roberta-onnx-int8';
 export const REMOTE_HF_COMMIT_SHA = '7462f5bce6b317b8468c304069d5f302bad15b60';

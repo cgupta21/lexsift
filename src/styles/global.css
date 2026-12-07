@@ -255,6 +255,7 @@ h1 em {
 
 .panel-title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -264,6 +265,8 @@ h1 em {
 .panel-title h3 {
   font-size: 16px;
   letter-spacing: -0.2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .text-btn {
@@ -433,8 +436,14 @@ textarea::placeholder {
   background: #777780;
 }
 
+.tag {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .report-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
 }
@@ -627,9 +636,24 @@ pre {
 
 .models article {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+}
+
+.models article > div {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.file-info,
+.small-note,
+#file-preview,
+select {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .models h3 {

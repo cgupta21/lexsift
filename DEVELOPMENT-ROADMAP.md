@@ -92,6 +92,8 @@
 - **Phase 10F Consolidated UX, SEO & Production Polish (`v1.0.0-beta.3`, Completed)**:
   - Added 4-decimal threshold clarity & borderline/safeguard guidance (`classificationGuidance.ts`), `< 300`-word guidance, pure Markdown formatting span absorption (`passageHighlighter.ts`), single-source `APP_VERSION`, SEO/OG/Twitter metadata + `og-preview.png`, `<noscript>` fallback, build-versioned `dist/sw.js` shell cache, Cloudflare `public/_headers` caching, tightened CSP (removed unused `cdn.jsdelivr.net`), accessibility/reduced-motion CSS, and `docs/{phases,research,security,release}/` organization.
   - Investigated WASM threading (`crossOriginIsolated: false`, `numThreads: 1`, `2616 ms` warm) and retained single-threaded WASM after confirming HF/Tessdata lack `CORP: cross-origin` and WebKit lacks `COEP: credentialless`.
+- **Phase 10G Independent Audit Corrections (`v1.0.0-beta.4`, Completed)**:
+  - Centralized benchmark metadata (`benchmarkMetadata.ts`), updated `MethodView` and `BenchmarksView`, fixed `EngineView` mobile overflow (`320–1280px`), added `60s` download inactivity timeout + rolling ETA (`modelCache.ts`), `inputRevision` stale-analysis guards, `ORT_RUNTIME_VERSION` `/ort-wasm/` cache versioning, `Try sample text` with overwrite confirmation, `useDialogFocus` modal focus restoration, and CI `npm audit --omit=dev` + Playwright smoke tests (`docs/phases/PHASE-10G-REPORT.md`).
 
 ## Phase 02B — Extended Local Document Extraction (Planned)
 - Implement `DocumentExtractor` adapters for PDF, DOCX, RTF, and client-side OCR (PNG/JPG) while preserving the 5 MiB / 500k character safety bounds or updated streaming limits.

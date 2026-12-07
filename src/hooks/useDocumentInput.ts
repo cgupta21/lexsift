@@ -17,6 +17,7 @@ export interface DocumentInputState {
   extractionProgress: ExtractionProgressEvent | null;
   metrics: TextMetrics;
   formattedMetrics: string;
+  inputRevision: number;
   handleFileSelect: (file: File | undefined) => Promise<void>;
   reprocessLastFile: () => Promise<void>;
   cancelExtraction: () => void;
@@ -24,17 +25,28 @@ export interface DocumentInputState {
 }
 
 export function useDocumentInput(ocrEnabled = false): DocumentInputState {
-  const [mode, setMode] = useState<InputMode>('text');
-  const [textValue, setTextValue] = useState<string>('');
+  const [mode, setModeState] = useState<InputMode>('text');
+  const [textValue, setTextValueState] = useState<string>('');
   const [extraction, setExtraction] = useState<ExtractionResult | null>(null);
   const [extractionProgress, setExtractionProgress] = useState<ExtractionProgressEvent | null>(
     null,
   );
+  const [inputRevision, setInputRevision] = useState<number>(0);
   const fileReadIdRef = useRef<number>(0);
   const abortRef = useRef<AbortController | null>(null);
   const lastFileRef = useRef<File | undefined>(undefined);
   const ocrEnabledRef = useRef<boolean>(ocrEnabled);
   ocrEnabledRef.current = ocrEnabled;
+
+  const setMode = useCallback((nextMode: InputMode) => {
+    setModeState(nextMode);
+    setInputRevision((r) => r + 1);
+  }, []);
+
+  const setTextValue = useCallback((value: string) => {
+    setTextValueState(value);
+    setInputRevision((r) => r + 1);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -48,6 +60,7 @@ export function useDocumentInput(ocrEnabled = false): DocumentInputState {
       return;
     }
     lastFileRef.current = file;
+    setInputRevision((r) => r + 1);
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -79,6 +92,7 @@ export function useDocumentInput(ocrEnabled = false): DocumentInputState {
     }
     setExtractionProgress(null);
     setExtraction(result);
+    setInputRevision((r) => r + 1);
   }, []);
 
   const reprocessLastFile = useCallback(async () => {
@@ -102,7 +116,8 @@ export function useDocumentInput(ocrEnabled = false): DocumentInputState {
       setExtractionProgress(null);
       setExtraction(null);
     }
-  }, [mode]);
+    setInputRevision((r) => r + 1);
+  }, [mode, setTextValue]);
 
   const activeText = mode === 'text' ? textValue : (extraction?.text ?? '');
 
@@ -118,6 +133,7 @@ export function useDocumentInput(ocrEnabled = false): DocumentInputState {
     extractionProgress,
     metrics,
     formattedMetrics,
+    inputRevision,
     handleFileSelect,
     reprocessLastFile,
     cancelExtraction,

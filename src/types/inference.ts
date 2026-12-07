@@ -56,6 +56,8 @@ export interface DownloadProgressEvent {
   readonly loadedBytes: number;
   readonly totalBytes: number | null;
   readonly ratio: number | null;
+  readonly bytesPerSecond?: number | null;
+  readonly estimatedRemainingSeconds?: number | null;
 }
 
 export type DownloadProgressCallback = (event: DownloadProgressEvent) => void;

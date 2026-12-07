@@ -1,4 +1,4 @@
-# LEXSIFT (`v1.0.0-beta.3`)
+# LEXSIFT (`v1.0.0-beta.4`)
 
 **Look beyond the words.** A private, zero-cost, 100% client-side document extraction and experimental AI-text analysis workspace.
 

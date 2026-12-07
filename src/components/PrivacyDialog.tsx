@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 interface PrivacyDialogProps {
   open: boolean;
@@ -7,31 +8,11 @@ interface PrivacyDialogProps {
 
 export function PrivacyDialog({ open, onClose }: PrivacyDialogProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) {
-      return;
-    }
-
-    if (open && !dialog.open) {
-      if (typeof dialog.showModal === 'function') {
-        dialog.showModal();
-      } else {
-        dialog.setAttribute('open', '');
-      }
-    } else if (!open && dialog.open) {
-      if (typeof dialog.close === 'function') {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
-      }
-    }
-  }, [open]);
+  useDialogFocus(dialogRef, open);
 
   return (
-    <dialog ref={dialogRef} id="privacy" onClose={onClose}>
-      <h2>Privacy</h2>
+    <dialog ref={dialogRef} id="privacy" aria-labelledby="privacy-title" onClose={onClose}>
+      <h2 id="privacy-title">Privacy</h2>
       <p>
         LEXSIFT runs entirely in your browser. Document extraction, OCR, and on-device AI analysis
         happen locally with no document uploads, no analytics, and no account required. Reloading

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import type { ResolvedPassageSpan, ResolvedSpanLabel } from '../inference/passageHighlighter';
 import type { PageMapping } from '../types/extraction';
 
@@ -52,25 +53,7 @@ export function PassageViewerDialog({
   const [pageFilter, setPageFilter] = useState<number | 'all'>('all');
   const [activePos, setActivePos] = useState<number>(0);
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) {
-      return;
-    }
-    if (open && !dialog.open) {
-      if (typeof dialog.showModal === 'function') {
-        dialog.showModal();
-      } else {
-        dialog.setAttribute('open', '');
-      }
-    } else if (!open && dialog.open) {
-      if (typeof dialog.close === 'function') {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
-      }
-    }
-  }, [open]);
+  useDialogFocus(dialogRef, open);
 
   const counts = useMemo(() => {
     const c: Record<FilterOption, number> = {

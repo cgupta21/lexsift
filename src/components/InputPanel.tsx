@@ -7,7 +7,23 @@ import {
 import type { BrowserInferenceController } from '../hooks/useBrowserInference';
 import type { DocumentInputState } from '../hooks/useDocumentInput';
 import type { OcrManagerController } from '../hooks/useOcrManager';
+import { SAMPLE_DEMO_TEXT } from '../inference/sampleDemoText';
 import type { InputMode } from '../types/workspace';
+
+function formatEta(seconds: number | null | undefined): string {
+  if (seconds === null || seconds === undefined || !Number.isFinite(seconds)) {
+    return 'Estimating time remaining…';
+  }
+  if (seconds <= 1) {
+    return '~1s remaining';
+  }
+  if (seconds < 60) {
+    return `~${String(seconds)}s remaining`;
+  }
+  const mins = Math.floor(seconds / 60);
+  const rem = seconds % 60;
+  return `~${String(mins)}m ${String(rem)}s remaining`;
+}
 
 interface InputPanelProps {
   input: DocumentInputState;
@@ -24,12 +40,14 @@ export function InputPanel({ input, inference, ocr }: InputPanelProps) {
     extraction,
     extractionProgress,
     formattedMetrics,
+    inputRevision,
     handleFileSelect,
     cancelExtraction,
     clear,
   } = input;
 
   const [isDragging, setIsDragging] = useState(false);
+  const [confirmSampleOverwrite, setConfirmSampleOverwrite] = useState(false);
   const textTabRef = useRef<HTMLButtonElement | null>(null);
   const fileTabRef = useRef<HTMLButtonElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -105,27 +123,51 @@ export function InputPanel({ input, inference, ocr }: InputPanelProps) {
   const aiTotalMb = inference?.downloadProgress?.totalBytes
     ? (inference.downloadProgress.totalBytes / (1024 * 1024)).toFixed(1)
     : null;
+  const aiSpeedMbPerSec =
+    inference?.downloadProgress?.bytesPerSecond && inference.downloadProgress.bytesPerSecond > 0
+      ? (inference.downloadProgress.bytesPerSecond / (1024 * 1024)).toFixed(2)
+      : null;
+  const aiEtaText = formatEta(inference?.downloadProgress?.estimatedRemainingSeconds);
+
+  const latestInputRef = useRef({
+    activeText,
+    mode,
+    extraction,
+    inputRevision,
+    lowOcrQuality,
+  });
+  latestInputRef.current = {
+    activeText,
+    mode,
+    extraction,
+    inputRevision,
+    lowOcrQuality,
+  };
 
   const runAnalysisNow = () => {
     if (!inference) {
       return;
     }
+    const snap = latestInputRef.current;
+    if (snap.activeText.trim().length === 0 || snap.lowOcrQuality) {
+      return;
+    }
     const extractionContext =
-      mode === 'file' && extraction
+      snap.mode === 'file' && snap.extraction
         ? {
-            extractionCoverage: extraction.extractionCoverage ?? null,
-            warnings: extraction.warnings ?? [],
-            unsupportedContent: extraction.unsupportedContent ?? [],
-            ocrMeanConfidence: extraction.ocrQuality?.meanConfidence ?? null,
-            lowQualityAbstain: Boolean(extraction.ocrQuality?.lowQualityAbstain),
-            ...(extraction.paragraphs ? { paragraphs: extraction.paragraphs } : {}),
-            ...(extraction.pages ? { pages: extraction.pages } : {}),
+            extractionCoverage: snap.extraction.extractionCoverage ?? null,
+            warnings: snap.extraction.warnings ?? [],
+            unsupportedContent: snap.extraction.unsupportedContent ?? [],
+            ocrMeanConfidence: snap.extraction.ocrQuality?.meanConfidence ?? null,
+            lowQualityAbstain: Boolean(snap.extraction.ocrQuality?.lowQualityAbstain),
+            ...(snap.extraction.paragraphs ? { paragraphs: snap.extraction.paragraphs } : {}),
+            ...(snap.extraction.pages ? { pages: snap.extraction.pages } : {}),
           }
         : undefined;
     void inference.analyseText(
-      activeText,
-      mode === 'text' ? 'paste' : 'file',
-      extraction?.fileName,
+      snap.activeText,
+      snap.mode === 'text' ? 'paste' : 'file',
+      snap.extraction?.fileName,
       extractionContext,
     );
   };
@@ -162,10 +204,77 @@ export function InputPanel({ input, inference, ocr }: InputPanelProps) {
     <section className="panel input-panel" aria-labelledby="input-title">
       <div className="panel-title">
         <h3 id="input-title">Input</h3>
-        <button id="clear" type="button" className="text-btn" onClick={handleClear}>
-          Clear
-        </button>
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+          <button
+            id="try-sample-btn"
+            type="button"
+            className="text-btn"
+            onClick={() => {
+              if (mode === 'text' && textValue.trim().length > 0) {
+                setConfirmSampleOverwrite(true);
+                return;
+              }
+              setMode('text');
+              setConfirmSampleOverwrite(false);
+              inference?.clearReport();
+              setTextValue(SAMPLE_DEMO_TEXT);
+            }}
+          >
+            Try sample text
+          </button>
+          <button id="clear" type="button" className="text-btn" onClick={handleClear}>
+            Clear
+          </button>
+        </div>
       </div>
+
+      {confirmSampleOverwrite && (
+        <div
+          id="sample-overwrite-confirm"
+          role="alert"
+          style={{
+            marginBottom: '10px',
+            padding: '8px 10px',
+            border: '1px solid var(--gold)',
+            borderRadius: '4px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '8px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <span className="small-note" style={{ marginTop: 0 }}>
+            Replace existing text with demonstration sample (320+ words, not benchmark evidence)?
+          </span>
+          <div style={{ display: 'flex', gap: '8px' }}>
+            <button
+              id="confirm-sample-btn"
+              type="button"
+              className="text-btn"
+              style={{ color: 'var(--gold)' }}
+              onClick={() => {
+                setMode('text');
+                setConfirmSampleOverwrite(false);
+                inference?.clearReport();
+                setTextValue(SAMPLE_DEMO_TEXT);
+              }}
+            >
+              Replace
+            </button>
+            <button
+              id="cancel-sample-btn"
+              type="button"
+              className="text-btn"
+              onClick={() => {
+                setConfirmSampleOverwrite(false);
+              }}
+            >
+              Keep mine
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="tabs" role="tablist" aria-label="Input method">
         <button
@@ -316,9 +425,15 @@ export function InputPanel({ input, inference, ocr }: InputPanelProps) {
                 type="button"
                 className="text-btn"
                 onClick={() => {
+                  const startRevision = latestInputRef.current.inputRevision;
                   void (async () => {
                     await ocr.installOcr();
-                    if (extraction && extraction.status !== 'reading') {
+                    if (
+                      latestInputRef.current.inputRevision === startRevision &&
+                      latestInputRef.current.mode === 'file' &&
+                      latestInputRef.current.extraction &&
+                      latestInputRef.current.extraction.status !== 'reading'
+                    ) {
                       await input.reprocessLastFile();
                     }
                   })();
@@ -366,8 +481,8 @@ export function InputPanel({ input, inference, ocr }: InputPanelProps) {
           >
             {isModelLoading
               ? aiLoadedMb && aiTotalMb
-                ? `Downloading & verifying AI model: ${aiLoadedMb} / ${aiTotalMb} MB (${String(aiProgressPct ?? 0)}%)`
-                : `Loading local AI engine${aiProgressPct !== null ? ` (${String(aiProgressPct)}%)` : '…'}`
+                ? `Downloading & verifying AI model: ${aiLoadedMb} / ${aiTotalMb} MB (${String(aiProgressPct ?? 0)}%)${aiSpeedMbPerSec ? ` · ${aiSpeedMbPerSec} MB/s` : ''} · ${aiEtaText}`
+                : `Loading local AI engine${aiProgressPct !== null ? ` (${String(aiProgressPct)}%)` : '…'} · ${aiEtaText}`
               : inference.modelState === 'error'
                 ? `${inference.errorMessage ?? 'AI model initialization failed.'} Check your network or browser storage and retry.`
                 : isModelInstalled
@@ -389,9 +504,15 @@ export function InputPanel({ input, inference, ocr }: InputPanelProps) {
               type="button"
               className="text-btn"
               onClick={() => {
+                const startRevision = latestInputRef.current.inputRevision;
                 void (async () => {
                   const ok = await inference.loadModel('wasm');
-                  if (ok && hasInputText) {
+                  if (
+                    ok &&
+                    latestInputRef.current.inputRevision === startRevision &&
+                    latestInputRef.current.activeText.trim().length > 0 &&
+                    !latestInputRef.current.lowOcrQuality
+                  ) {
                     runAnalysisNow();
                   }
                 })();
@@ -433,9 +554,15 @@ export function InputPanel({ input, inference, ocr }: InputPanelProps) {
               if (isModelReady) {
                 runAnalysisNow();
               } else if (isModelInstalled) {
+                const startRevision = latestInputRef.current.inputRevision;
                 void (async () => {
                   const ok = await inference.loadModel('wasm');
-                  if (ok) {
+                  if (
+                    ok &&
+                    latestInputRef.current.inputRevision === startRevision &&
+                    latestInputRef.current.activeText.trim().length > 0 &&
+                    !latestInputRef.current.lowOcrQuality
+                  ) {
                     runAnalysisNow();
                   }
                 })();
