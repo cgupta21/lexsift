@@ -19,7 +19,7 @@
 5. **WASM Runtime Cache Versioning (`src/inference/modelManifest.ts`, `src/inference/modelCache.ts`, `public/sw.js`)**:
    - Added `_ort_runtime_version.json` (`ORT_RUNTIME_VERSION`) checks so runtime upgrades refresh `/ort-wasm/` entries while preserving cached `model_int8.onnx`, tokenizers, and `lexsift-ocr-cache-v1`. Removed unreachable `/ort-wasm/` branch in `public/sw.js`.
 6. **Onboarding (`src/inference/sampleDemoText.ts`, `InputPanel.tsx`)**:
-   - Added `Try sample text` (`320+` original English words, explicitly not benchmark evidence) with inline overwrite confirmation when existing text is present.
+   - Added `Try sample text` (`351` English words / `2,608` characters verified in UI `#count`, explicitly not benchmark evidence) with inline overwrite confirmation when existing text is present.
 7. **Accessibility (`src/hooks/useDialogFocus.ts`, `PrivacyDialog.tsx`, `PassageViewerDialog.tsx`, `ExportReportDialog.tsx`)**:
    - Centralized modal open/close, initial focus, and trigger focus restoration across all dialogs.
 8. **GitHub CI (`.github/workflows/ci.yml`)**:
@@ -29,5 +29,6 @@
 
 - `npm run typecheck`, `npm run lint`, `npm test` (`12` files, `39/39` tests), `npm run build`, and `npm run check:assets` (`35` files `<= 25 MiB`): **PASS** (`task-2431`).
 - `e2e/workspace_init.spec.ts`: **`4/4` PASS** across `[desktop]` and `[mobile]` (`task-2437`).
-- Multi-viewport (`320, 360, 390, 430, 768, 1280`px across all 4 views), stale-input protection, and cross-browser modal focus (`chromium`, `firefox`, `webkit`): **PASS** (`task-2440`).
+- Multi-viewport (`320, 360, 390, 430, 768, 1280`px across all 4 views), stale-input protection, and cross-browser modal focus (`chromium`, `firefox`, `webkit`): **PASS** (`task-2440`; WebKit keyboard `Enter` -> `#close-privacy` -> `Escape` -> `#privacy-btn` focus restoration verified).
+- **CI Smoke & Audit Closure (`task-2485`, `task-2497`)**: `npm audit --omit=dev` (`0` vulnerabilities), `npx playwright test e2e/lexsift.spec.ts e2e/document_extraction.spec.ts --workers=1` (`6/6` passed across `[desktop]` and `[mobile]` in `10.2s`), `typecheck`, `lint`, `39/39` unit tests, and `build` passed.
 - Physical mobile hardware was not tested (verified via desktop responsive emulation).

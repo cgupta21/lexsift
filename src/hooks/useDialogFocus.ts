@@ -43,6 +43,12 @@ export function useDialogFocus(
       triggerRef.current = null;
       if (trigger && trigger.isConnected) {
         trigger.focus();
+        // Schedule after WebKit's post-dialog.close() focus reset
+        requestAnimationFrame(() => {
+          if (trigger.isConnected) {
+            trigger.focus();
+          }
+        });
       }
     }
 
