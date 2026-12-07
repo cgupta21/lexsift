@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LEXSIFT Experimental Hybrid Harness</title>
+  </head>
+  <body>
+    <main style="font-family: system-ui, sans-serif; max-width: 800px; margin: 24px auto; padding: 0 16px;">
+      <h1>LEXSIFT Experimental Hybrid Harness (Phase 12F.1B)</h1>
+      <p id="status">IDLE</p>
+      <button id="load-btn" type="button">Load Model</button>
+      <textarea id="input-text" rows="6" style="width: 100%; margin-top: 12px;"></textarea>
+      <button id="run-hybrid-btn" type="button">Run Hybrid</button>
+      <pre id="output-json" style="background: #f5f5f5; padding: 12px; overflow: auto;"></pre>
+    </main>
+    <script type="module" src="/src/experimental/hybridBrowserEntry.ts"></script>
+  </body>
+</html>

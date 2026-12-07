@@ -1,0 +1,67 @@
+{
+  "protocolVersion": "phase12f2-preregistered-v1",
+  "frozenAt": "2026-12-07T10:07:00Z",
+  "baseCommitSha": "7d63cfcc6bb2826b0b70d48ca24abe86bb8fa6cc",
+  "model": {
+    "id": "fakespot-ai/roberta-base-ai-text-detection-v1",
+    "revision": "f9cdb14d1f8b105f597d80fa7b56f20c6ea0e9db",
+    "artifact": "model_int8.onnx",
+    "sha256": "b2302357b2e704b66ac5133032169d55b39cf88d068c3244388dab29b22dc051",
+    "expectedBytes": 125487506
+  },
+  "runtimeAndTokenizer": {
+    "onnxruntimeWeb": "1.31.1",
+    "transformersJs": "4.3.2",
+    "pythonOnnxruntime": "CPUExecutionProvider",
+    "maxTokens": 512
+  },
+  "candidateConfiguration": {
+    "id": "hybrid_510_adap256_lex013",
+    "preprocessing": "clean_markdown_lex013 + clean_text_lex013",
+    "documentWindows": { "contentTokens": 510, "overlapTokens": 64, "maxWindows": 120 },
+    "passageWindows": { "mode": "adaptive_paragraph", "contentTokens": 256, "overlapTokens": 0 },
+    "sourceMapping": "LEX-007 word-boundary-snapped monotonic resolver",
+    "windowReuse": true,
+    "selectiveSkipBelowMinWords": true
+  },
+  "calibrationAndThresholds": {
+    "method": "platt",
+    "plattCoef": 0.5552,
+    "plattIntercept": -0.8457,
+    "thrAiLike": 0.9769,
+    "thrHumanLike": 0.2907,
+    "minRecommendedWords": 50,
+    "minCoverageRatio": 0.75
+  },
+  "frozenHoldoutManifest": {
+    "path": "research/datasets/phase12f_holdout/manifest.json",
+    "manifestSha256": "011e23a42935be1337dbdb490f80c37d87b5d16a7dcadf55ed4ee50ee921b6f3",
+    "eligibleHumanSha256": "d513f94fe657f47efebc9c3b736d0a7420de358fcd87e215817cfad9608fed16",
+    "eligibleHumanCount": 667
+  },
+  "reportingAndIntervals": {
+    "reportBothAllInputAndEligibleLength": true,
+    "below50WordsMandatoryAbstention": true,
+    "confidenceIntervals": "Wilson 95% CI for independent samples; cluster-bootstrap 95% CI grouped by source_doc_id/author_id/prompt_family where dependent",
+    "technicalFailureHandling": "Record all validation/inference errors separately in errorCount; never omit failed inputs from denominators"
+  },
+  "acceptanceCriteria": {
+    "generalDetectionQuality": {
+      "explicitHumanFprMax": 0.02,
+      "documentAiRecallMinEligibleLength": 0.60,
+      "humanRecognitionRateMin": 0.55,
+      "aurocMin": 0.90
+    },
+    "passageLocalizationImprovement": {
+      "passageF1Min": 0.80,
+      "boundaryIouMin": 0.60,
+      "sourceMappingDefectsMax": 0
+    },
+    "experimentalBetaEligibility": {
+      "crossBrowserParityMaxScoreDiff": 0.05,
+      "offlineCacheReuseRequired": true,
+      "cancellationVerified": true,
+      "zeroConsoleOrPageErrors": true
+    }
+  }
+}
