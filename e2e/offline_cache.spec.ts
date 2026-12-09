@@ -17,6 +17,8 @@ const bundleDir = path.resolve(process.cwd(), 'research/hf_dist_bundle');
 const fixtures = JSON.parse(fs.readFileSync(fixturesPath, 'utf-8')) as ParityFixture[];
 const longAiText = fixtures.find((f) => f.id === 'long_ai_style_ge150')?.text ?? '';
 
+test.use({ ignoreHTTPSErrors: true });
+
 let modelServer: LocalHttpsModelServer | null = null;
 
 test.beforeAll(async () => {

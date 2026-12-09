@@ -77,6 +77,7 @@ export async function startLocalHttpsModelServer(bundleDir: string): Promise<Loc
     port,
     close: () =>
       new Promise<void>((resolve) => {
+        server.closeAllConnections();
         server.close(() => {
           resolve();
         });
