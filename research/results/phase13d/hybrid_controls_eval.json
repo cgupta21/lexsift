@@ -1,0 +1,54 @@
+{
+  "unexposedControls": {
+    "total": 205,
+    "aiAssistedHuman": {
+      "count": 128,
+      "counts": {
+        "AI-like": 82,
+        "Human-like": 37,
+        "Uncertain": 9
+      }
+    },
+    "mixedAuthorship": {
+      "count": 77,
+      "docCounts": {
+        "Uncertain": 67,
+        "AI-like": 7,
+        "Human-like": 3
+      },
+      "heterogeneousCount": 66,
+      "passageMetrics": {
+        "documentsEvaluated": 77,
+        "passagePrecision": 0.9402,
+        "passageRecall": 0.9081,
+        "passageF1": 0.9239,
+        "meanBoundaryIoU": 0.8708
+      }
+    },
+    "losslessFailures": 0
+  },
+  "trainExposedControlsDiagnostic": {
+    "total": 123,
+    "aiAssistedHuman": {
+      "count": 0,
+      "counts": {}
+    },
+    "mixedAuthorship": {
+      "count": 123,
+      "docCounts": {
+        "Uncertain": 104,
+        "AI-like": 14,
+        "Human-like": 5
+      },
+      "heterogeneousCount": 96,
+      "passageMetrics": {
+        "documentsEvaluated": 123,
+        "passagePrecision": 0.937,
+        "passageRecall": 0.8461,
+        "passageF1": 0.8892,
+        "meanBoundaryIoU": 0.7962
+      }
+    },
+    "losslessFailures": 0
+  }
+}

@@ -1,0 +1,582 @@
+{
+  "counts": {
+    "pairedTotal": 304,
+    "fullTotal": 328,
+    "extraRecordCount": 24,
+    "extraCategories": {
+      "raw_ai": 12,
+      "human": 12
+    },
+    "extraIds": [
+      "leg_01544f3f4f0e_0",
+      "leg_040de8e09a9c_0",
+      "leg_04e05c356a53_0",
+      "leg_1e480485958e_0",
+      "leg_2d2f726deb31_0",
+      "leg_35b761c1649a_0",
+      "leg_36b541d73fe0_0",
+      "leg_380bde6a0435_0",
+      "leg_4af76482dafe_0",
+      "leg_5c927e27e662_0",
+      "leg_67e3b945c923_0",
+      "leg_69618d4abaa3_0",
+      "leg_6c0b3acbb38e_0",
+      "leg_6c75773fa9bc_0",
+      "leg_886803ffdf40_1",
+      "leg_b9cf15bc74d9_0",
+      "leg_c30c6f91c684_1",
+      "leg_c8a60042aebe_0",
+      "leg_c9a8db10178f_0",
+      "leg_d294a5d1d93e_0",
+      "leg_d74ed9ed1084_1",
+      "leg_e4eb4a00ffe8_0",
+      "leg_f51b2fdaa959_0",
+      "leg_f925b71c40f4_0"
+    ]
+  },
+  "pairedMetrics304": {
+    "fixed510": {
+      "count": 197,
+      "humanCount": 84,
+      "aiCount": 113,
+      "tp": 71,
+      "fp": 0,
+      "tn": 46,
+      "fn": 3,
+      "abstainedHuman": 38,
+      "abstainedAi": 39,
+      "aiPrecision": 1.0,
+      "aiRecall": 0.6283,
+      "aiRecallSelective": 0.9595,
+      "aiF1": 0.7717,
+      "humanRecognitionRate": 0.5476,
+      "explicitFpr": 0.0,
+      "explicitFnr": 0.0265,
+      "effectiveAiMissRate": 0.3717,
+      "abstentionRateOverall": 0.3909,
+      "abstentionRateHuman": 0.4524,
+      "abstentionRateAi": 0.3451,
+      "classificationCoverage": 0.6091,
+      "selectiveAccuracy": 0.975,
+      "auroc": 0.9173,
+      "auprc": 0.9512,
+      "brierScore": 0.1184,
+      "ece": 0.0813,
+      "riskCoverageCurve": [
+        {
+          "coverage": 0.198,
+          "selectiveAccuracy": 1.0,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.401,
+          "selectiveAccuracy": 0.9873,
+          "risk": 0.0127
+        },
+        {
+          "coverage": 0.599,
+          "selectiveAccuracy": 0.9746,
+          "risk": 0.0254
+        },
+        {
+          "coverage": 0.802,
+          "selectiveAccuracy": 0.8861,
+          "risk": 0.1139
+        },
+        {
+          "coverage": 1.0,
+          "selectiveAccuracy": 0.8426,
+          "risk": 0.1574
+        }
+      ],
+      "confidenceIntervals95": {
+        "explicitFpr": [
+          0.0,
+          0.0437
+        ],
+        "aiRecall": [
+          0.5364,
+          0.7118
+        ],
+        "humanRecognitionRate": [
+          0.4414,
+          0.6496
+        ],
+        "classificationCoverage": [
+          0.5395,
+          0.6746
+        ],
+        "selectiveAccuracy": [
+          0.9291,
+          0.9915
+        ]
+      }
+    },
+    "adap256": {
+      "count": 197,
+      "humanCount": 84,
+      "aiCount": 113,
+      "tp": 65,
+      "fp": 0,
+      "tn": 46,
+      "fn": 3,
+      "abstainedHuman": 38,
+      "abstainedAi": 45,
+      "aiPrecision": 1.0,
+      "aiRecall": 0.5752,
+      "aiRecallSelective": 0.9559,
+      "aiF1": 0.7303,
+      "humanRecognitionRate": 0.5476,
+      "explicitFpr": 0.0,
+      "explicitFnr": 0.0265,
+      "effectiveAiMissRate": 0.4248,
+      "abstentionRateOverall": 0.4213,
+      "abstentionRateHuman": 0.4524,
+      "abstentionRateAi": 0.3982,
+      "classificationCoverage": 0.5787,
+      "selectiveAccuracy": 0.9737,
+      "auroc": 0.9043,
+      "auprc": 0.9415,
+      "brierScore": 0.1309,
+      "ece": 0.0862,
+      "riskCoverageCurve": [
+        {
+          "coverage": 0.198,
+          "selectiveAccuracy": 1.0,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.401,
+          "selectiveAccuracy": 0.9873,
+          "risk": 0.0127
+        },
+        {
+          "coverage": 0.599,
+          "selectiveAccuracy": 0.9661,
+          "risk": 0.0339
+        },
+        {
+          "coverage": 0.802,
+          "selectiveAccuracy": 0.8797,
+          "risk": 0.1203
+        },
+        {
+          "coverage": 1.0,
+          "selectiveAccuracy": 0.8173,
+          "risk": 0.1827
+        }
+      ],
+      "confidenceIntervals95": {
+        "explicitFpr": [
+          0.0,
+          0.0437
+        ],
+        "aiRecall": [
+          0.4831,
+          0.6624
+        ],
+        "humanRecognitionRate": [
+          0.4414,
+          0.6496
+        ],
+        "classificationCoverage": [
+          0.5089,
+          0.6455
+        ],
+        "selectiveAccuracy": [
+          0.9255,
+          0.991
+        ]
+      }
+    },
+    "hybrid": {
+      "count": 197,
+      "humanCount": 84,
+      "aiCount": 113,
+      "tp": 71,
+      "fp": 0,
+      "tn": 48,
+      "fn": 3,
+      "abstainedHuman": 36,
+      "abstainedAi": 39,
+      "aiPrecision": 1.0,
+      "aiRecall": 0.6283,
+      "aiRecallSelective": 0.9595,
+      "aiF1": 0.7717,
+      "humanRecognitionRate": 0.5714,
+      "explicitFpr": 0.0,
+      "explicitFnr": 0.0265,
+      "effectiveAiMissRate": 0.3717,
+      "abstentionRateOverall": 0.3807,
+      "abstentionRateHuman": 0.4286,
+      "abstentionRateAi": 0.3451,
+      "classificationCoverage": 0.6193,
+      "selectiveAccuracy": 0.9754,
+      "auroc": 0.9173,
+      "auprc": 0.9512,
+      "brierScore": 0.1184,
+      "ece": 0.0813,
+      "riskCoverageCurve": [
+        {
+          "coverage": 0.198,
+          "selectiveAccuracy": 1.0,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.401,
+          "selectiveAccuracy": 0.9873,
+          "risk": 0.0127
+        },
+        {
+          "coverage": 0.599,
+          "selectiveAccuracy": 0.9746,
+          "risk": 0.0254
+        },
+        {
+          "coverage": 0.802,
+          "selectiveAccuracy": 0.8861,
+          "risk": 0.1139
+        },
+        {
+          "coverage": 1.0,
+          "selectiveAccuracy": 0.8426,
+          "risk": 0.1574
+        }
+      ],
+      "confidenceIntervals95": {
+        "explicitFpr": [
+          0.0,
+          0.0437
+        ],
+        "aiRecall": [
+          0.5364,
+          0.7118
+        ],
+        "humanRecognitionRate": [
+          0.4648,
+          0.6718
+        ],
+        "classificationCoverage": [
+          0.5498,
+          0.6842
+        ],
+        "selectiveAccuracy": [
+          0.9302,
+          0.9916
+        ]
+      }
+    },
+    "fixedPassage": {
+      "documentsEvaluated": 80,
+      "passagePrecision": 0.8057,
+      "passageRecall": 0.5513,
+      "passageF1": 0.6547,
+      "meanBoundaryIoU": 0.2895
+    },
+    "adapPassage": {
+      "documentsEvaluated": 80,
+      "passagePrecision": 0.9874,
+      "passageRecall": 0.7408,
+      "passageF1": 0.8465,
+      "meanBoundaryIoU": 0.6339
+    },
+    "hybridPassage": {
+      "documentsEvaluated": 80,
+      "passagePrecision": 0.9879,
+      "passageRecall": 0.7699,
+      "passageF1": 0.8654,
+      "meanBoundaryIoU": 0.6506
+    },
+    "latency": {
+      "fixed510": {
+        "n": 304,
+        "meanMs": 202.75,
+        "p50Ms": 140.02,
+        "p95Ms": 647.57
+      },
+      "adap256": {
+        "n": 304,
+        "meanMs": 168.76,
+        "p50Ms": 113.31,
+        "p95Ms": 562.93
+      },
+      "hybrid": {
+        "n": 304,
+        "meanMs": 288.06,
+        "p50Ms": 176.04,
+        "p95Ms": 935.63
+      }
+    }
+  },
+  "fullMetrics328": {
+    "hybrid": {
+      "count": 221,
+      "humanCount": 96,
+      "aiCount": 125,
+      "tp": 77,
+      "fp": 0,
+      "tn": 55,
+      "fn": 3,
+      "abstainedHuman": 41,
+      "abstainedAi": 45,
+      "aiPrecision": 1.0,
+      "aiRecall": 0.616,
+      "aiRecallSelective": 0.9625,
+      "aiF1": 0.7624,
+      "humanRecognitionRate": 0.5729,
+      "explicitFpr": 0.0,
+      "explicitFnr": 0.024,
+      "effectiveAiMissRate": 0.384,
+      "abstentionRateOverall": 0.3891,
+      "abstentionRateHuman": 0.4271,
+      "abstentionRateAi": 0.36,
+      "classificationCoverage": 0.6109,
+      "selectiveAccuracy": 0.9778,
+      "auroc": 0.9197,
+      "auprc": 0.9509,
+      "brierScore": 0.1157,
+      "ece": 0.0748,
+      "riskCoverageCurve": [
+        {
+          "coverage": 0.1991,
+          "selectiveAccuracy": 1.0,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.3982,
+          "selectiveAccuracy": 0.9886,
+          "risk": 0.0114
+        },
+        {
+          "coverage": 0.6018,
+          "selectiveAccuracy": 0.9699,
+          "risk": 0.0301
+        },
+        {
+          "coverage": 0.8009,
+          "selectiveAccuracy": 0.8927,
+          "risk": 0.1073
+        },
+        {
+          "coverage": 1.0,
+          "selectiveAccuracy": 0.8462,
+          "risk": 0.1538
+        }
+      ],
+      "confidenceIntervals95": {
+        "explicitFpr": [
+          0.0,
+          0.0385
+        ],
+        "aiRecall": [
+          0.5285,
+          0.6966
+        ],
+        "humanRecognitionRate": [
+          0.473,
+          0.6672
+        ],
+        "classificationCoverage": [
+          0.5452,
+          0.6727
+        ],
+        "selectiveAccuracy": [
+          0.9367,
+          0.9924
+        ]
+      }
+    },
+    "hybridPassage": {
+      "documentsEvaluated": 80,
+      "passagePrecision": 0.9879,
+      "passageRecall": 0.7699,
+      "passageF1": 0.8654,
+      "meanBoundaryIoU": 0.6506
+    },
+    "latency": {
+      "n": 328,
+      "meanMs": 278.1,
+      "p50Ms": 172.44,
+      "p95Ms": 907.33
+    }
+  },
+  "verdictDiffCount": 16,
+  "verdictDiffs": [
+    {
+      "id": "leg_a6222aaaab1b_0",
+      "category": "human",
+      "wordCount": 540,
+      "fixedClass": "Uncertain",
+      "fixedProb": 0.2452,
+      "fixedHet": true,
+      "hybridClass": "Human-like",
+      "hybridProb": 0.2452,
+      "hybridHet": false
+    },
+    {
+      "id": "leg_de7d2be8297c_0",
+      "category": "human",
+      "wordCount": 426,
+      "fixedClass": "Uncertain",
+      "fixedProb": 0.0369,
+      "fixedHet": true,
+      "hybridClass": "Human-like",
+      "hybridProb": 0.0369,
+      "hybridHet": false
+    },
+    {
+      "id": "mix_val_001",
+      "category": "mixed_authorship",
+      "wordCount": 323,
+      "fixedClass": "AI-like",
+      "fixedProb": 0.9853,
+      "fixedHet": false,
+      "hybridClass": "Uncertain",
+      "hybridProb": 0.9853,
+      "hybridHet": true
+    },
+    {
+      "id": "mix_val_013",
+      "category": "mixed_authorship",
+      "wordCount": 321,
+      "fixedClass": "AI-like",
+      "fixedProb": 0.9846,
+      "fixedHet": false,
+      "hybridClass": "Uncertain",
+      "hybridProb": 0.9846,
+      "hybridHet": true
+    },
+    {
+      "id": "mix_val_015",
+      "category": "mixed_authorship",
+      "wordCount": 361,
+      "fixedClass": "AI-like",
+      "fixedProb": 0.9878,
+      "fixedHet": false,
+      "hybridClass": "Uncertain",
+      "hybridProb": 0.9878,
+      "hybridHet": true
+    },
+    {
+      "id": "mix_val_017",
+      "category": "mixed_authorship",
+      "wordCount": 341,
+      "fixedClass": "AI-like",
+      "fixedProb": 0.9798,
+      "fixedHet": false,
+      "hybridClass": "Uncertain",
+      "hybridProb": 0.9798,
+      "hybridHet": true
+    },
+    {
+      "id": "mix_val_040",
+      "category": "mixed_authorship",
+      "wordCount": 399,
+      "fixedClass": "AI-like",
+      "fixedProb": 0.9786,
+      "fixedHet": false,
+      "hybridClass": "Uncertain",
+      "hybridProb": 0.9786,
+      "hybridHet": true
+    },
+    {
+      "id": "mix_val_006",
+      "category": "mixed_authorship",
+      "wordCount": 533,
+      "fixedClass": "AI-like",
+      "fixedProb": 0.9774,
+      "fixedHet": false,
+      "hybridClass": "Uncertain",
+      "hybridProb": 0.9774,
+      "hybridHet": true
+    },
+    {
+      "id": "mix_val_002",
+      "category": "mixed_authorship",
+      "wordCount": 446,
+      "fixedClass": "AI-like",
+      "fixedProb": 0.9778,
+      "fixedHet": false,
+      "hybridClass": "Uncertain",
+      "hybridProb": 0.9778,
+      "hybridHet": true
+    },
+    {
+      "id": "mix_val_023",
+      "category": "mixed_authorship",
+      "wordCount": 438,
+      "fixedClass": "Uncertain",
+      "fixedProb": 0.0979,
+      "fixedHet": true,
+      "hybridClass": "Human-like",
+      "hybridProb": 0.0979,
+      "hybridHet": false
+    },
+    {
+      "id": "mix_val_076",
+      "category": "mixed_authorship",
+      "wordCount": 626,
+      "fixedClass": "Uncertain",
+      "fixedProb": 0.2366,
+      "fixedHet": true,
+      "hybridClass": "Human-like",
+      "hybridProb": 0.2366,
+      "hybridHet": false
+    },
+    {
+      "id": "mix_val_043",
+      "category": "mixed_authorship",
+      "wordCount": 438,
+      "fixedClass": "Human-like",
+      "fixedProb": 0.0893,
+      "fixedHet": false,
+      "hybridClass": "Uncertain",
+      "hybridProb": 0.0893,
+      "hybridHet": true
+    },
+    {
+      "id": "mix_val_078",
+      "category": "mixed_authorship",
+      "wordCount": 282,
+      "fixedClass": "Human-like",
+      "fixedProb": 0.2616,
+      "fixedHet": false,
+      "hybridClass": "Uncertain",
+      "hybridProb": 0.2616,
+      "hybridHet": true
+    },
+    {
+      "id": "mix_val_041",
+      "category": "mixed_authorship",
+      "wordCount": 355,
+      "fixedClass": "AI-like",
+      "fixedProb": 0.9879,
+      "fixedHet": false,
+      "hybridClass": "Uncertain",
+      "hybridProb": 0.9879,
+      "hybridHet": true
+    },
+    {
+      "id": "mix_val_008",
+      "category": "mixed_authorship",
+      "wordCount": 358,
+      "fixedClass": "AI-like",
+      "fixedProb": 0.9779,
+      "fixedHet": false,
+      "hybridClass": "Uncertain",
+      "hybridProb": 0.9779,
+      "hybridHet": true
+    },
+    {
+      "id": "mix_val_068",
+      "category": "mixed_authorship",
+      "wordCount": 448,
+      "fixedClass": "Uncertain",
+      "fixedProb": 0.0217,
+      "fixedHet": true,
+      "hybridClass": "Human-like",
+      "hybridProb": 0.0217,
+      "hybridHet": false
+    }
+  ]
+}

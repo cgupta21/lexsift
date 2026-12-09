@@ -108,3 +108,11 @@
 - Implement token-aware windowing, probability calibration, and uncertainty bands (`Human-like`, `AI-like`, `Uncertain`).
 - Enable `View passages` and `Export report` controls once validated inference is connected.
 - Populate `Benchmarks` with reproducible evaluation metrics (false positive rate, AI recall, calibration curves, dataset sizes, and known limitations).
+
+## Phase 11–13 — Experimental Inference, Model Improvement & Independent Validation (Concluded — `v1.0.0-beta.5` Retained)
+- **Production Release (`v1.0.0-beta.5`)**: Retained as the live production baseline (`cgupta21/lexsift-roberta-onnx-int8`, `119.67 MiB` INT8 ONNX, single-threaded WASM, Cache Storage + SHA-256 verification).
+- **Phase 12 (Hybrid & Benchmark Readiness)**: Validated LEX-013 Markdown preprocessing, LEX-007 word-aligned source mapping, and isolated hybrid inference (`PHASE-12E-REPORT.md` through `PHASE-12F2-REPORT.md`); `phase12f_holdout` archived & locked (`NO-GO` for general detection).
+- **Phase 13 (Controlled LoRA Fine-Tuning & Independent Safety Validation — Concluded with Promotion Blocked)**:
+  - Trained `T2_seed2` (`LoRA r=8, alpha=16 Q/V + head`), exported/quantized `119.67 MiB` `model_int8.onnx` with INT8-specific Platt calibration, and evaluated across three fresh independent Chromium WASM holdouts (`13E.2`, `13E.4`, `13E.6B`, all archived & locked).
+  - Separated document-only inference (`13E.5`–`13E.6B`: `88.44%` AI recall, `93.67%` human recognition, `92.54%` coverage, `1562.92 ms` mean warm latency, `0/110` scripted-dialogue FPs) from experimental paragraph-level localization research (`F1 = 0.9625`, `IoU = 0.9487` on `\n\n` splits).
+  - **Closure Decision (`NO-GO`)**: Promotion to production is **blocked** because `6/1,200` (`0.50%`) human FPs yielded a `1.09%` upper 95% Wilson CI (exceeding the mandatory `<= 1.00%` safety gate) and scripted-dialogue AI recall dropped to `0/40` under the `0.9950` safeguard. Further model optimization is stopped (`docs/phases/PHASE-13-FINAL-REPORT.md`).

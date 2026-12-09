@@ -1,0 +1,27 @@
+{
+  "humanAudit": {
+    "totalHumanSamples": 667,
+    "distinctAuthors": 538,
+    "maxSamplesPerAuthor": 3,
+    "distinctSourceDocs": 667,
+    "maxSamplesPerDoc": 1,
+    "distinctSources": 8,
+    "bySource": {
+      "ietf_rfc_pre2022": 57,
+      "arxiv_pre2022": 100,
+      "stackexchange_interpersonal_pre2022": 120,
+      "stackexchange_cooking_pre2022": 110,
+      "stackexchange_writing_pre2022": 90,
+      "stackexchange_worldbuilding_pre2022": 60,
+      "stackexchange_workplace_pre2022": 65,
+      "stackexchange_philosophy_pre2022": 65
+    },
+    "byLicense": {
+      "IETF-Trust-Legal-Provisions": 57,
+      "arXiv-non-exclusive-or-CC": 100,
+      "CC-BY-SA-4.0": 510
+    },
+    "devExactOverlapCount": 0,
+    "quarantinedPreservedCount": 113
+  }
+}

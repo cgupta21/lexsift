@@ -1,0 +1,94 @@
+{
+  "baseModel": {
+    "id": "fakespot-ai/roberta-base-ai-text-detection-v1",
+    "revision": "f9cdb14d1f8b105f597d80fa7b56f20c6ea0e9db",
+    "totalParams": 124647170,
+    "maxSeqLen": 512
+  },
+  "hardwareEnvelope": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU (6 GB VRAM)",
+    "systemRamGb": 15.3,
+    "fp16Amp": true,
+    "seed": 20261207,
+    "maxVramLimitGb": 4.5
+  },
+  "candidates": {
+    "T0": {
+      "name": "Frozen Original Model (Control)",
+      "trainableParams": 0,
+      "lr": 0.0,
+      "epochs": 0
+    },
+    "T1": {
+      "name": "Classification Head Only",
+      "trainableParams": 592130,
+      "lr": 1e-4,
+      "batchSize": 16,
+      "gradAccum": 2,
+      "effectiveBatchSize": 32,
+      "weightDecay": 0.01,
+      "maxEpochs": 6,
+      "earlyStoppingPatience": 2,
+      "labelSmoothingExperimentalOption": [0.0, 0.05]
+    },
+    "T2": {
+      "name": "LoRA (r=8, alpha=16 on attention Q/V + head)",
+      "trainableParamsApprox": 887042,
+      "loraRank": 8,
+      "loraAlpha": 16,
+      "loraDropout": 0.05,
+      "lr": 8e-5,
+      "batchSize": 8,
+      "gradAccum": 4,
+      "effectiveBatchSize": 32,
+      "weightDecay": 0.01,
+      "maxEpochs": 6,
+      "earlyStoppingPatience": 2,
+      "catastrophicForgettingGuard": "KL/weight-drift regularization + frozen embeddings & lower layers"
+    },
+    "T3": {
+      "name": "Top-1 Transformer Layer (layer.11) + Head",
+      "trainableParams": 7679234,
+      "lr": 1e-5,
+      "batchSize": 8,
+      "gradAccum": 4,
+      "effectiveBatchSize": 32,
+      "weightDecay": 0.01,
+      "maxEpochs": 5,
+      "earlyStoppingPatience": 2
+    },
+    "T4": {
+      "name": "Top-2 Transformer Layers (layer.10-11) + Head (Conditional)",
+      "trainableParams": 14767874,
+      "lr": 5e-6,
+      "batchSize": 8,
+      "gradAccum": 4,
+      "effectiveBatchSize": 32,
+      "weightDecay": 0.02,
+      "maxEpochs": 4,
+      "earlyStoppingPatience": 2,
+      "conditionalRule": "Run only if T1-T3 fail to meet dev_eval recall/AUROC targets without FPR regression"
+    }
+  },
+  "preregisteredSelectionCriteria": {
+    "devHumanFprMax": 0.005,
+    "devHumanRecognitionMin": 0.85,
+    "devAiRecallMin": 0.80,
+    "devClassificationCoverageMin": 0.82,
+    "devAurocMin": 0.985,
+    "shortText50to149wAiRecallMin": 0.65,
+    "qwen3DevAiRecallMin": 0.70,
+    "fp32ToInt8MaxAurocDrop": 0.005
+  },
+  "futureIndependentHoldoutPlan": {
+    "targetHumanSamples": 1200,
+    "targetAiSamples": 800,
+    "targetDerivativeAndMixedControls": 400,
+    "wilsonSampleSizesFor1PctFprUpperBound": {
+      "0_fp": 381,
+      "3_fp": 878,
+      "4_fp": 1025,
+      "5_fp": 1166
+    }
+  }
+}

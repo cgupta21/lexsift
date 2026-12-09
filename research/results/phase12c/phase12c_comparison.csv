@@ -1,0 +1,13 @@
+name,segmentation,window_tokens,overlap_tokens,aggregation,ai_recall,explicit_fpr,coverage,passage_f1,boundary_iou,mean_latency_ms
+W510_O64_fixed_cov,fixed,510,64,cov_logit_platt,0.4835,0.0,0.5374,0.6108,0.3685,227.52
+W256_O0_adap_cov,adaptive,256,0,cov_logit_platt,0.4725,0.0,0.5306,0.7173,0.5646,202.67
+W256_O0_para_med,paragraph,256,0,median_logit_platt,0.4505,0.0,0.4558,0.7173,0.5646,159.75
+W384_O0_fixed_cov,fixed,384,0,cov_logit_platt,0.4615,0.0,0.4558,0.6441,0.4178,179.95
+W384_O64_fixed_cov,fixed,384,64,cov_logit_platt,0.4505,0.0,0.449,0.6669,0.4366,202.94
+W256_O64_fixed_cov,fixed,256,64,cov_logit_platt,0.4066,0.0,0.4422,0.7334,0.533,194.37
+W256_O0_fixed_cov,fixed,256,0,cov_logit_platt,0.4066,0.0,0.4286,0.6804,0.4729,162.34
+W256_O0_para_cov,paragraph,256,0,cov_logit_platt,0.3956,0.0,0.4218,0.7173,0.5646,155.38
+W256_O0_para_het,paragraph,256,0,heterogeneity_strict,0.3956,0.0,0.4082,0.7173,0.5646,158.72
+W256_O0_para_tier,paragraph,256,0,two_tier_evidence,0.3846,0.0,0.415,0.7173,0.5646,167.78
+W128_O0_fixed_cov,fixed,128,0,cov_logit_platt,0.2967,0.0,0.2993,0.6602,0.4955,140.76
+W256_O0_sent_cov,sentence,256,0,cov_logit_platt,0.2308,0.0,0.4422,0.558,0.3477,159.98

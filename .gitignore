@@ -33,6 +33,8 @@ Thumbs.db
 research/.venv/
 research/cache/
 research/weights/
+research/local_gen/
+*.gguf
 research/datasets/
 research/onnx_exports/
 research/hf_dist_bundle/

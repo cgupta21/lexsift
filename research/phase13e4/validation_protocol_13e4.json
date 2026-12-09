@@ -1,0 +1,36 @@
+{
+  "protocolVersion": "phase13e4-preregistered-v1",
+  "frozenAt": "2026-12-08T13:09:41.379513+00:00",
+  "experimentalCandidate": {
+    "id": "T2_seed2_ONNX_INT8_safety_recovered",
+    "modelSha256": "89d65df4c6707ebead24da3f92e994af25b77fcdf3ad2153a192d7d261d0bb6c",
+    "tokenizerSha256": "ebea7a057f31d0c4e23695148f865d22538337d0209d3abf1b21a0336879bf927308",
+    "documentCalibration": {
+      "method": "platt",
+      "plattCoef": 0.558691,
+      "plattIntercept": -0.941237,
+      "thrHumanLike": 0.5,
+      "thrAiLike": 0.97,
+      "minRecommendedWords": 50
+    },
+    "passageCalibration": {
+      "method": "platt",
+      "plattCoef": 0.558691,
+      "plattIntercept": -0.941237,
+      "thrHumanLike": 0.5,
+      "thrAiLike": 0.95,
+      "minRecommendedWords": 50
+    }
+  },
+  "acceptanceCriteria": {
+    "eligibleAiRecallMin": 0.8,
+    "eligibleHumanRecognitionMin": 0.9,
+    "eligibleClassificationCoverageMin": 0.85,
+    "humanFprUpper95WilsonCiMax": 0.01,
+    "passageF1Min": 0.8,
+    "boundaryIouMin": 0.6,
+    "sourceReconstructionCorruptionMax": 0,
+    "browserTechnicalFailuresMax": 0
+  },
+  "holdoutManifestSha256": "e49c699605be1b64d451cdd4cf83e71e1258108c690d84fe6bab41de41b9173b"
+}

@@ -1,0 +1,63 @@
+{
+  "auditedAt": "2026-12-08T13:09:41.318696+00:00",
+  "phase13e3ExclusionDocumentation": {
+    "initialCollected": {
+      "human": 650,
+      "ai": 240
+    },
+    "finalSafetyDev": {
+      "human": 600,
+      "ai": 200
+    },
+    "excludedFromMainBinary": {
+      "human": 50,
+      "ai": 40
+    },
+    "reason": "Deterministic slice index reservation: 40 human and 40 AI records were routed exclusively to construct 40 safety_dev_mixed controls (10 human unused). Zero detector-score filtering."
+  },
+  "counts": {
+    "human": 1200,
+    "scriptedDialogues": 100,
+    "aiTotal": 600,
+    "aiUnfamiliarRaid": 400,
+    "aiLocalQwenLlama": 200,
+    "aiAssistedHuman": 100,
+    "mixedAuthorship": 100,
+    "totalHoldout": 2000
+  },
+  "leakageAndIsolation": {
+    "priorFilesChecked": 33,
+    "exactPriorCollisions": 0,
+    "nearDupPriorCount": 0,
+    "docIdCollisions": 0,
+    "promptCollisions": 0,
+    "internalExactDuplicates": 0,
+    "uniqueHumanAuthors": 1036,
+    "humanAuthorDiversityRatio": 0.8633
+  },
+  "aiGeneratorDistribution": {
+    "gpt4": 120,
+    "chatgpt": 100,
+    "gpt3": 45,
+    "mistral-chat": 75,
+    "cohere-chat": 30,
+    "mpt-chat": 30,
+    "qwen3_4b_instruct_2507": 100,
+    "llama32_3b_instruct": 100
+  },
+  "aiAssistedEditLevels": {
+    "grammar_correction": 20,
+    "light_proofreading": 20,
+    "substantial_rewriting": 20,
+    "spelling_correction": 20,
+    "stylistic_editing": 20
+  },
+  "humanStyles": {
+    "academic": 300,
+    "technical": 375,
+    "creative": 250,
+    "opinion": 75,
+    "conversational": 100,
+    "professional": 100
+  }
+}

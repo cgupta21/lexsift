@@ -1,0 +1,24 @@
+{
+  "totalGenerated": 677,
+  "byCategory": {
+    "raw_ai": 388,
+    "paraphrased_ai": 99,
+    "ai_assisted_human": 90,
+    "mixed_authorship": 100
+  },
+  "byGenerator": {
+    "qwen3_4b_instruct_2507": 350,
+    "llama32_3b_instruct": 327
+  },
+  "rejectedCount": 94,
+  "memory": {
+    "qwen3_4b_instruct_2507": {
+      "peakVramMb": 2847.0,
+      "peakRamMb": 7378.85
+    },
+    "llama32_3b_instruct": {
+      "peakVramMb": 2317.0,
+      "peakRamMb": 7234.85
+    }
+  }
+}

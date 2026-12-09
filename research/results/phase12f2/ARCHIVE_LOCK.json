@@ -1,0 +1,14 @@
+{
+  "status": "ARCHIVED_EVALUATED_HOLDOUT",
+  "doNotReuseForTrainingOrCalibration": true,
+  "productionBaseline": "v1.0.0-beta.5 (7d63cfcc6bb2826b0b70d48ca24abe86bb8fa6cc)",
+  "experimentalHybridCandidate": "12bca26ee58b54ee78bcce0e0ee1db59ccfe7a03",
+  "artifacts": {
+    "research\\datasets\\phase12f_holdout\\manifest.json": "768833474e0b982841b788414367373fca47970064ee47c311fe65bb61648a12",
+    "research\\datasets\\phase12f_holdout\\independent_human_holdout.jsonl": "d513f94fe657f47efebc9c3b736d0a7420de358fcd87e215817cfad9608fed16",
+    "research\\datasets\\phase12f_holdout\\independent_ai_holdout.jsonl": "459b4f5675dec125f66f1033b6b86ef4ee312954022a02472156ff3ba65be2a4",
+    "research\\results\\phase12f2\\phase12f2_report.json": "a879f83612a422f84dd561c939f922435da99cbac4343c1bd6ec09a14364b3e5",
+    "research\\results\\phase12f2\\checkpoints\\paired_wasm_eval.jsonl": "c8df0a17599797c9df91db8428aa1c8f3ee23e4f8858db9dfbf0695fad0833de",
+    "research\\phase12f1\\validation_protocol.json": "d88501cbc1d5aa24e93d20d720a280471479f257d5ee3eb723b7957eea23946e"
+  }
+}

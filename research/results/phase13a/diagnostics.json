@@ -1,0 +1,227 @@
+{
+  "archiveLock": {
+    "status": "ARCHIVED_EVALUATED_HOLDOUT",
+    "doNotReuseForTrainingOrCalibration": true,
+    "productionBaseline": "v1.0.0-beta.5 (7d63cfcc6bb2826b0b70d48ca24abe86bb8fa6cc)",
+    "experimentalHybridCandidate": "12bca26ee58b54ee78bcce0e0ee1db59ccfe7a03",
+    "artifacts": {
+      "research\\datasets\\phase12f_holdout\\manifest.json": "768833474e0b982841b788414367373fca47970064ee47c311fe65bb61648a12",
+      "research\\datasets\\phase12f_holdout\\independent_human_holdout.jsonl": "d513f94fe657f47efebc9c3b736d0a7420de358fcd87e215817cfad9608fed16",
+      "research\\datasets\\phase12f_holdout\\independent_ai_holdout.jsonl": "459b4f5675dec125f66f1033b6b86ef4ee312954022a02472156ff3ba65be2a4",
+      "research\\results\\phase12f2\\phase12f2_report.json": "a879f83612a422f84dd561c939f922435da99cbac4343c1bd6ec09a14364b3e5",
+      "research\\results\\phase12f2\\checkpoints\\paired_wasm_eval.jsonl": "c8df0a17599797c9df91db8428aa1c8f3ee23e4f8858db9dfbf0695fad0833de",
+      "research\\phase12f1\\validation_protocol.json": "d88501cbc1d5aa24e93d20d720a280471479f257d5ee3eb723b7957eea23946e"
+    }
+  },
+  "diagnostics": {
+    "devSelMarginStats": {
+      "humanByStyle": {
+        "academic": {
+          "n": 12,
+          "meanMargin": -4.121,
+          "medianMargin": -4.196,
+          "p10": -5.639,
+          "p90": -0.957
+        },
+        "conversational": {
+          "n": 26,
+          "meanMargin": -2.28,
+          "medianMargin": -3.468,
+          "p10": -5.819,
+          "p90": 2.622
+        },
+        "informal": {
+          "n": 4,
+          "meanMargin": 0.197,
+          "medianMargin": 0.603,
+          "p10": -1.398,
+          "p90": 1.034
+        },
+        "opinion": {
+          "n": 7,
+          "meanMargin": -3.463,
+          "medianMargin": -4.352,
+          "p10": -7.413,
+          "p90": 0.054
+        },
+        "other": {
+          "n": 3,
+          "meanMargin": -1.623,
+          "medianMargin": -1.477,
+          "p10": -7.543,
+          "p90": 4.152
+        },
+        "personal": {
+          "n": 8,
+          "meanMargin": -2.578,
+          "medianMargin": -1.709,
+          "p10": -5.116,
+          "p90": 0.311
+        },
+        "professional": {
+          "n": 24,
+          "meanMargin": 0.136,
+          "medianMargin": -0.069,
+          "p10": -3.338,
+          "p90": 4.066
+        }
+      },
+      "aiByStyle": {
+        "academic": {
+          "n": 42,
+          "meanMargin": 8.58,
+          "medianMargin": 9.327,
+          "p10": 6.9,
+          "p90": 9.732
+        },
+        "conversational": {
+          "n": 15,
+          "meanMargin": 8.684,
+          "medianMargin": 9.487,
+          "p10": 4.612,
+          "p90": 9.759
+        },
+        "creative": {
+          "n": 19,
+          "meanMargin": 8.121,
+          "medianMargin": 8.835,
+          "p10": 6.31,
+          "p90": 9.553
+        },
+        "opinion": {
+          "n": 34,
+          "meanMargin": 2.801,
+          "medianMargin": 2.49,
+          "p10": -3.042,
+          "p90": 9.664
+        },
+        "professional": {
+          "n": 2,
+          "meanMargin": 8.113,
+          "medianMargin": 9.759,
+          "p10": 6.468,
+          "p90": 9.759
+        },
+        "technical": {
+          "n": 1,
+          "meanMargin": 9.611,
+          "medianMargin": 9.611,
+          "p10": 9.611,
+          "p90": 9.611
+        }
+      },
+      "humanByLength": {
+        "extended_>=800w": {
+          "n": 9,
+          "meanMargin": -0.899,
+          "medianMargin": 0.27,
+          "p10": -5.322,
+          "p90": 4.361
+        },
+        "long_300_799w": {
+          "n": 25,
+          "meanMargin": -1.273,
+          "medianMargin": -1.272,
+          "p10": -6.068,
+          "p90": 3.527
+        },
+        "medium_100_299w": {
+          "n": 25,
+          "meanMargin": -2.962,
+          "medianMargin": -4.196,
+          "p10": -5.974,
+          "p90": 1.571
+        },
+        "short_<100w": {
+          "n": 25,
+          "meanMargin": -1.618,
+          "medianMargin": -1.477,
+          "p10": -5.052,
+          "p90": 1.034
+        }
+      },
+      "aiByLength": {
+        "extended_>=800w": {
+          "n": 4,
+          "meanMargin": 9.361,
+          "medianMargin": 9.546,
+          "p10": 8.849,
+          "p90": 9.746
+        },
+        "long_300_799w": {
+          "n": 30,
+          "meanMargin": 9.128,
+          "medianMargin": 9.587,
+          "p10": 8.58,
+          "p90": 9.762
+        },
+        "medium_100_299w": {
+          "n": 48,
+          "meanMargin": 8.223,
+          "medianMargin": 9.234,
+          "p10": 5.63,
+          "p90": 9.67
+        },
+        "short_<100w": {
+          "n": 31,
+          "meanMargin": 1.937,
+          "medianMargin": 0.644,
+          "p10": -3.042,
+          "p90": 8.618
+        }
+      }
+    },
+    "legacyInventory": {
+      "phase07DevTrainCount": 974,
+      "phase07DevTrainLabels": {
+        "1": 571,
+        "0": 403
+      },
+      "phase12bDevCount": 2434,
+      "phase12bDevCategories": {
+        "raw_ai": 1024,
+        "human": 1019,
+        "paraphrased_ai": 151,
+        "ai_assisted_human": 120,
+        "mixed_authorship": 120
+      },
+      "phase12bDevStyles": {
+        "academic": 943,
+        "conversational": 531,
+        "other": 92,
+        "professional": 187,
+        "personal": 167,
+        "informal": 116,
+        "opinion": 279,
+        "technical": 38,
+        "creative": 81
+      }
+    },
+    "prospectiveSampleSizeForFpr1Pct": {
+      "0_fp": {
+        "minHumanN": 379,
+        "observedFprAtMinN": 0.0
+      },
+      "1_fp": {
+        "minHumanN": 560,
+        "observedFprAtMinN": 0.0018
+      },
+      "2_fp": {
+        "minHumanN": 722,
+        "observedFprAtMinN": 0.0028
+      },
+      "3_fp": {
+        "minHumanN": 874,
+        "observedFprAtMinN": 0.0034
+      },
+      "4_fp": {
+        "minHumanN": 1019,
+        "observedFprAtMinN": 0.0039
+      },
+      "5_fp": {
+        "minHumanN": 1161,
+        "observedFprAtMinN": 0.0043
+      }
+    }
+  }
+}

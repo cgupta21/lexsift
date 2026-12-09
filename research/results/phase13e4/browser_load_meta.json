@@ -1,0 +1,18 @@
+{
+  "baselineLoad": {
+    "activeProvider": "wasm",
+    "initTimeMs": 1894,
+    "fromCache": false,
+    "recoveredFromCorruptCache": false,
+    "totalLoadMs": 1957.4
+  },
+  "candidateLoad": {
+    "activeProvider": "wasm",
+    "initTimeMs": 1378,
+    "fromCache": false,
+    "recoveredFromCorruptCache": false,
+    "totalLoadMs": 1441.8
+  },
+  "heapMb": 9.54,
+  "consoleErrorCount": 0
+}

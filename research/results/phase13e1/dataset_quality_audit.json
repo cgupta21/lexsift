@@ -1,0 +1,121 @@
+{
+  "auditedAt": "2026-12-08T10:26:48.425609+00:00",
+  "counts": {
+    "human": 1200,
+    "aiTotal": 598,
+    "aiUnfamiliarRaid": 400,
+    "aiLocalQwenLlama": 198,
+    "aiAssistedHuman": 100,
+    "mixedAuthorship": 100,
+    "totalHoldout": 1998
+  },
+  "leakageAndIsolation": {
+    "exactPriorCollisions": 0,
+    "nearDupPriorCount": 0,
+    "internalExactDuplicates": 0,
+    "uniqueHumanAuthors": 1072,
+    "humanAuthorDiversityRatio": 0.8933
+  },
+  "aiGeneratorDistribution": {
+    "gpt4": 120,
+    "chatgpt": 100,
+    "gpt3": 45,
+    "mistral-chat": 75,
+    "cohere-chat": 30,
+    "mpt-chat": 30,
+    "qwen3_4b_instruct_2507": 98,
+    "llama32_3b_instruct": 100
+  },
+  "aiAssistedEditLevels": {
+    "grammar_correction": 20,
+    "light_proofreading": 20,
+    "substantial_rewriting": 20,
+    "spelling_correction": 20,
+    "stylistic_editing": 20
+  },
+  "humanSourceCount": 14,
+  "humanDistribution": {
+    "count": 1200,
+    "meanWords": 279.2,
+    "minWords": 55,
+    "maxWords": 749,
+    "styles": {
+      "professional": 225,
+      "creative": 210,
+      "academic": 285,
+      "informal": 145,
+      "technical": 215,
+      "opinion": 60,
+      "conversational": 60
+    },
+    "lengthBuckets": {
+      "300w+": 415,
+      "150-299w": 529,
+      "50-99w": 130,
+      "100-149w": 126
+    },
+    "hasNewlineRate": 0.6125,
+    "hasMarkdownRate": 0.0017
+  },
+  "aiDistribution": {
+    "count": 598,
+    "meanWords": 146.8,
+    "minWords": 57,
+    "maxWords": 490,
+    "styles": {
+      "academic": 424,
+      "informal": 26,
+      "conversational": 26,
+      "creative": 24,
+      "personal": 26,
+      "technical": 24,
+      "professional": 24,
+      "opinion": 24
+    },
+    "lengthBuckets": {
+      "100-149w": 291,
+      "50-99w": 172,
+      "150-299w": 84,
+      "300w+": 51
+    },
+    "hasNewlineRate": 0.2291,
+    "hasMarkdownRate": 0.0
+  },
+  "aiAssistedDistribution": {
+    "count": 100,
+    "meanWords": 281.4,
+    "minWords": 30,
+    "maxWords": 825,
+    "styles": {
+      "personal": 60,
+      "conversational": 40
+    },
+    "lengthBuckets": {
+      "300w+": 39,
+      "150-299w": 37,
+      "100-149w": 19,
+      "50-99w": 4,
+      "<50w": 1
+    },
+    "hasNewlineRate": 0.98,
+    "hasMarkdownRate": 0.03
+  },
+  "mixedDistribution": {
+    "count": 100,
+    "meanWords": 179.8,
+    "minWords": 69,
+    "maxWords": 304,
+    "styles": {
+      "conversational": 40,
+      "informal": 60
+    },
+    "lengthBuckets": {
+      "100-149w": 27,
+      "150-299w": 70,
+      "50-99w": 2,
+      "300w+": 1
+    },
+    "hasNewlineRate": 1.0,
+    "hasMarkdownRate": 0.0
+  }
+}

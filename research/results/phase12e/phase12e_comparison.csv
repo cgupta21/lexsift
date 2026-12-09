@@ -1,0 +1,4 @@
+id,ai_recall,explicit_fpr,human_recog,coverage,sel_acc,auroc,ece,passage_f1,boundary_iou,mixed_het_rate,mean_ms
+prod_510_lex013,0.6283,0.0,0.5476,0.6091,0.975,0.9173,0.0813,0.6547,0.2895,0.2,202.75
+prod_adap256_lex013,0.5752,0.0,0.5476,0.5787,0.9737,0.9043,0.0862,0.8465,0.6339,0.6625,168.76
+hybrid_510_adap256_lex013,0.616,0.0,0.5729,0.6109,0.9778,0.9197,0.0748,0.8654,0.6506,0.4625,278.1

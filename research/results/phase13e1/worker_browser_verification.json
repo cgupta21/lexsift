@@ -1,0 +1,392 @@
+{
+  "chromium": {
+    "browser": "chromium",
+    "coldLoad": {
+      "activeProvider": "wasm",
+      "initTimeMs": 1627,
+      "fromCache": false,
+      "recoveredFromCorruptCache": false,
+      "loadMs": 1668.2,
+      "cacheName": "lexsift-model-cache-v1",
+      "cacheStatus": {
+        "storageAvailable": true,
+        "installed": true,
+        "cachedBytes": 143921557,
+        "cachedAtIso": "2026-12-08T12:31:07.603Z",
+        "usageBytes": 143923772,
+        "quotaBytes": 10881342012,
+        "versionKey": "lexsift-t2-seed2-int8-experimental@phase13d-t2_seed2"
+      }
+    },
+    "hitsAfterCold": 1,
+    "offlineLoad": {
+      "activeProvider": "wasm",
+      "initTimeMs": 783,
+      "fromCache": true,
+      "recoveredFromCorruptCache": false,
+      "loadMs": 824.8,
+      "cacheName": "lexsift-model-cache-v1",
+      "cacheStatus": {
+        "storageAvailable": true,
+        "installed": true,
+        "cachedBytes": 143921557,
+        "cachedAtIso": "2026-12-08T12:31:07.603Z",
+        "usageBytes": 143923772,
+        "quotaBytes": 10881342012,
+        "versionKey": "lexsift-t2-seed2-int8-experimental@phase13d-t2_seed2"
+      }
+    },
+    "hitsAfterOffline": 1,
+    "cacheReusedOffline": true,
+    "integrityCheck": {
+      "rejected": true,
+      "errorCode": "INTEGRITY_MISMATCH"
+    },
+    "cancelCheck": {
+      "cancelled": true,
+      "errorCode": "ABORTED",
+      "elapsedMs": 63
+    },
+    "allLossless": true,
+    "maxHeapMb": 9.54,
+    "consoleErrorCount": 0,
+    "consoleErrors": [],
+    "runs": [
+      {
+        "id": "short_human_lt50",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.8572,
+        "wordCount": 16,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 0,
+        "workerInferenceTimeMs": 121.4,
+        "totalMs": 122.1,
+        "heapMb": 9.54,
+        "losslessOk": true
+      },
+      {
+        "id": "markdown_cleaning",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.3272,
+        "wordCount": 23,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 0,
+        "workerInferenceTimeMs": 69.6,
+        "totalMs": 69.7,
+        "heapMb": 9.54,
+        "losslessOk": true
+      },
+      {
+        "id": "unicode_smart_quotes",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.9694,
+        "wordCount": 20,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 0,
+        "workerInferenceTimeMs": 94.6,
+        "totalMs": 95,
+        "heapMb": 9.54,
+        "losslessOk": true
+      },
+      {
+        "id": "long_ai_style_ge150",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9905,
+        "wordCount": 121,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 1,
+        "workerInferenceTimeMs": 455.6,
+        "totalMs": 455.9,
+        "heapMb": 9.54,
+        "losslessOk": true
+      },
+      {
+        "id": "truncated_gt512_tokens",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9885,
+        "wordCount": 660,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 2,
+        "passageWindowsTotal": 2,
+        "workerInferenceTimeMs": 2367.9,
+        "totalMs": 2368.4,
+        "heapMb": 9.54,
+        "losslessOk": true
+      }
+    ]
+  },
+  "firefox": {
+    "browser": "firefox",
+    "coldLoad": {
+      "activeProvider": "wasm",
+      "initTimeMs": 2283,
+      "fromCache": false,
+      "recoveredFromCorruptCache": false,
+      "loadMs": 2426,
+      "cacheName": "lexsift-model-cache-v1",
+      "cacheStatus": {
+        "storageAvailable": true,
+        "installed": true,
+        "cachedBytes": 143921557,
+        "cachedAtIso": "2026-12-08T12:31:17.961Z",
+        "usageBytes": 132462309,
+        "quotaBytes": 10737418240,
+        "versionKey": "lexsift-t2-seed2-int8-experimental@phase13d-t2_seed2"
+      }
+    },
+    "hitsAfterCold": 1,
+    "offlineLoad": {
+      "activeProvider": "wasm",
+      "initTimeMs": 889,
+      "fromCache": true,
+      "recoveredFromCorruptCache": false,
+      "loadMs": 971,
+      "cacheName": "lexsift-model-cache-v1",
+      "cacheStatus": {
+        "storageAvailable": true,
+        "installed": true,
+        "cachedBytes": 143921557,
+        "cachedAtIso": "2026-12-08T12:31:17.961Z",
+        "usageBytes": 132487029,
+        "quotaBytes": 10737418240,
+        "versionKey": "lexsift-t2-seed2-int8-experimental@phase13d-t2_seed2"
+      }
+    },
+    "hitsAfterOffline": 1,
+    "cacheReusedOffline": true,
+    "integrityCheck": {
+      "rejected": true,
+      "errorCode": "INTEGRITY_MISMATCH"
+    },
+    "cancelCheck": {
+      "cancelled": true,
+      "errorCode": "ABORTED",
+      "elapsedMs": 51
+    },
+    "allLossless": true,
+    "maxHeapMb": null,
+    "consoleErrorCount": 0,
+    "consoleErrors": [],
+    "runs": [
+      {
+        "id": "short_human_lt50",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.8572,
+        "wordCount": 16,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 0,
+        "workerInferenceTimeMs": 79,
+        "totalMs": 80,
+        "heapMb": null,
+        "losslessOk": true
+      },
+      {
+        "id": "markdown_cleaning",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.3272,
+        "wordCount": 23,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 0,
+        "workerInferenceTimeMs": 74,
+        "totalMs": 75,
+        "heapMb": null,
+        "losslessOk": true
+      },
+      {
+        "id": "unicode_smart_quotes",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.9694,
+        "wordCount": 20,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 0,
+        "workerInferenceTimeMs": 94,
+        "totalMs": 95,
+        "heapMb": null,
+        "losslessOk": true
+      },
+      {
+        "id": "long_ai_style_ge150",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9905,
+        "wordCount": 121,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 1,
+        "workerInferenceTimeMs": 396,
+        "totalMs": 395,
+        "heapMb": null,
+        "losslessOk": true
+      },
+      {
+        "id": "truncated_gt512_tokens",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9885,
+        "wordCount": 660,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 2,
+        "passageWindowsTotal": 2,
+        "workerInferenceTimeMs": 2540,
+        "totalMs": 2541,
+        "heapMb": null,
+        "losslessOk": true
+      }
+    ]
+  },
+  "webkit": {
+    "browser": "webkit",
+    "coldLoad": {
+      "activeProvider": "wasm",
+      "initTimeMs": 1598,
+      "fromCache": false,
+      "recoveredFromCorruptCache": false,
+      "loadMs": 1824,
+      "cacheName": "lexsift-model-cache-v1",
+      "cacheStatus": {
+        "storageAvailable": true,
+        "installed": true,
+        "cachedBytes": 143921557,
+        "cachedAtIso": "2026-12-08T12:31:26.603Z",
+        "usageBytes": 143922155,
+        "quotaBytes": 1048576000,
+        "versionKey": "lexsift-t2-seed2-int8-experimental@phase13d-t2_seed2"
+      }
+    },
+    "hitsAfterCold": 1,
+    "offlineLoad": {
+      "activeProvider": "wasm",
+      "initTimeMs": 1000,
+      "fromCache": true,
+      "recoveredFromCorruptCache": false,
+      "loadMs": 1234,
+      "cacheName": "lexsift-model-cache-v1",
+      "cacheStatus": {
+        "storageAvailable": true,
+        "installed": true,
+        "cachedBytes": 143921557,
+        "cachedAtIso": "2026-12-08T12:31:26.603Z",
+        "usageBytes": 143922155,
+        "quotaBytes": 1048576000,
+        "versionKey": "lexsift-t2-seed2-int8-experimental@phase13d-t2_seed2"
+      }
+    },
+    "hitsAfterOffline": 1,
+    "cacheReusedOffline": true,
+    "integrityCheck": {
+      "rejected": true,
+      "errorCode": "INTEGRITY_MISMATCH"
+    },
+    "cancelCheck": {
+      "cancelled": true,
+      "errorCode": "ABORTED",
+      "elapsedMs": 68
+    },
+    "allLossless": true,
+    "maxHeapMb": null,
+    "consoleErrorCount": 0,
+    "consoleErrors": [],
+    "runs": [
+      {
+        "id": "short_human_lt50",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.8572,
+        "wordCount": 16,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 0,
+        "workerInferenceTimeMs": 111,
+        "totalMs": 113,
+        "heapMb": null,
+        "losslessOk": true
+      },
+      {
+        "id": "markdown_cleaning",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.3272,
+        "wordCount": 23,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 0,
+        "workerInferenceTimeMs": 91,
+        "totalMs": 92,
+        "heapMb": null,
+        "losslessOk": true
+      },
+      {
+        "id": "unicode_smart_quotes",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.9694,
+        "wordCount": 20,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 0,
+        "workerInferenceTimeMs": 108,
+        "totalMs": 109,
+        "heapMb": null,
+        "losslessOk": true
+      },
+      {
+        "id": "long_ai_style_ge150",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9905,
+        "wordCount": 121,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 1,
+        "passageWindowsTotal": 1,
+        "workerInferenceTimeMs": 495,
+        "totalMs": 495,
+        "heapMb": null,
+        "losslessOk": true
+      },
+      {
+        "id": "truncated_gt512_tokens",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9885,
+        "wordCount": 660,
+        "coverageRatio": 1,
+        "truncated": false,
+        "heterogeneous": false,
+        "docWindowsRun": 2,
+        "passageWindowsTotal": 2,
+        "workerInferenceTimeMs": 2614,
+        "totalMs": 2614,
+        "heapMb": null,
+        "losslessOk": true
+      }
+    ]
+  }
+}

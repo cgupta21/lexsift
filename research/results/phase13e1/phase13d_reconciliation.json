@@ -1,0 +1,244 @@
+{
+  "denominators": {
+    "deployedFakespotInt8": {
+      "overallTotal": 569,
+      "overallHuman": 283,
+      "overallAi": 286,
+      "eligibleTotal": 511,
+      "eligibleHuman": 242,
+      "eligibleAi": 269
+    },
+    "recalibratedT0Fp32": {
+      "overallTotal": 569,
+      "overallHuman": 283,
+      "overallAi": 286,
+      "eligibleTotal": 511,
+      "eligibleHuman": 242,
+      "eligibleAi": 269
+    },
+    "t2Seed2PyTorchFp32": {
+      "overallTotal": 569,
+      "overallHuman": 283,
+      "overallAi": 286,
+      "eligibleTotal": 511,
+      "eligibleHuman": 242,
+      "eligibleAi": 269
+    },
+    "t2Seed2OnnxFp32": {
+      "overallTotal": 569,
+      "overallHuman": 283,
+      "overallAi": 286,
+      "eligibleTotal": 511,
+      "eligibleHuman": 242,
+      "eligibleAi": 269
+    },
+    "t2Seed2OnnxInt8_fp32Cal": {
+      "overallTotal": 569,
+      "overallHuman": 283,
+      "overallAi": 286,
+      "eligibleTotal": 511,
+      "eligibleHuman": 242,
+      "eligibleAi": 269
+    },
+    "t2Seed2OnnxInt8_recal": {
+      "overallTotal": 569,
+      "overallHuman": 283,
+      "overallAi": 286,
+      "eligibleTotal": 511,
+      "eligibleHuman": 242,
+      "eligibleAi": 269
+    }
+  },
+  "int8CalibrationFrozen": {
+    "method": "platt",
+    "plattCoef": 0.558691,
+    "plattIntercept": -0.941237,
+    "thrHumanLike": 0.6022,
+    "thrAiLike": 0.9117,
+    "minRecommendedWords": 50
+  },
+  "fp32VsInt8DisagreementCount": 10,
+  "fp32VsInt8Disagreements": [
+    {
+      "id": "leg_945b1472a19d_0",
+      "label": 1,
+      "generator": null,
+      "category": null,
+      "wordCount": 104,
+      "fp32Prob": 0.582192,
+      "fp32Verdict": "Uncertain",
+      "int8Prob": 0.385639,
+      "int8Verdict": "Human-like",
+      "absMarginDiff": 0.9996,
+      "absProbDiff": 0.196554
+    },
+    {
+      "id": "leg_96f39cb4f64a_0",
+      "label": 0,
+      "generator": null,
+      "category": null,
+      "wordCount": 299,
+      "fp32Prob": 0.83177,
+      "fp32Verdict": "Uncertain",
+      "int8Prob": 0.926596,
+      "int8Verdict": "AI-like",
+      "absMarginDiff": 2.3125,
+      "absProbDiff": 0.094826,
+      "source": "legacy:mage_test:dialogsum",
+      "writingStyle": "conversational",
+      "textPreview": "Person1: Hey, Brandon. What are you doing? Person2: Oh, You'll like this. It's a new Web site that helps you improve your writing skills for free. Person1: Really? Yeah. That would be really helpful. Person2: Yeah and I'm signing up right n"
+    },
+    {
+      "id": "p13b_se_lifehacks_2149",
+      "label": 0,
+      "generator": null,
+      "category": null,
+      "wordCount": 90,
+      "fp32Prob": 0.638564,
+      "fp32Verdict": "Uncertain",
+      "int8Prob": 0.433307,
+      "int8Verdict": "Human-like",
+      "absMarginDiff": 1.0325,
+      "absProbDiff": 0.205258
+    },
+    {
+      "id": "leg_dcf6ca59376f_0",
+      "label": 0,
+      "generator": null,
+      "category": null,
+      "wordCount": 197,
+      "fp32Prob": 0.453274,
+      "fp32Verdict": "Human-like",
+      "int8Prob": 0.930579,
+      "int8Verdict": "AI-like",
+      "absMarginDiff": 5.3243,
+      "absProbDiff": 0.477305,
+      "source": "legacy:mage_test:dialogsum",
+      "writingStyle": "conversational",
+      "textPreview": "Person1: I don't want you to be worried, but our son has some bad habits now. He says painful words everyday. Person2: What words? Can you tell me? Person1: He says kick mommy, beat mommy, don't want mommy very quickly if I do something tha"
+    },
+    {
+      "id": "leg_2d31df582bd6_0",
+      "label": 1,
+      "generator": null,
+      "category": null,
+      "wordCount": 109,
+      "fp32Prob": 0.939736,
+      "fp32Verdict": "AI-like",
+      "int8Prob": 0.870982,
+      "int8Verdict": "Uncertain",
+      "absMarginDiff": 0.6758,
+      "absProbDiff": 0.068753
+    },
+    {
+      "id": "leg_6dbb2498d86b_0",
+      "label": 1,
+      "generator": null,
+      "category": null,
+      "wordCount": 151,
+      "fp32Prob": 0.642526,
+      "fp32Verdict": "Uncertain",
+      "int8Prob": 0.509958,
+      "int8Verdict": "Human-like",
+      "absMarginDiff": 0.5088,
+      "absProbDiff": 0.132568
+    },
+    {
+      "id": "p13b_se_scifi_20470",
+      "label": 0,
+      "generator": null,
+      "category": null,
+      "wordCount": 52,
+      "fp32Prob": 0.540748,
+      "fp32Verdict": "Uncertain",
+      "int8Prob": 0.469429,
+      "int8Verdict": "Human-like",
+      "absMarginDiff": 0.1113,
+      "absProbDiff": 0.071318
+    },
+    {
+      "id": "leg_d42475117a8d_0",
+      "label": 0,
+      "generator": null,
+      "category": null,
+      "wordCount": 78,
+      "fp32Prob": 0.582275,
+      "fp32Verdict": "Uncertain",
+      "int8Prob": 0.307731,
+      "int8Verdict": "Human-like",
+      "absMarginDiff": 1.6178,
+      "absProbDiff": 0.274544
+    },
+    {
+      "id": "leg_79b085c7a4ab_0",
+      "label": 1,
+      "generator": null,
+      "category": null,
+      "wordCount": 72,
+      "fp32Prob": 0.893875,
+      "fp32Verdict": "Uncertain",
+      "int8Prob": 0.949082,
+      "int8Verdict": "AI-like",
+      "absMarginDiff": 2.1437,
+      "absProbDiff": 0.055207
+    },
+    {
+      "id": "leg_14e1793ef7ce_0",
+      "label": 1,
+      "generator": null,
+      "category": null,
+      "wordCount": 227,
+      "fp32Prob": 0.958004,
+      "fp32Verdict": "AI-like",
+      "int8Prob": 0.904612,
+      "int8Verdict": "Uncertain",
+      "absMarginDiff": 0.6862,
+      "absProbDiff": 0.053392
+    }
+  ],
+  "int8HumanFalsePositivesCount": 2,
+  "int8HumanFalsePositives": [
+    {
+      "id": "leg_96f39cb4f64a_0",
+      "label": 0,
+      "generator": null,
+      "category": null,
+      "wordCount": 299,
+      "fp32Prob": 0.83177,
+      "fp32Verdict": "Uncertain",
+      "int8Prob": 0.926596,
+      "int8Verdict": "AI-like",
+      "absMarginDiff": 2.3125,
+      "absProbDiff": 0.094826,
+      "source": "legacy:mage_test:dialogsum",
+      "writingStyle": "conversational",
+      "textPreview": "Person1: Hey, Brandon. What are you doing? Person2: Oh, You'll like this. It's a new Web site that helps you improve your writing skills for free. Person1: Really? Yeah. That would be really helpful. Person2: Yeah and I'm signing up right n"
+    },
+    {
+      "id": "leg_dcf6ca59376f_0",
+      "label": 0,
+      "generator": null,
+      "category": null,
+      "wordCount": 197,
+      "fp32Prob": 0.453274,
+      "fp32Verdict": "Human-like",
+      "int8Prob": 0.930579,
+      "int8Verdict": "AI-like",
+      "absMarginDiff": 5.3243,
+      "absProbDiff": 0.477305,
+      "source": "legacy:mage_test:dialogsum",
+      "writingStyle": "conversational",
+      "textPreview": "Person1: I don't want you to be worried, but our son has some bad habits now. He says painful words everyday. Person2: What words? Can you tell me? Person1: He says kick mommy, beat mommy, don't want mommy very quickly if I do something tha"
+    }
+  ],
+  "thresholdAdjacentCount": 17,
+  "thresholdAdjacentMeanAbsProbDiff": 0.087314,
+  "thresholdAdjacentMaxAbsProbDiff": 0.477305,
+  "controlsLineageVerification": {
+    "unexposedMixedCount": 14,
+    "exposedMixedCount": 186,
+    "unexposedAiAssistedCount": 128,
+    "exposedAiAssistedCount": 0,
+    "zeroTrainCalOverlapConfirmed": false
+  }
+}

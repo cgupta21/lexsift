@@ -1,0 +1,131 @@
+[
+  {
+    "id": "short_human_lt50",
+    "text": "I walked to the corner bakery this morning and bought two sourdough loaves before heading home.",
+    "wordCount": 16,
+    "classification": "Uncertain",
+    "calibratedAiProb": 0.6031,
+    "heterogeneous": false,
+    "docWindowsRun": 1,
+    "passageWindowsTotal": 0,
+    "passageWindowsReused": 0,
+    "passageWindowsNew": 0,
+    "passages": []
+  },
+  {
+    "id": "long_ai_style_ge150",
+    "text": "In recent years, the rapid proliferation of large language models has transformed how organizations generate, synthesize, and distribute written information across digital platforms. Furthermore, these advanced architectures demonstrate remarkable fluency in producing coherent, contextually appropriate prose across a wide variety of domains, ranging from technical documentation to creative narratives. However, this unprecedented capability also introduces significant challenges regarding content authenticity, provenance verification, and information integrity. Consequently, researchers and practitioners have increasingly focused on developing robust, transparent, and privacy-preserving detection methodologies that operate reliably under real-world conditions. Moreover, by emphasizing calibrated uncertainty estimates rather than brittle binary assertions, modern analytical frameworks empower reviewers to interpret probabilistic signals responsibly while acknowledging inherent limitations such as domain shift, text length sensitivity, and human-in-the-loop editing.",
+    "wordCount": 121,
+    "classification": "AI-like",
+    "calibratedAiProb": 0.9879,
+    "heterogeneous": false,
+    "docWindowsRun": 1,
+    "passageWindowsTotal": 1,
+    "passageWindowsReused": 1,
+    "passageWindowsNew": 0,
+    "passages": [
+      {
+        "windowIndex": 0,
+        "tokenStart": 0,
+        "tokenEnd": 160,
+        "tokenCount": 160,
+        "startOffset": 0,
+        "endOffset": 1079,
+        "calibratedAiProb": 0.9879,
+        "classification": "AI-like"
+      }
+    ]
+  },
+  {
+    "id": "truncated_gt512_tokens",
+    "text": "Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage. Precision document inspection requires careful attention to tokenization limits and coverage.",
+    "wordCount": 660,
+    "classification": "AI-like",
+    "calibratedAiProb": 0.9846,
+    "heterogeneous": false,
+    "docWindowsRun": 2,
+    "passageWindowsTotal": 2,
+    "passageWindowsReused": 2,
+    "passageWindowsNew": 0,
+    "passages": [
+      {
+        "windowIndex": 0,
+        "tokenStart": 0,
+        "tokenEnd": 510,
+        "tokenCount": 510,
+        "startOffset": 0,
+        "endOffset": 1898,
+        "calibratedAiProb": 0.9853,
+        "classification": "AI-like"
+      },
+      {
+        "windowIndex": 1,
+        "tokenStart": 446,
+        "tokenEnd": 781,
+        "tokenCount": 335,
+        "startOffset": 1910,
+        "endOffset": 3195,
+        "calibratedAiProb": 0.9834,
+        "classification": "AI-like"
+      }
+    ]
+  },
+  {
+    "id": "blockquote_abstract",
+    "text": "> We empirically evaluate neural scaling laws across diverse benchmark corpora and verify reproducible behavior. We empirically evaluate neural scaling laws across diverse benchmark corpora and verify reproducible behavior. We empirically evaluate neural scaling laws across diverse benchmark corpora and verify reproducible behavior. We empirically evaluate neural scaling laws across diverse benchmark corpora and verify reproducible behavior. We empirically evaluate neural scaling laws across diverse benchmark corpora and verify reproducible behavior. We empirically evaluate neural scaling laws across diverse benchmark corpora and verify reproducible behavior. We empirically evaluate neural scaling laws across diverse benchmark corpora and verify reproducible behavior. We empirically evaluate neural scaling laws across diverse benchmark corpora and verify reproducible behavior.",
+    "wordCount": 112,
+    "classification": "AI-like",
+    "calibratedAiProb": 0.9773,
+    "heterogeneous": false,
+    "docWindowsRun": 1,
+    "passageWindowsTotal": 1,
+    "passageWindowsReused": 1,
+    "passageWindowsNew": 0,
+    "passages": [
+      {
+        "windowIndex": 0,
+        "tokenStart": 0,
+        "tokenEnd": 144,
+        "tokenCount": 144,
+        "startOffset": 2,
+        "endOffset": 556,
+        "calibratedAiProb": 0.9773,
+        "classification": "AI-like"
+      }
+    ]
+  },
+  {
+    "id": "unicode_repeated",
+    "text": "Caf\u00e9 na\u00efve \u2014 Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification.\n\nMiddle distinct paragraph with unique wording.\n\nRepeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification. Repeated section text for monotonic offset verification.",
+    "wordCount": 177,
+    "classification": "Uncertain",
+    "calibratedAiProb": 0.4116,
+    "heterogeneous": false,
+    "docWindowsRun": 1,
+    "passageWindowsTotal": 2,
+    "passageWindowsReused": 0,
+    "passageWindowsNew": 2,
+    "passages": [
+      {
+        "windowIndex": 0,
+        "tokenStart": 0,
+        "tokenEnd": 144,
+        "tokenCount": 144,
+        "startOffset": 0,
+        "endOffset": 744,
+        "calibratedAiProb": 0.1183,
+        "classification": "Human-like"
+      },
+      {
+        "windowIndex": 1,
+        "tokenStart": 144,
+        "tokenEnd": 276,
+        "tokenCount": 132,
+        "startOffset": 746,
+        "endOffset": 1144,
+        "calibratedAiProb": 0.8564,
+        "classification": "Uncertain"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1618 @@
+{
+  "evaluatedAt": "2026-12-08T15:05:26.166821+00:00",
+  "protocolVersion": "phase13e4-preregistered-v1",
+  "totalRecordsEvaluated": 2000,
+  "classificationMetrics": {
+    "baseline": {
+      "overall": {
+        "total": 1800,
+        "humanCount": 1200,
+        "aiCount": 600,
+        "tp": 494,
+        "fp": 8,
+        "tn": 893,
+        "fnExplicitHuman": 4,
+        "abstainedHuman": 299,
+        "abstainedAi": 102,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.8233,
+        "humanRecognition": 0.7442,
+        "explicitHumanFpr": 0.0067,
+        "humanUncertainRate": 0.2492,
+        "aiUncertainRate": 0.17,
+        "classificationCoverage": 0.7772,
+        "selectiveAccuracy": 0.9914,
+        "overallCorrectRate": 0.7706,
+        "auroc": 0.99,
+        "auprc": 0.9838,
+        "ece": 0.1246,
+        "brierScore": 0.0762,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.7908,
+            0.8518
+          ],
+          "humanRecognition": [
+            0.7187,
+            0.768
+          ],
+          "explicitHumanFpr": [
+            0.0034,
+            0.0131
+          ],
+          "classificationCoverage": [
+            0.7574,
+            0.7958
+          ]
+        }
+      },
+      "eligible50wPlus": {
+        "total": 1800,
+        "humanCount": 1200,
+        "aiCount": 600,
+        "tp": 494,
+        "fp": 8,
+        "tn": 893,
+        "fnExplicitHuman": 4,
+        "abstainedHuman": 299,
+        "abstainedAi": 102,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.8233,
+        "humanRecognition": 0.7442,
+        "explicitHumanFpr": 0.0067,
+        "humanUncertainRate": 0.2492,
+        "aiUncertainRate": 0.17,
+        "classificationCoverage": 0.7772,
+        "selectiveAccuracy": 0.9914,
+        "overallCorrectRate": 0.7706,
+        "auroc": 0.99,
+        "auprc": 0.9838,
+        "ece": 0.1246,
+        "brierScore": 0.0762,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.7908,
+            0.8518
+          ],
+          "humanRecognition": [
+            0.7187,
+            0.768
+          ],
+          "explicitHumanFpr": [
+            0.0034,
+            0.0131
+          ],
+          "classificationCoverage": [
+            0.7574,
+            0.7958
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "overall": {
+        "total": 1800,
+        "humanCount": 1200,
+        "aiCount": 600,
+        "tp": 581,
+        "fp": 9,
+        "tn": 1107,
+        "fnExplicitHuman": 1,
+        "abstainedHuman": 84,
+        "abstainedAi": 18,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.9683,
+        "humanRecognition": 0.9225,
+        "explicitHumanFpr": 0.0075,
+        "humanUncertainRate": 0.07,
+        "aiUncertainRate": 0.03,
+        "classificationCoverage": 0.9433,
+        "selectiveAccuracy": 0.9941,
+        "overallCorrectRate": 0.9378,
+        "auroc": 0.9991,
+        "auprc": 0.9983,
+        "ece": 0.0652,
+        "brierScore": 0.0382,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.9511,
+            0.9796
+          ],
+          "humanRecognition": [
+            0.906,
+            0.9363
+          ],
+          "explicitHumanFpr": [
+            0.004,
+            0.0142
+          ],
+          "classificationCoverage": [
+            0.9317,
+            0.9531
+          ]
+        }
+      },
+      "eligible50wPlus": {
+        "total": 1800,
+        "humanCount": 1200,
+        "aiCount": 600,
+        "tp": 581,
+        "fp": 9,
+        "tn": 1107,
+        "fnExplicitHuman": 1,
+        "abstainedHuman": 84,
+        "abstainedAi": 18,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.9683,
+        "humanRecognition": 0.9225,
+        "explicitHumanFpr": 0.0075,
+        "humanUncertainRate": 0.07,
+        "aiUncertainRate": 0.03,
+        "classificationCoverage": 0.9433,
+        "selectiveAccuracy": 0.9941,
+        "overallCorrectRate": 0.9378,
+        "auroc": 0.9991,
+        "auprc": 0.9983,
+        "ece": 0.0652,
+        "brierScore": 0.0382,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.9511,
+            0.9796
+          ],
+          "humanRecognition": [
+            0.906,
+            0.9363
+          ],
+          "explicitHumanFpr": [
+            0.004,
+            0.0142
+          ],
+          "classificationCoverage": [
+            0.9317,
+            0.9531
+          ]
+        }
+      }
+    }
+  },
+  "independentSafety": {
+    "humanTotal": 1200,
+    "candidateFpCount": 9,
+    "candidateFpr": 0.0075,
+    "candidateWilsonCi95": [
+      0.004,
+      0.0142
+    ],
+    "candidateClusterBootstrapFpr": {
+      "point": 0.0075,
+      "ci95": [
+        0.0025,
+        0.0132
+      ],
+      "clusters": 1036
+    },
+    "candidateClusterBootstrapHumanRecog": {
+      "point": 0.9225,
+      "ci95": [
+        0.9065,
+        0.9375
+      ],
+      "clusters": 1036
+    },
+    "baselineFpCount": 8,
+    "scriptedDialogueSubgroup": {
+      "count": 100,
+      "candidateFpCount": 5,
+      "candidateHumanRecog": 0.74,
+      "baselineFpCount": 8
+    },
+    "nonScriptedHuman": {
+      "count": 1100,
+      "candidateFpCount": 4,
+      "candidateHumanRecog": 0.9391
+    },
+    "fpsBySource": {
+      "stackexchange_chess_pre2022": 1,
+      "stackexchange_rpg_pre2022": 3,
+      "knkarthick/dialogsum:train": 5
+    },
+    "fpsByStyle": {
+      "technical": 1,
+      "creative": 3,
+      "conversational": 5
+    },
+    "fpsByLengthBucket": {
+      "100-149w": 3,
+      "300-799w": 2,
+      "150-299w": 4
+    }
+  },
+  "generatorSubgroups": {
+    "chatgpt": {
+      "count": 100,
+      "baselineAiRecall": 0.9,
+      "candidateAiRecall": 0.99,
+      "candidateWilsonCi95": [
+        0.9455,
+        0.9982
+      ]
+    },
+    "cohere-chat": {
+      "count": 30,
+      "baselineAiRecall": 0.9667,
+      "candidateAiRecall": 1.0,
+      "candidateWilsonCi95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "gpt3": {
+      "count": 45,
+      "baselineAiRecall": 0.8889,
+      "candidateAiRecall": 0.9556,
+      "candidateWilsonCi95": [
+        0.8517,
+        0.9877
+      ]
+    },
+    "gpt4": {
+      "count": 120,
+      "baselineAiRecall": 0.875,
+      "candidateAiRecall": 0.9917,
+      "candidateWilsonCi95": [
+        0.9543,
+        0.9985
+      ]
+    },
+    "llama32_3b_instruct": {
+      "count": 100,
+      "baselineAiRecall": 0.94,
+      "candidateAiRecall": 0.99,
+      "candidateWilsonCi95": [
+        0.9455,
+        0.9982
+      ]
+    },
+    "mistral-chat": {
+      "count": 75,
+      "baselineAiRecall": 0.8667,
+      "candidateAiRecall": 0.9467,
+      "candidateWilsonCi95": [
+        0.8707,
+        0.9791
+      ]
+    },
+    "mpt-chat": {
+      "count": 30,
+      "baselineAiRecall": 1.0,
+      "candidateAiRecall": 1.0,
+      "candidateWilsonCi95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "qwen3_4b_instruct_2507": {
+      "count": 100,
+      "baselineAiRecall": 0.41,
+      "candidateAiRecall": 0.9,
+      "candidateWilsonCi95": [
+        0.8256,
+        0.9448
+      ]
+    },
+    "raw_ai": {
+      "count": 430,
+      "baselineAiRecall": 0.8767,
+      "candidateAiRecall": 0.9744,
+      "candidateWilsonCi95": [
+        0.9548,
+        0.9857
+      ]
+    },
+    "paraphrased_ai": {
+      "count": 170,
+      "baselineAiRecall": 0.6882,
+      "candidateAiRecall": 0.9529,
+      "candidateWilsonCi95": [
+        0.9099,
+        0.976
+      ]
+    }
+  },
+  "lengthSubgroups": {
+    "50-99w": {
+      "baseline": {
+        "total": 260,
+        "humanCount": 166,
+        "aiCount": 94,
+        "tp": 60,
+        "fp": 0,
+        "tn": 123,
+        "fnExplicitHuman": 3,
+        "abstainedHuman": 43,
+        "abstainedAi": 31,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.6383,
+        "humanRecognition": 0.741,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.259,
+        "aiUncertainRate": 0.3298,
+        "classificationCoverage": 0.7154,
+        "selectiveAccuracy": 0.9839,
+        "overallCorrectRate": 0.7038,
+        "auroc": 0.9646,
+        "auprc": 0.9535,
+        "ece": 0.1195,
+        "brierScore": 0.0966,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.5375,
+            0.7282
+          ],
+          "humanRecognition": [
+            0.6694,
+            0.8016
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0226
+          ],
+          "classificationCoverage": [
+            0.6577,
+            0.7668
+          ]
+        }
+      },
+      "candidate": {
+        "total": 260,
+        "humanCount": 166,
+        "aiCount": 94,
+        "tp": 85,
+        "fp": 0,
+        "tn": 152,
+        "fnExplicitHuman": 1,
+        "abstainedHuman": 14,
+        "abstainedAi": 8,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.9043,
+        "humanRecognition": 0.9157,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.0843,
+        "aiUncertainRate": 0.0851,
+        "classificationCoverage": 0.9154,
+        "selectiveAccuracy": 0.9958,
+        "overallCorrectRate": 0.9115,
+        "auroc": 0.9977,
+        "auprc": 0.9962,
+        "ece": 0.0787,
+        "brierScore": 0.0447,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.828,
+            0.9488
+          ],
+          "humanRecognition": [
+            0.8634,
+            0.9491
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0226
+          ],
+          "classificationCoverage": [
+            0.8752,
+            0.9435
+          ]
+        }
+      }
+    },
+    "100-149w": {
+      "baseline": {
+        "total": 304,
+        "humanCount": 171,
+        "aiCount": 133,
+        "tp": 111,
+        "fp": 5,
+        "tn": 112,
+        "fnExplicitHuman": 1,
+        "abstainedHuman": 54,
+        "abstainedAi": 21,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.8346,
+        "humanRecognition": 0.655,
+        "explicitHumanFpr": 0.0292,
+        "humanUncertainRate": 0.3158,
+        "aiUncertainRate": 0.1579,
+        "classificationCoverage": 0.7533,
+        "selectiveAccuracy": 0.9738,
+        "overallCorrectRate": 0.7336,
+        "auroc": 0.977,
+        "auprc": 0.9736,
+        "ece": 0.1467,
+        "brierScore": 0.1184,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.7622,
+            0.8882
+          ],
+          "humanRecognition": [
+            0.581,
+            0.7221
+          ],
+          "explicitHumanFpr": [
+            0.0126,
+            0.0666
+          ],
+          "classificationCoverage": [
+            0.7019,
+            0.7984
+          ]
+        }
+      },
+      "candidate": {
+        "total": 304,
+        "humanCount": 171,
+        "aiCount": 133,
+        "tp": 130,
+        "fp": 3,
+        "tn": 149,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 19,
+        "abstainedAi": 3,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.9774,
+        "humanRecognition": 0.8713,
+        "explicitHumanFpr": 0.0175,
+        "humanUncertainRate": 0.1111,
+        "aiUncertainRate": 0.0226,
+        "classificationCoverage": 0.9276,
+        "selectiveAccuracy": 0.9894,
+        "overallCorrectRate": 0.9178,
+        "auroc": 0.9989,
+        "auprc": 0.9986,
+        "ece": 0.081,
+        "brierScore": 0.0548,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.9358,
+            0.9923
+          ],
+          "humanRecognition": [
+            0.8129,
+            0.9135
+          ],
+          "explicitHumanFpr": [
+            0.006,
+            0.0503
+          ],
+          "classificationCoverage": [
+            0.8929,
+            0.9517
+          ]
+        }
+      }
+    },
+    "150-299w": {
+      "baseline": {
+        "total": 673,
+        "humanCount": 391,
+        "aiCount": 282,
+        "tp": 246,
+        "fp": 3,
+        "tn": 313,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 75,
+        "abstainedAi": 36,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.8723,
+        "humanRecognition": 0.8005,
+        "explicitHumanFpr": 0.0077,
+        "humanUncertainRate": 0.1918,
+        "aiUncertainRate": 0.1277,
+        "classificationCoverage": 0.8351,
+        "selectiveAccuracy": 0.9947,
+        "overallCorrectRate": 0.8306,
+        "auroc": 0.9954,
+        "auprc": 0.9939,
+        "ece": 0.0891,
+        "brierScore": 0.0539,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.8283,
+            0.9063
+          ],
+          "humanRecognition": [
+            0.7581,
+            0.8371
+          ],
+          "explicitHumanFpr": [
+            0.0026,
+            0.0223
+          ],
+          "classificationCoverage": [
+            0.8051,
+            0.8612
+          ]
+        }
+      },
+      "candidate": {
+        "total": 673,
+        "humanCount": 391,
+        "aiCount": 282,
+        "tp": 277,
+        "fp": 4,
+        "tn": 366,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 21,
+        "abstainedAi": 5,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.9823,
+        "humanRecognition": 0.9361,
+        "explicitHumanFpr": 0.0102,
+        "humanUncertainRate": 0.0537,
+        "aiUncertainRate": 0.0177,
+        "classificationCoverage": 0.9614,
+        "selectiveAccuracy": 0.9938,
+        "overallCorrectRate": 0.9554,
+        "auroc": 0.9994,
+        "auprc": 0.9993,
+        "ece": 0.0461,
+        "brierScore": 0.0279,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.9592,
+            0.9924
+          ],
+          "humanRecognition": [
+            0.9073,
+            0.9563
+          ],
+          "explicitHumanFpr": [
+            0.004,
+            0.026
+          ],
+          "classificationCoverage": [
+            0.944,
+            0.9735
+          ]
+        }
+      }
+    },
+    "300-799w": {
+      "baseline": {
+        "total": 563,
+        "humanCount": 472,
+        "aiCount": 91,
+        "tp": 77,
+        "fp": 0,
+        "tn": 345,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 127,
+        "abstainedAi": 14,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.8462,
+        "humanRecognition": 0.7309,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.2691,
+        "aiUncertainRate": 0.1538,
+        "classificationCoverage": 0.7496,
+        "selectiveAccuracy": 1.0,
+        "overallCorrectRate": 0.7496,
+        "auroc": 0.9992,
+        "auprc": 0.996,
+        "ece": 0.1575,
+        "brierScore": 0.0708,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.7582,
+            0.9061
+          ],
+          "humanRecognition": [
+            0.6892,
+            0.769
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0081
+          ],
+          "classificationCoverage": [
+            0.7122,
+            0.7836
+          ]
+        }
+      },
+      "candidate": {
+        "total": 563,
+        "humanCount": 472,
+        "aiCount": 91,
+        "tp": 89,
+        "fp": 2,
+        "tn": 440,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 30,
+        "abstainedAi": 2,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.978,
+        "humanRecognition": 0.9322,
+        "explicitHumanFpr": 0.0042,
+        "humanUncertainRate": 0.0636,
+        "aiUncertainRate": 0.022,
+        "classificationCoverage": 0.9432,
+        "selectiveAccuracy": 0.9962,
+        "overallCorrectRate": 0.9396,
+        "auroc": 1.0,
+        "auprc": 0.9999,
+        "ece": 0.0732,
+        "brierScore": 0.0384,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.9234,
+            0.994
+          ],
+          "humanRecognition": [
+            0.9059,
+            0.9516
+          ],
+          "explicitHumanFpr": [
+            0.0012,
+            0.0153
+          ],
+          "classificationCoverage": [
+            0.9209,
+            0.9595
+          ]
+        }
+      }
+    }
+  },
+  "styleSubgroups": {
+    "academic": {
+      "baseline": {
+        "total": 429,
+        "humanCount": 300,
+        "aiCount": 129,
+        "tp": 115,
+        "fp": 0,
+        "tn": 225,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 75,
+        "abstainedAi": 14,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.8915,
+        "humanRecognition": 0.75,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.25,
+        "aiUncertainRate": 0.1085,
+        "classificationCoverage": 0.7925,
+        "selectiveAccuracy": 1.0,
+        "overallCorrectRate": 0.7925,
+        "auroc": 0.9996,
+        "auprc": 0.9992,
+        "ece": 0.1278,
+        "brierScore": 0.0565,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.8261,
+            0.9342
+          ],
+          "humanRecognition": [
+            0.698,
+            0.7956
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0126
+          ],
+          "classificationCoverage": [
+            0.7517,
+            0.8282
+          ]
+        }
+      },
+      "candidate": {
+        "total": 429,
+        "humanCount": 300,
+        "aiCount": 129,
+        "tp": 124,
+        "fp": 0,
+        "tn": 291,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 9,
+        "abstainedAi": 5,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.9612,
+        "humanRecognition": 0.97,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.03,
+        "aiUncertainRate": 0.0388,
+        "classificationCoverage": 0.9674,
+        "selectiveAccuracy": 1.0,
+        "overallCorrectRate": 0.9674,
+        "auroc": 0.9999,
+        "auprc": 0.9998,
+        "ece": 0.0408,
+        "brierScore": 0.0147,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.9125,
+            0.9833
+          ],
+          "humanRecognition": [
+            0.944,
+            0.9841
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0126
+          ],
+          "classificationCoverage": [
+            0.946,
+            0.9805
+          ]
+        }
+      }
+    },
+    "conversational": {
+      "baseline": {
+        "total": 126,
+        "humanCount": 100,
+        "aiCount": 26,
+        "tp": 16,
+        "fp": 8,
+        "tn": 11,
+        "fnExplicitHuman": 1,
+        "abstainedHuman": 81,
+        "abstainedAi": 9,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.6154,
+        "humanRecognition": 0.11,
+        "explicitHumanFpr": 0.08,
+        "humanUncertainRate": 0.81,
+        "aiUncertainRate": 0.3462,
+        "classificationCoverage": 0.2857,
+        "selectiveAccuracy": 0.75,
+        "overallCorrectRate": 0.2143,
+        "auroc": 0.7896,
+        "auprc": 0.7037,
+        "ece": 0.5406,
+        "brierScore": 0.4798,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.4253,
+            0.7757
+          ],
+          "humanRecognition": [
+            0.0625,
+            0.1863
+          ],
+          "explicitHumanFpr": [
+            0.0411,
+            0.15
+          ],
+          "classificationCoverage": [
+            0.2141,
+            0.37
+          ]
+        }
+      },
+      "candidate": {
+        "total": 126,
+        "humanCount": 100,
+        "aiCount": 26,
+        "tp": 26,
+        "fp": 5,
+        "tn": 74,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 21,
+        "abstainedAi": 0,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 1.0,
+        "humanRecognition": 0.74,
+        "explicitHumanFpr": 0.05,
+        "humanUncertainRate": 0.21,
+        "aiUncertainRate": 0.0,
+        "classificationCoverage": 0.8333,
+        "selectiveAccuracy": 0.9524,
+        "overallCorrectRate": 0.7937,
+        "auroc": 0.9992,
+        "auprc": 0.9973,
+        "ece": 0.2442,
+        "brierScore": 0.1654,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.8713,
+            1.0
+          ],
+          "humanRecognition": [
+            0.6463,
+            0.816
+          ],
+          "explicitHumanFpr": [
+            0.0215,
+            0.1118
+          ],
+          "classificationCoverage": [
+            0.7586,
+            0.8883
+          ]
+        }
+      }
+    },
+    "creative": {
+      "baseline": {
+        "total": 571,
+        "humanCount": 250,
+        "aiCount": 321,
+        "tp": 281,
+        "fp": 0,
+        "tn": 192,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 58,
+        "abstainedAi": 40,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.8754,
+        "humanRecognition": 0.768,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.232,
+        "aiUncertainRate": 0.1246,
+        "classificationCoverage": 0.8284,
+        "selectiveAccuracy": 1.0,
+        "overallCorrectRate": 0.8284,
+        "auroc": 0.9979,
+        "auprc": 0.9985,
+        "ece": 0.073,
+        "brierScore": 0.0365,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.8348,
+            0.9071
+          ],
+          "humanRecognition": [
+            0.7119,
+            0.816
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0151
+          ],
+          "classificationCoverage": [
+            0.7953,
+            0.8571
+          ]
+        }
+      },
+      "candidate": {
+        "total": 571,
+        "humanCount": 250,
+        "aiCount": 321,
+        "tp": 315,
+        "fp": 3,
+        "tn": 212,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 35,
+        "abstainedAi": 6,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.9813,
+        "humanRecognition": 0.848,
+        "explicitHumanFpr": 0.012,
+        "humanUncertainRate": 0.14,
+        "aiUncertainRate": 0.0187,
+        "classificationCoverage": 0.9282,
+        "selectiveAccuracy": 0.9943,
+        "overallCorrectRate": 0.9229,
+        "auroc": 0.9988,
+        "auprc": 0.9991,
+        "ece": 0.06,
+        "brierScore": 0.0453,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.9598,
+            0.9914
+          ],
+          "humanRecognition": [
+            0.7983,
+            0.8872
+          ],
+          "explicitHumanFpr": [
+            0.0041,
+            0.0347
+          ],
+          "classificationCoverage": [
+            0.904,
+            0.9466
+          ]
+        }
+      }
+    },
+    "informal": {
+      "baseline": {
+        "total": 26,
+        "humanCount": 0,
+        "aiCount": 26,
+        "tp": 9,
+        "fp": 0,
+        "tn": 0,
+        "fnExplicitHuman": 1,
+        "abstainedHuman": 0,
+        "abstainedAi": 16,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.3462,
+        "humanRecognition": 0.0,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.0,
+        "aiUncertainRate": 0.6154,
+        "classificationCoverage": 0.3846,
+        "selectiveAccuracy": 0.9,
+        "overallCorrectRate": 0.3462,
+        "auroc": null,
+        "auprc": null,
+        "ece": 0.1696,
+        "brierScore": 0.0795,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.1941,
+            0.5378
+          ],
+          "humanRecognition": [
+            0.0,
+            0.0
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0
+          ],
+          "classificationCoverage": [
+            0.2243,
+            0.5747
+          ]
+        }
+      },
+      "candidate": {
+        "total": 26,
+        "humanCount": 0,
+        "aiCount": 26,
+        "tp": 22,
+        "fp": 0,
+        "tn": 0,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 0,
+        "abstainedAi": 4,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.8462,
+        "humanRecognition": 0.0,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.0,
+        "aiUncertainRate": 0.1538,
+        "classificationCoverage": 0.8462,
+        "selectiveAccuracy": 1.0,
+        "overallCorrectRate": 0.8462,
+        "auroc": null,
+        "auprc": null,
+        "ece": 0.0309,
+        "brierScore": 0.0032,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.6647,
+            0.9385
+          ],
+          "humanRecognition": [
+            0.0,
+            0.0
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0
+          ],
+          "classificationCoverage": [
+            0.6647,
+            0.9385
+          ]
+        }
+      }
+    },
+    "opinion": {
+      "baseline": {
+        "total": 99,
+        "humanCount": 75,
+        "aiCount": 24,
+        "tp": 22,
+        "fp": 0,
+        "tn": 66,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 9,
+        "abstainedAi": 2,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.9167,
+        "humanRecognition": 0.88,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.12,
+        "aiUncertainRate": 0.0833,
+        "classificationCoverage": 0.8889,
+        "selectiveAccuracy": 1.0,
+        "overallCorrectRate": 0.8889,
+        "auroc": 0.9989,
+        "auprc": 0.9968,
+        "ece": 0.1077,
+        "brierScore": 0.0406,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.7415,
+            0.9768
+          ],
+          "humanRecognition": [
+            0.7874,
+            0.9356
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0487
+          ],
+          "classificationCoverage": [
+            0.8119,
+            0.9368
+          ]
+        }
+      },
+      "candidate": {
+        "total": 99,
+        "humanCount": 75,
+        "aiCount": 24,
+        "tp": 24,
+        "fp": 0,
+        "tn": 72,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 3,
+        "abstainedAi": 0,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 1.0,
+        "humanRecognition": 0.96,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.04,
+        "aiUncertainRate": 0.0,
+        "classificationCoverage": 0.9697,
+        "selectiveAccuracy": 1.0,
+        "overallCorrectRate": 0.9697,
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "ece": 0.069,
+        "brierScore": 0.0296,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.862,
+            1.0
+          ],
+          "humanRecognition": [
+            0.8889,
+            0.9863
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0487
+          ],
+          "classificationCoverage": [
+            0.9147,
+            0.9896
+          ]
+        }
+      }
+    },
+    "personal": {
+      "baseline": {
+        "total": 26,
+        "humanCount": 0,
+        "aiCount": 26,
+        "tp": 19,
+        "fp": 0,
+        "tn": 0,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 0,
+        "abstainedAi": 7,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.7308,
+        "humanRecognition": 0.0,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.0,
+        "aiUncertainRate": 0.2692,
+        "classificationCoverage": 0.7308,
+        "selectiveAccuracy": 1.0,
+        "overallCorrectRate": 0.7308,
+        "auroc": null,
+        "auprc": null,
+        "ece": 0.0279,
+        "brierScore": 0.0021,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.5392,
+            0.863
+          ],
+          "humanRecognition": [
+            0.0,
+            0.0
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0
+          ],
+          "classificationCoverage": [
+            0.5392,
+            0.863
+          ]
+        }
+      },
+      "candidate": {
+        "total": 26,
+        "humanCount": 0,
+        "aiCount": 26,
+        "tp": 25,
+        "fp": 0,
+        "tn": 0,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 0,
+        "abstainedAi": 1,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.9615,
+        "humanRecognition": 0.0,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.0,
+        "aiUncertainRate": 0.0385,
+        "classificationCoverage": 0.9615,
+        "selectiveAccuracy": 1.0,
+        "overallCorrectRate": 0.9615,
+        "auroc": null,
+        "auprc": null,
+        "ece": 0.0092,
+        "brierScore": 0.0001,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.8111,
+            0.9932
+          ],
+          "humanRecognition": [
+            0.0,
+            0.0
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0
+          ],
+          "classificationCoverage": [
+            0.8111,
+            0.9932
+          ]
+        }
+      }
+    },
+    "professional": {
+      "baseline": {
+        "total": 124,
+        "humanCount": 100,
+        "aiCount": 24,
+        "tp": 19,
+        "fp": 0,
+        "tn": 71,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 29,
+        "abstainedAi": 5,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.7917,
+        "humanRecognition": 0.71,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.29,
+        "aiUncertainRate": 0.2083,
+        "classificationCoverage": 0.7258,
+        "selectiveAccuracy": 1.0,
+        "overallCorrectRate": 0.7258,
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "ece": 0.1654,
+        "brierScore": 0.0618,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.5953,
+            0.9076
+          ],
+          "humanRecognition": [
+            0.6146,
+            0.7899
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.037
+          ],
+          "classificationCoverage": [
+            0.6414,
+            0.7966
+          ]
+        }
+      },
+      "candidate": {
+        "total": 124,
+        "humanCount": 100,
+        "aiCount": 24,
+        "tp": 24,
+        "fp": 0,
+        "tn": 96,
+        "fnExplicitHuman": 0,
+        "abstainedHuman": 4,
+        "abstainedAi": 0,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 1.0,
+        "humanRecognition": 0.96,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.04,
+        "aiUncertainRate": 0.0,
+        "classificationCoverage": 0.9677,
+        "selectiveAccuracy": 1.0,
+        "overallCorrectRate": 0.9677,
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "ece": 0.0723,
+        "brierScore": 0.024,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.862,
+            1.0
+          ],
+          "humanRecognition": [
+            0.9016,
+            0.9843
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.037
+          ],
+          "classificationCoverage": [
+            0.92,
+            0.9874
+          ]
+        }
+      }
+    },
+    "technical": {
+      "baseline": {
+        "total": 399,
+        "humanCount": 375,
+        "aiCount": 24,
+        "tp": 13,
+        "fp": 0,
+        "tn": 328,
+        "fnExplicitHuman": 2,
+        "abstainedHuman": 47,
+        "abstainedAi": 9,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.5417,
+        "humanRecognition": 0.8747,
+        "explicitHumanFpr": 0.0,
+        "humanUncertainRate": 0.1253,
+        "aiUncertainRate": 0.375,
+        "classificationCoverage": 0.8596,
+        "selectiveAccuracy": 0.9942,
+        "overallCorrectRate": 0.8546,
+        "auroc": 0.9739,
+        "auprc": 0.8986,
+        "ece": 0.1002,
+        "brierScore": 0.0448,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.3507,
+            0.7211
+          ],
+          "humanRecognition": [
+            0.8373,
+            0.9044
+          ],
+          "explicitHumanFpr": [
+            0.0,
+            0.0101
+          ],
+          "classificationCoverage": [
+            0.8221,
+            0.8903
+          ]
+        }
+      },
+      "candidate": {
+        "total": 399,
+        "humanCount": 375,
+        "aiCount": 24,
+        "tp": 21,
+        "fp": 1,
+        "tn": 362,
+        "fnExplicitHuman": 1,
+        "abstainedHuman": 12,
+        "abstainedAi": 2,
+        "errorHuman": 0,
+        "errorAi": 0,
+        "aiRecall": 0.875,
+        "humanRecognition": 0.9653,
+        "explicitHumanFpr": 0.0027,
+        "humanUncertainRate": 0.032,
+        "aiUncertainRate": 0.0833,
+        "classificationCoverage": 0.9649,
+        "selectiveAccuracy": 0.9948,
+        "overallCorrectRate": 0.9599,
+        "auroc": 0.9981,
+        "auprc": 0.9766,
+        "ece": 0.0523,
+        "brierScore": 0.0243,
+        "wilsonCi95": {
+          "aiRecall": [
+            0.69,
+            0.9566
+          ],
+          "humanRecognition": [
+            0.9416,
+            0.9796
+          ],
+          "explicitHumanFpr": [
+            0.0005,
+            0.0149
+          ],
+          "classificationCoverage": [
+            0.942,
+            0.979
+          ]
+        }
+      }
+    }
+  },
+  "passageSafetyComparison": {
+    "candidate": {
+      "mixedCount": 100,
+      "heterogeneousCount": 1,
+      "docVerdicts": {
+        "Human-like": 11,
+        "Uncertain": 25,
+        "AI-like": 64
+      },
+      "losslessFailures": 0,
+      "invalidOrOverlappingOffsets": 0,
+      "passageMetrics": {
+        "documentsEvaluated": 100,
+        "passagePrecision": 0.75,
+        "passageRecall": 0.736,
+        "passageF1": 0.7429,
+        "meanBoundaryIoU": 0.4891
+      },
+      "mixedCharLevelFalseHighlight": {
+        "falseHumanHighlightChars": 14524,
+        "totalHumanCharsInMixed": 31487,
+        "falseHumanHighlightRate": 0.4613
+      },
+      "pureHumanDocHighlighting": {
+        "pureHumanDocsEvaluated": 1200,
+        "pureHumanDocsWithAiHighlight": 27,
+        "pureHumanDocHighlightRate": 0.0225,
+        "pureHumanDocHighlightWilsonCi95": [
+          0.0155,
+          0.0325
+        ]
+      }
+    },
+    "baseline": {
+      "mixedCount": 100,
+      "heterogeneousCount": 0,
+      "docVerdicts": {
+        "Uncertain": 66,
+        "AI-like": 31,
+        "Human-like": 3
+      },
+      "losslessFailures": 0,
+      "invalidOrOverlappingOffsets": 0,
+      "passageMetrics": {
+        "documentsEvaluated": 100,
+        "passagePrecision": 0.791,
+        "passageRecall": 0.4277,
+        "passageF1": 0.5552,
+        "meanBoundaryIoU": 0.2405
+      },
+      "mixedCharLevelFalseHighlight": {
+        "falseHumanHighlightChars": 6686,
+        "totalHumanCharsInMixed": 31487,
+        "falseHumanHighlightRate": 0.2123
+      },
+      "pureHumanDocHighlighting": {
+        "pureHumanDocsEvaluated": 1200,
+        "pureHumanDocsWithAiHighlight": 8,
+        "pureHumanDocHighlightRate": 0.0067,
+        "pureHumanDocHighlightWilsonCi95": [
+          0.0034,
+          0.0131
+        ]
+      }
+    }
+  },
+  "aiAssistedHumanDiagnostics": {
+    "spelling_correction": {
+      "count": 20,
+      "candidateVerdicts": {
+        "Uncertain": 1,
+        "Human-like": 19
+      },
+      "baselineVerdicts": {
+        "Uncertain": 5,
+        "Human-like": 15
+      },
+      "originalHumanCandidateVerdicts": {
+        "Uncertain": 1,
+        "Human-like": 19
+      },
+      "shiftedToAiLikeFromOriginal": 0
+    },
+    "grammar_correction": {
+      "count": 20,
+      "candidateVerdicts": {
+        "Human-like": 19,
+        "Uncertain": 1
+      },
+      "baselineVerdicts": {
+        "Human-like": 17,
+        "Uncertain": 3
+      },
+      "originalHumanCandidateVerdicts": {
+        "Human-like": 20
+      },
+      "shiftedToAiLikeFromOriginal": 0
+    },
+    "light_proofreading": {
+      "count": 20,
+      "candidateVerdicts": {
+        "Human-like": 16,
+        "Uncertain": 4
+      },
+      "baselineVerdicts": {
+        "Uncertain": 10,
+        "Human-like": 10
+      },
+      "originalHumanCandidateVerdicts": {
+        "Human-like": 19,
+        "Uncertain": 1
+      },
+      "shiftedToAiLikeFromOriginal": 0
+    },
+    "stylistic_editing": {
+      "count": 20,
+      "candidateVerdicts": {
+        "Uncertain": 6,
+        "AI-like": 9,
+        "Human-like": 5
+      },
+      "baselineVerdicts": {
+        "Uncertain": 11,
+        "Human-like": 5,
+        "AI-like": 4
+      },
+      "originalHumanCandidateVerdicts": {
+        "Human-like": 20
+      },
+      "shiftedToAiLikeFromOriginal": 9
+    },
+    "substantial_rewriting": {
+      "count": 20,
+      "candidateVerdicts": {
+        "AI-like": 15,
+        "Uncertain": 5
+      },
+      "baselineVerdicts": {
+        "AI-like": 10,
+        "Uncertain": 10
+      },
+      "originalHumanCandidateVerdicts": {
+        "Human-like": 19,
+        "Uncertain": 1
+      },
+      "shiftedToAiLikeFromOriginal": 15
+    }
+  },
+  "browserPerformance": {
+    "coldLoad": {
+      "baselineLoad": {
+        "activeProvider": "wasm",
+        "initTimeMs": 1894,
+        "fromCache": false,
+        "recoveredFromCorruptCache": false,
+        "totalLoadMs": 1957.4
+      },
+      "candidateLoad": {
+        "activeProvider": "wasm",
+        "initTimeMs": 1378,
+        "fromCache": false,
+        "recoveredFromCorruptCache": false,
+        "totalLoadMs": 1441.8
+      },
+      "heapMb": 9.54,
+      "consoleErrorCount": 0
+    },
+    "baselineLatency": {
+      "count": 2000,
+      "meanMs": 1246.65,
+      "medianMs": 949.6,
+      "p95Ms": 3177.5,
+      "maxMs": 6719.6
+    },
+    "candidateLatency": {
+      "count": 2000,
+      "meanMs": 2029.31,
+      "medianMs": 1497.0,
+      "p95Ms": 5462.1,
+      "maxMs": 11389.3
+    },
+    "maxMainThreadHeapMb": 10.68,
+    "totalPassageWindows": 3359,
+    "totalPassageWindowsReused": 736,
+    "windowReuseRate": 0.2191,
+    "baselineTechnicalFailures": 0,
+    "candidateTechnicalFailures": 0
+  },
+  "acceptanceGates": {
+    "eligibleAiRecall": {
+      "target": ">= 0.80",
+      "observed": 0.9683,
+      "pass": true
+    },
+    "eligibleHumanRecognition": {
+      "target": ">= 0.90",
+      "observed": 0.9225,
+      "pass": true
+    },
+    "eligibleCoverage": {
+      "target": ">= 0.85",
+      "observed": 0.9433,
+      "pass": true
+    },
+    "humanFprUpper95WilsonCi": {
+      "target": "<= 0.01",
+      "observed": 0.0142,
+      "pass": false
+    },
+    "passageF1": {
+      "target": ">= 0.80",
+      "observed": 0.7429,
+      "pass": false
+    },
+    "boundaryIou": {
+      "target": ">= 0.60",
+      "observed": 0.4891,
+      "pass": false
+    },
+    "sourceReconstructionCorruption": {
+      "target": "== 0",
+      "observed": 0,
+      "pass": true
+    },
+    "browserTechnicalFailures": {
+      "target": "== 0",
+      "observed": 0,
+      "pass": true
+    }
+  },
+  "recommendation": "NO-GO"
+}

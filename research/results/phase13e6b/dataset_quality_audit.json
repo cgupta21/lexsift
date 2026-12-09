@@ -1,0 +1,46 @@
+{
+  "auditedAt": "2026-12-08T16:10:20.498462+00:00",
+  "counts": {
+    "human": 1200,
+    "humanScriptedDialogue": 110,
+    "humanNaturalConversational": 130,
+    "humanAcademic": 330,
+    "humanProfessional": 225,
+    "humanPersonal": 130,
+    "humanCreativeAndTechnical": 275,
+    "aiTotal": 597,
+    "aiScriptedDialogue": 40,
+    "aiUnfamiliarRaid": 400,
+    "aiLocalQwenLlama": 197,
+    "aiAssistedHuman": 100,
+    "dialogueStressControls": 20,
+    "totalRecords": 1917
+  },
+  "leakageAndIsolation": {
+    "priorFilesChecked": 41,
+    "exactPriorCollisions": 0,
+    "nearDupPriorCount": 2,
+    "docIdCollisions": 0,
+    "promptCollisions": 0,
+    "internalExactDuplicates": 0,
+    "uniqueHumanAuthors": 966,
+    "humanAuthorDiversityRatio": 0.805
+  },
+  "aiGeneratorDistribution": {
+    "gpt4": 120,
+    "chatgpt": 100,
+    "gpt3": 45,
+    "mistral-chat": 75,
+    "cohere-chat": 30,
+    "mpt-chat": 30,
+    "qwen3_4b_instruct_2507": 97,
+    "llama32_3b_instruct": 100
+  },
+  "aiAssistedEditLevels": {
+    "grammar_correction": 20,
+    "light_proofreading": 20,
+    "substantial_rewriting": 20,
+    "spelling_correction": 20,
+    "stylistic_editing": 20
+  }
+}

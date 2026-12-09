@@ -1,0 +1,88 @@
+{
+  "protocolVersion": "phase13e2-preregistered-v1",
+  "frozenAt": "2026-12-08T10:00:00Z",
+  "liveProductionBaseline": {
+    "version": "v1.0.0-beta.5",
+    "commitSha": "7d63cfcc6bb2826b0b70d48ca24abe86bb8fa6cc",
+    "modelSha256": "b2302357b2e704b66ac5133032169d55b39cf88d068c3244388dab29b22dc051",
+    "calibration": {
+      "method": "platt",
+      "plattCoef": 0.5552,
+      "plattIntercept": -0.8457,
+      "thrAiLike": 0.9769,
+      "thrHumanLike": 0.2907,
+      "minRecommendedWords": 50
+    }
+  },
+  "experimentalCandidate": {
+    "id": "T2_seed2_ONNX_INT8_hybrid_worker",
+    "baseHybridCommitSha": "12bca26ee58b54ee78bcce0e0ee1db59ccfe7a03",
+    "workerEntry": "src/experimental/hybridExperimentalWorker.ts",
+    "engineEntry": "src/experimental/hybridExperimentalEngine.ts",
+    "model": {
+      "id": "lexsift-t2-seed2-int8-experimental",
+      "revision": "phase13d-t2_seed2",
+      "artifact": "model_int8.onnx",
+      "sha256": "89d65df4c6707ebead24da3f92e994af25b77fcdf3ad2153a192d7d261d0bb6c",
+      "expectedBytes": 125487506
+    },
+    "tokenizer": {
+      "artifact": "tokenizer.json",
+      "sha256": "ebea7a057f31d0c355148f865d22538337d0209d3abf1b21a0336879bf927308",
+      "expectedBytes": 3558896
+    },
+    "calibration": {
+      "method": "platt",
+      "plattCoef": 0.558691,
+      "plattIntercept": -0.941237,
+      "thrHumanLike": 0.6022,
+      "thrAiLike": 0.9117,
+      "minRecommendedWords": 50
+    }
+  },
+  "authoritativeEvaluationPath": {
+    "primaryRuntime": "Actual browser WASM via HybridExperimentalEngine + hybridExperimentalWorker.ts + lexsift-model-cache-v1",
+    "crossBrowserVerification": ["chromium", "firefox", "webkit"],
+    "pairedBaselineComparison": "Identical 13E holdout inputs evaluated under both v1.0.0-beta.5 and T2_seed2 ONNX INT8"
+  },
+  "acceptanceCriteria": {
+    "eligibleAiRecallMin": 0.80,
+    "eligibleHumanRecognitionMin": 0.90,
+    "eligibleClassificationCoverageMin": 0.85,
+    "passageF1Min": 0.80,
+    "boundaryIouMin": 0.60,
+    "humanFprUpper95WilsonCiMax": 0.01
+  },
+  "uncertaintyAndSubgroupReporting": {
+    "independentSamples": "Wilson 95% confidence interval",
+    "dependentSamples": "Cluster-bootstrap 95% CI (2,000 resamples) grouped by source_doc_id / author_id / prompt_family",
+    "requiredSubgroups": [
+      "unfamiliar_generators_raid (gpt4, chatgpt, gpt3, mistral-chat, cohere-chat, mpt-chat)",
+      "local_generators (qwen3_4b_instruct_2507, llama32_3b_instruct)",
+      "raw_ai_vs_paraphrased_ai",
+      "human_source_family (raid_human vs stackexchange_pre2022)",
+      "writing_style",
+      "length_bucket (<50w, 50-99w, 100-149w, 150-299w, 300w+)"
+    ],
+    "aiAssistedDiagnostics": {
+      "separateFromBinaryMetrics": true,
+      "editLevels": [
+        "grammar_correction",
+        "spelling_correction",
+        "light_proofreading",
+        "stylistic_editing",
+        "substantial_rewriting"
+      ],
+      "noAiAssistanceDetectionClaim": true
+    },
+    "technicalFailureHandling": "All worker/WASM/timeout errors are recorded in errorCount and retained in denominators; never omitted.",
+    "browserPerformanceLimits": {
+      "maxConsoleErrors": 0,
+      "offlineCacheReuseRequired": true,
+      "integrityMismatchRejected": true,
+      "cancellationVerified": true,
+      "maxMainThreadHeapMb": 100,
+      "maxWarmSingleDocInferMs": 3000
+    }
+  }
+}

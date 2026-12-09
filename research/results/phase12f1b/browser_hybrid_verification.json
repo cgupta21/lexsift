@@ -1,0 +1,314 @@
+{
+  "generatedAt": "2026-12-07T10:14:45.851Z",
+  "results": [
+    {
+      "browser": "chromium",
+      "coldLoadMs": 1993.7,
+      "offlineLoadMs": 757,
+      "hitsAfterCold": 1,
+      "hitsAfterOffline": 1,
+      "cacheReusedOffline": true,
+      "cancelRes": {
+        "cancelled": true,
+        "cancelMs": 1588.2
+      },
+      "fixedLatency": {
+        "n": 5,
+        "meanMs": 899.72,
+        "p50Ms": 475.7,
+        "p95Ms": 2689.3
+      },
+      "hybridLatency": {
+        "n": 5,
+        "meanMs": 988.76,
+        "p50Ms": 496.6,
+        "p95Ms": 2565.2
+      },
+      "maxHeapMb": 141.14,
+      "errors": [],
+      "parity": [
+        {
+          "id": "short_human_lt50",
+          "pyClass": "Uncertain",
+          "jsClass": "Uncertain",
+          "pyProb": 0.6031,
+          "jsProb": 0.6031,
+          "scoreDiff": 0,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 239.3,
+          "hybridMs": 79.1,
+          "heapMb": 141.14
+        },
+        {
+          "id": "long_ai_style_ge150",
+          "pyClass": "AI-like",
+          "jsClass": "AI-like",
+          "pyProb": 0.9879,
+          "jsProb": 0.9873,
+          "scoreDiff": 0.0006,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 475.7,
+          "hybridMs": 496.6,
+          "heapMb": 141.14
+        },
+        {
+          "id": "truncated_gt512_tokens",
+          "pyClass": "AI-like",
+          "jsClass": "AI-like",
+          "pyProb": 0.9846,
+          "jsProb": 0.9838,
+          "scoreDiff": 0.0008,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 2689.3,
+          "hybridMs": 2565.2,
+          "heapMb": 141.14
+        },
+        {
+          "id": "blockquote_abstract",
+          "pyClass": "AI-like",
+          "jsClass": "Uncertain",
+          "pyProb": 0.9773,
+          "jsProb": 0.9747,
+          "scoreDiff": 0.0026,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 358.1,
+          "hybridMs": 361.9,
+          "heapMb": 141.14
+        },
+        {
+          "id": "unicode_repeated",
+          "pyClass": "Uncertain",
+          "jsClass": "Uncertain",
+          "pyProb": 0.4116,
+          "jsProb": 0.4578,
+          "scoreDiff": 0.0462,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 736.2,
+          "hybridMs": 1441,
+          "heapMb": 141.14
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "coldLoadMs": 2366,
+      "offlineLoadMs": 1208,
+      "hitsAfterCold": 1,
+      "hitsAfterOffline": 1,
+      "cacheReusedOffline": true,
+      "cancelRes": {
+        "cancelled": true,
+        "cancelMs": 1910
+      },
+      "fixedLatency": {
+        "n": 5,
+        "meanMs": 1037.2,
+        "p50Ms": 520,
+        "p95Ms": 3190
+      },
+      "hybridLatency": {
+        "n": 5,
+        "meanMs": 1216.2,
+        "p50Ms": 529,
+        "p95Ms": 3148
+      },
+      "maxHeapMb": 0,
+      "errors": [],
+      "parity": [
+        {
+          "id": "short_human_lt50",
+          "pyClass": "Uncertain",
+          "jsClass": "Uncertain",
+          "pyProb": 0.6031,
+          "jsProb": 0.6031,
+          "scoreDiff": 0,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 88,
+          "hybridMs": 78,
+          "heapMb": null
+        },
+        {
+          "id": "long_ai_style_ge150",
+          "pyClass": "AI-like",
+          "jsClass": "AI-like",
+          "pyProb": 0.9879,
+          "jsProb": 0.9873,
+          "scoreDiff": 0.0006,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 520,
+          "hybridMs": 529,
+          "heapMb": null
+        },
+        {
+          "id": "truncated_gt512_tokens",
+          "pyClass": "AI-like",
+          "jsClass": "AI-like",
+          "pyProb": 0.9846,
+          "jsProb": 0.9838,
+          "scoreDiff": 0.0008,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 3190,
+          "hybridMs": 3148,
+          "heapMb": null
+        },
+        {
+          "id": "blockquote_abstract",
+          "pyClass": "AI-like",
+          "jsClass": "Uncertain",
+          "pyProb": 0.9773,
+          "jsProb": 0.9747,
+          "scoreDiff": 0.0026,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 464,
+          "hybridMs": 499,
+          "heapMb": null
+        },
+        {
+          "id": "unicode_repeated",
+          "pyClass": "Uncertain",
+          "jsClass": "Uncertain",
+          "pyProb": 0.4116,
+          "jsProb": 0.4578,
+          "scoreDiff": 0.0462,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 924,
+          "hybridMs": 1827,
+          "heapMb": null
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "coldLoadMs": 2380,
+      "offlineLoadMs": 1739,
+      "hitsAfterCold": 1,
+      "hitsAfterOffline": 1,
+      "cacheReusedOffline": true,
+      "cancelRes": {
+        "cancelled": true,
+        "cancelMs": 1671
+      },
+      "fixedLatency": {
+        "n": 5,
+        "meanMs": 997,
+        "p50Ms": 630,
+        "p95Ms": 2963
+      },
+      "hybridLatency": {
+        "n": 5,
+        "meanMs": 1040.2,
+        "p50Ms": 495,
+        "p95Ms": 2622
+      },
+      "maxHeapMb": 0,
+      "errors": [],
+      "parity": [
+        {
+          "id": "short_human_lt50",
+          "pyClass": "Uncertain",
+          "jsClass": "Uncertain",
+          "pyProb": 0.6031,
+          "jsProb": 0.6031,
+          "scoreDiff": 0,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 221,
+          "hybridMs": 135,
+          "heapMb": null
+        },
+        {
+          "id": "long_ai_style_ge150",
+          "pyClass": "AI-like",
+          "jsClass": "AI-like",
+          "pyProb": 0.9879,
+          "jsProb": 0.9873,
+          "scoreDiff": 0.0006,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 630,
+          "hybridMs": 495,
+          "heapMb": null
+        },
+        {
+          "id": "truncated_gt512_tokens",
+          "pyClass": "AI-like",
+          "jsClass": "AI-like",
+          "pyProb": 0.9846,
+          "jsProb": 0.9838,
+          "scoreDiff": 0.0008,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 2963,
+          "hybridMs": 2622,
+          "heapMb": null
+        },
+        {
+          "id": "blockquote_abstract",
+          "pyClass": "AI-like",
+          "jsClass": "Uncertain",
+          "pyProb": 0.9773,
+          "jsProb": 0.9747,
+          "scoreDiff": 0.0026,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 401,
+          "hybridMs": 398,
+          "heapMb": null
+        },
+        {
+          "id": "unicode_repeated",
+          "pyClass": "Uncertain",
+          "jsClass": "Uncertain",
+          "pyProb": 0.4116,
+          "jsProb": 0.4578,
+          "scoreDiff": 0.0462,
+          "docWindowsMatch": true,
+          "reusedMatch": true,
+          "offsetsMatch": true,
+          "losslessOk": true,
+          "fixedMs": 770,
+          "hybridMs": 1551,
+          "heapMb": null
+        }
+      ]
+    }
+  ]
+}

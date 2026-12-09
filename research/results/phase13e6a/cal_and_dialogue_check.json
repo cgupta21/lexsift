@@ -1,0 +1,152 @@
+{
+  "calOnlySweep": [
+    {
+      "thrHuman": 0.5,
+      "thrAi": 0.97,
+      "dlgThrAi": 0.995,
+      "total": 571,
+      "humanCount": 262,
+      "aiCount": 309,
+      "tp": 250,
+      "fp": 1,
+      "tn": 201,
+      "fn": 2,
+      "aiRecall": 0.8091,
+      "humanRecognition": 0.7672,
+      "explicitFpr": 0.0038,
+      "fprWilsonCi95": [
+        0.0007,
+        0.0213
+      ],
+      "coverage": 0.7951
+    },
+    {
+      "thrHuman": 0.55,
+      "thrAi": 0.97,
+      "dlgThrAi": 0.995,
+      "total": 571,
+      "humanCount": 262,
+      "aiCount": 309,
+      "tp": 250,
+      "fp": 1,
+      "tn": 204,
+      "fn": 2,
+      "aiRecall": 0.8091,
+      "humanRecognition": 0.7786,
+      "explicitFpr": 0.0038,
+      "fprWilsonCi95": [
+        0.0007,
+        0.0213
+      ],
+      "coverage": 0.8004
+    },
+    {
+      "thrHuman": 0.6022,
+      "thrAi": 0.97,
+      "dlgThrAi": 0.995,
+      "total": 571,
+      "humanCount": 262,
+      "aiCount": 309,
+      "tp": 250,
+      "fp": 1,
+      "tn": 205,
+      "fn": 2,
+      "aiRecall": 0.8091,
+      "humanRecognition": 0.7824,
+      "explicitFpr": 0.0038,
+      "fprWilsonCi95": [
+        0.0007,
+        0.0213
+      ],
+      "coverage": 0.8021
+    }
+  ],
+  "devComparison": [
+    {
+      "thrHuman": 0.5,
+      "thrAi": 0.97,
+      "dlgThrAi": 0.995,
+      "total": 1449,
+      "humanCount": 923,
+      "aiCount": 526,
+      "tp": 444,
+      "fp": 2,
+      "tn": 828,
+      "fn": 7,
+      "aiRecall": 0.8441,
+      "humanRecognition": 0.8971,
+      "explicitFpr": 0.0022,
+      "fprWilsonCi95": [
+        0.0006,
+        0.0079
+      ],
+      "coverage": 0.8841
+    },
+    {
+      "thrHuman": 0.55,
+      "thrAi": 0.97,
+      "dlgThrAi": 0.995,
+      "total": 1449,
+      "humanCount": 923,
+      "aiCount": 526,
+      "tp": 444,
+      "fp": 2,
+      "tn": 834,
+      "fn": 8,
+      "aiRecall": 0.8441,
+      "humanRecognition": 0.9036,
+      "explicitFpr": 0.0022,
+      "fprWilsonCi95": [
+        0.0006,
+        0.0079
+      ],
+      "coverage": 0.8889
+    },
+    {
+      "thrHuman": 0.6022,
+      "thrAi": 0.97,
+      "dlgThrAi": 0.995,
+      "total": 1449,
+      "humanCount": 923,
+      "aiCount": 526,
+      "tp": 444,
+      "fp": 2,
+      "tn": 843,
+      "fn": 8,
+      "aiRecall": 0.8441,
+      "humanRecognition": 0.9133,
+      "explicitFpr": 0.0022,
+      "fprWilsonCi95": [
+        0.0006,
+        0.0079
+      ],
+      "coverage": 0.8951
+    }
+  ],
+  "dialogueSubgroupAtThrH6022": {
+    "thrHuman": 0.6022,
+    "thrAi": 0.97,
+    "dlgThrAi": 0.995,
+    "total": 112,
+    "humanCount": 68,
+    "aiCount": 44,
+    "tp": 0,
+    "fp": 0,
+    "tn": 57,
+    "fn": 4,
+    "aiRecall": 0.0,
+    "humanRecognition": 0.8382,
+    "explicitFpr": 0.0,
+    "fprWilsonCi95": [
+      0.0,
+      0.0535
+    ],
+    "coverage": 0.5446
+  },
+  "generalizedDetectorProseTriggers": 26,
+  "bypassResistanceTest": {
+    "origDetected": 10,
+    "renamedAliceBobDetected": 0,
+    "renamedQADetected": 10
+  }
+}

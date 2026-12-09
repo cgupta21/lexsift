@@ -1,0 +1,27 @@
+{
+  "otherStyleReconciliation": {
+    "count": 44,
+    "bySource": {
+      "legacy_phase12b": 44
+    }
+  },
+  "holdoutHashOverlap": 0,
+  "controlsVsTrainGroupOverlap": 123,
+  "shortcutAuditTrain": {
+    "humanMeanWords": 202.0,
+    "aiMeanWords": 185.9,
+    "humanMultiParaRate": 0.4397,
+    "aiMultiParaRate": 0.2577
+  },
+  "internalSplits": {
+    "train_fit": 2264,
+    "train_es": 401
+  },
+  "hardware": {
+    "diskFreeGb": 288.1,
+    "cudaAvailable": true,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "vramGb": 6.0
+  },
+  "archiveLockExists": true
+}

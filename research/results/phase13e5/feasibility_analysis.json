@@ -1,0 +1,253 @@
+{
+  "dialogueSafety": {
+    "scriptedDialogue": {
+      "count": 86,
+      "beta5": {
+        "total": 86,
+        "humanCount": 44,
+        "aiCount": 42,
+        "tp": 25,
+        "fp": 2,
+        "tn": 2,
+        "fn": 0,
+        "aiRecall": 0.5952,
+        "humanRecognition": 0.0455,
+        "explicitFpr": 0.0455,
+        "fprWilsonCi95": [
+          0.0126,
+          0.1513
+        ],
+        "coverage": 0.3372
+      },
+      "t2Doc": {
+        "total": 86,
+        "humanCount": 44,
+        "aiCount": 42,
+        "tp": 27,
+        "fp": 2,
+        "tn": 31,
+        "fn": 4,
+        "aiRecall": 0.6429,
+        "humanRecognition": 0.7045,
+        "explicitFpr": 0.0455,
+        "fprWilsonCi95": [
+          0.0126,
+          0.1513
+        ],
+        "coverage": 0.7442
+      },
+      "t2Strict995": {
+        "total": 86,
+        "humanCount": 44,
+        "aiCount": 42,
+        "tp": 0,
+        "fp": 0,
+        "tn": 29,
+        "fn": 4,
+        "aiRecall": 0.0,
+        "humanRecognition": 0.6591,
+        "explicitFpr": 0.0,
+        "fprWilsonCi95": [
+          0.0,
+          0.0803
+        ],
+        "coverage": 0.3837
+      },
+      "speakerStrippingAblation": {
+        "humanFpOrig": 2,
+        "humanFpStripped": 2,
+        "humanRecOrig": 31,
+        "humanRecStripped": 33,
+        "aiRecOrig": 27,
+        "aiRecStripped": 26
+      }
+    },
+    "naturalConversations": {
+      "count": 111,
+      "beta5": {
+        "total": 111,
+        "humanCount": 56,
+        "aiCount": 55,
+        "tp": 35,
+        "fp": 0,
+        "tn": 42,
+        "fn": 0,
+        "aiRecall": 0.6364,
+        "humanRecognition": 0.75,
+        "explicitFpr": 0.0,
+        "fprWilsonCi95": [
+          0.0,
+          0.0642
+        ],
+        "coverage": 0.6937
+      },
+      "t2Doc": {
+        "total": 111,
+        "humanCount": 56,
+        "aiCount": 55,
+        "tp": 48,
+        "fp": 0,
+        "tn": 44,
+        "fn": 1,
+        "aiRecall": 0.8727,
+        "humanRecognition": 0.7857,
+        "explicitFpr": 0.0,
+        "fprWilsonCi95": [
+          0.0,
+          0.0642
+        ],
+        "coverage": 0.8378
+      }
+    },
+    "ordinaryProse": {
+      "count": 1252,
+      "beta5": {
+        "total": 1252,
+        "humanCount": 823,
+        "aiCount": 429,
+        "tp": 327,
+        "fp": 0,
+        "tn": 644,
+        "fn": 5,
+        "aiRecall": 0.7622,
+        "humanRecognition": 0.7825,
+        "explicitFpr": 0.0,
+        "fprWilsonCi95": [
+          0.0,
+          0.0046
+        ],
+        "coverage": 0.7796
+      },
+      "t2Doc": {
+        "total": 1252,
+        "humanCount": 823,
+        "aiCount": 429,
+        "tp": 398,
+        "fp": 2,
+        "tn": 753,
+        "fn": 2,
+        "aiRecall": 0.9277,
+        "humanRecognition": 0.9149,
+        "explicitFpr": 0.0024,
+        "fprWilsonCi95": [
+          0.0007,
+          0.0088
+        ],
+        "coverage": 0.9225
+      }
+    }
+  },
+  "architectureComparisonAllDev": {
+    "totalRecords": 1449,
+    "beta5_prod": {
+      "total": 1449,
+      "humanCount": 923,
+      "aiCount": 526,
+      "tp": 387,
+      "fp": 2,
+      "tn": 688,
+      "fn": 5,
+      "aiRecall": 0.7357,
+      "humanRecognition": 0.7454,
+      "explicitFpr": 0.0022,
+      "fprWilsonCi95": [
+        0.0006,
+        0.0079
+      ],
+      "coverage": 0.7467,
+      "meanCpuMs": 124.99
+    },
+    "t2_hybrid_safety": {
+      "total": 1449,
+      "humanCount": 923,
+      "aiCount": 526,
+      "tp": 473,
+      "fp": 4,
+      "tn": 821,
+      "fn": 7,
+      "aiRecall": 0.8992,
+      "humanRecognition": 0.8895,
+      "explicitFpr": 0.0043,
+      "fprWilsonCi95": [
+        0.0017,
+        0.0111
+      ],
+      "coverage": 0.9006,
+      "meanCpuMs": 207.61,
+      "verdictsChangedByHeterogeneity": 7
+    },
+    "t2_doc_only": {
+      "total": 1449,
+      "humanCount": 923,
+      "aiCount": 526,
+      "tp": 473,
+      "fp": 4,
+      "tn": 828,
+      "fn": 7,
+      "aiRecall": 0.8992,
+      "humanRecognition": 0.8971,
+      "explicitFpr": 0.0043,
+      "fprWilsonCi95": [
+        0.0017,
+        0.0111
+      ],
+      "coverage": 0.9055,
+      "meanCpuMs": 145.65
+    },
+    "t2_doc_only_dialogue_abstain": {
+      "total": 1449,
+      "humanCount": 923,
+      "aiCount": 526,
+      "tp": 446,
+      "fp": 2,
+      "tn": 797,
+      "fn": 3,
+      "aiRecall": 0.8479,
+      "humanRecognition": 0.8635,
+      "explicitFpr": 0.0022,
+      "fprWilsonCi95": [
+        0.0006,
+        0.0079
+      ],
+      "coverage": 0.8613
+    },
+    "t2_doc_only_dialogue_strict995": {
+      "total": 1449,
+      "humanCount": 923,
+      "aiCount": 526,
+      "tp": 446,
+      "fp": 2,
+      "tn": 826,
+      "fn": 7,
+      "aiRecall": 0.8479,
+      "humanRecognition": 0.8949,
+      "explicitFpr": 0.0022,
+      "fprWilsonCi95": [
+        0.0006,
+        0.0079
+      ],
+      "coverage": 0.8841
+    }
+  },
+  "passageDiagnosis": {
+    "mixedControlsCount": 54,
+    "totalAdaptiveWindows": 82,
+    "boundaryCrossingWindows": 39,
+    "boundaryCrossingRate": 0.4756,
+    "shortWindowsBelowMinConfident": 5,
+    "adaptive256Metrics": {
+      "documentsEvaluated": 54,
+      "passagePrecision": 0.8752,
+      "passageRecall": 0.784,
+      "passageF1": 0.8271,
+      "meanBoundaryIoU": 0.6299
+    },
+    "pureParagraphSplitMetrics": {
+      "documentsEvaluated": 54,
+      "passagePrecision": 1.0,
+      "passageRecall": 0.9277,
+      "passageF1": 0.9625,
+      "meanBoundaryIoU": 0.9487
+    }
+  }
+}

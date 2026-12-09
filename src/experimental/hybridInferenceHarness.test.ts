@@ -89,11 +89,14 @@ describe('Phase 12F.1 Isolated Experimental Hybrid Harness', () => {
         tokenStart: 0,
         tokenEnd: 2,
         tokenCount: 2,
+        uniqueTokenWeight: 2,
         startOffset: 0,
         endOffset: 14,
+        text: 'First passage.',
         aiProbability: 0.99,
         classification: 'AI-like',
-        textPreview: 'First passage.',
+        uncertain: false,
+        shortWindow: true,
       },
     ]);
     expect(spans.map((sp) => sp.text).join('')).toBe(text);
@@ -170,4 +173,38 @@ describe('Phase 12F.1 Isolated Experimental Hybrid Harness', () => {
       }
     }
   }, 60000);
+
+  it('applies separate document (0.5000/0.9700) and passage (0.5000/0.9500) safety thresholds', async () => {
+    const words = Array.from({ length: 65 }, (_, i) => `word${String(i)}`).join(' ');
+    const tok = {
+      encode: (t: string) => t.split(/\s+/).filter(Boolean).map((_, idx) => idx + 10),
+      decode: (ids: readonly number[]) => ids.map((id) => `word${String(id - 10)}`).join(' '),
+    };
+    // Margin chosen so Platt prob ~ 0.9600 (between 0.9500 passage threshold and 0.9700 doc threshold)
+    // platt(0.558691 * m - 0.941237) = 0.96 -> logit = ln(24) = 3.17805 -> m = 7.37312
+    const res = await runHybridDocumentInference({
+      rawText: words,
+      tokenizer: tok,
+      runWindow: async () => [0, 7.37312],
+      calibration: {
+        method: 'platt',
+        plattCoef: 0.558691,
+        plattIntercept: -0.941237,
+        thrHumanLike: 0.5,
+        thrAiLike: 0.97,
+        minRecommendedWords: 50,
+      },
+      passageCalibration: {
+        method: 'platt',
+        plattCoef: 0.558691,
+        plattIntercept: -0.941237,
+        thrHumanLike: 0.5,
+        thrAiLike: 0.95,
+        minRecommendedWords: 50,
+      },
+    });
+    expect(res.calibratedAiProbability).toBeCloseTo(0.96, 2);
+    expect(res.classification).toBe('Uncertain');
+    expect(res.passages[0]?.classification).toBe('AI-like');
+  });
 });

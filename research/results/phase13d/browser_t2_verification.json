@@ -1,0 +1,244 @@
+{
+  "generatedAt": "2026-12-08T09:22:33.364Z",
+  "calCfg": {
+    "method": "platt",
+    "plattCoef": 0.558691,
+    "plattIntercept": -0.941237,
+    "thrHumanLike": 0.6022,
+    "thrAiLike": 0.9117,
+    "minRecommendedWords": 50
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "coldLoadMs": 3580,
+      "offlineLoadMs": 1378.1,
+      "warmAiMs": 689.9,
+      "hitsAfterCold": 1,
+      "hitsAfterOffline": 1,
+      "cacheReusedOffline": true,
+      "cancelRes": {
+        "cancelled": true,
+        "cancelMs": 2779.9
+      },
+      "maxHeapMb": 141.14,
+      "errors": [],
+      "runs": [
+        {
+          "id": "short_human_lt50",
+          "classification": "Uncertain",
+          "calibratedAiProbability": 0.8572,
+          "firstWindowLogits": [
+            -2.485095500946045,
+            2.407982110977173
+          ],
+          "inferMs": 326.8,
+          "heapMb": 141.14,
+          "losslessOk": true
+        },
+        {
+          "id": "markdown_cleaning",
+          "classification": "Uncertain",
+          "calibratedAiProbability": 0.3272,
+          "firstWindowLogits": [
+            -0.4671846032142639,
+            -0.07301903516054153
+          ],
+          "inferMs": 172.6,
+          "heapMb": 141.14,
+          "losslessOk": true
+        },
+        {
+          "id": "unicode_smart_quotes",
+          "classification": "Uncertain",
+          "calibratedAiProbability": 0.9694,
+          "firstWindowLogits": [
+            -3.82718825340271,
+            4.041862964630127
+          ],
+          "inferMs": 203.5,
+          "heapMb": 141.14,
+          "losslessOk": true
+        },
+        {
+          "id": "long_ai_style_ge150",
+          "classification": "AI-like",
+          "calibratedAiProbability": 0.9905,
+          "firstWindowLogits": [
+            -4.75787878036499,
+            5.249655723571777
+          ],
+          "inferMs": 960.5,
+          "heapMb": 141.14,
+          "losslessOk": true
+        },
+        {
+          "id": "truncated_gt512_tokens",
+          "classification": "AI-like",
+          "calibratedAiProbability": 0.9885,
+          "firstWindowLogits": [
+            -4.676591873168945,
+            5.0528788566589355
+          ],
+          "inferMs": 4865.6,
+          "heapMb": 141.14,
+          "losslessOk": true
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "coldLoadMs": 3923,
+      "offlineLoadMs": 1726,
+      "warmAiMs": 798,
+      "hitsAfterCold": 1,
+      "hitsAfterOffline": 1,
+      "cacheReusedOffline": true,
+      "cancelRes": {
+        "cancelled": true,
+        "cancelMs": 3161
+      },
+      "maxHeapMb": 0,
+      "errors": [],
+      "runs": [
+        {
+          "id": "short_human_lt50",
+          "classification": "Uncertain",
+          "calibratedAiProbability": 0.8572,
+          "firstWindowLogits": [
+            -2.485095500946045,
+            2.407982110977173
+          ],
+          "inferMs": 171,
+          "heapMb": null,
+          "losslessOk": true
+        },
+        {
+          "id": "markdown_cleaning",
+          "classification": "Uncertain",
+          "calibratedAiProbability": 0.3272,
+          "firstWindowLogits": [
+            -0.4671846032142639,
+            -0.07301903516054153
+          ],
+          "inferMs": 162,
+          "heapMb": null,
+          "losslessOk": true
+        },
+        {
+          "id": "unicode_smart_quotes",
+          "classification": "Uncertain",
+          "calibratedAiProbability": 0.9694,
+          "firstWindowLogits": [
+            -3.82718825340271,
+            4.041862964630127
+          ],
+          "inferMs": 183,
+          "heapMb": null,
+          "losslessOk": true
+        },
+        {
+          "id": "long_ai_style_ge150",
+          "classification": "AI-like",
+          "calibratedAiProbability": 0.9905,
+          "firstWindowLogits": [
+            -4.75787878036499,
+            5.249655723571777
+          ],
+          "inferMs": 820,
+          "heapMb": null,
+          "losslessOk": true
+        },
+        {
+          "id": "truncated_gt512_tokens",
+          "classification": "AI-like",
+          "calibratedAiProbability": 0.9885,
+          "firstWindowLogits": [
+            -4.676591873168945,
+            5.0528788566589355
+          ],
+          "inferMs": 4750,
+          "heapMb": null,
+          "losslessOk": true
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "coldLoadMs": 3465,
+      "offlineLoadMs": 2492,
+      "warmAiMs": 803,
+      "hitsAfterCold": 1,
+      "hitsAfterOffline": 1,
+      "cacheReusedOffline": true,
+      "cancelRes": {
+        "cancelled": true,
+        "cancelMs": 2970
+      },
+      "maxHeapMb": 0,
+      "errors": [],
+      "runs": [
+        {
+          "id": "short_human_lt50",
+          "classification": "Uncertain",
+          "calibratedAiProbability": 0.8572,
+          "firstWindowLogits": [
+            -2.485095500946045,
+            2.407982110977173
+          ],
+          "inferMs": 367,
+          "heapMb": null,
+          "losslessOk": true
+        },
+        {
+          "id": "markdown_cleaning",
+          "classification": "Uncertain",
+          "calibratedAiProbability": 0.3272,
+          "firstWindowLogits": [
+            -0.4671846032142639,
+            -0.07301903516054153
+          ],
+          "inferMs": 277,
+          "heapMb": null,
+          "losslessOk": true
+        },
+        {
+          "id": "unicode_smart_quotes",
+          "classification": "Uncertain",
+          "calibratedAiProbability": 0.9694,
+          "firstWindowLogits": [
+            -3.82718825340271,
+            4.041862964630127
+          ],
+          "inferMs": 259,
+          "heapMb": null,
+          "losslessOk": true
+        },
+        {
+          "id": "long_ai_style_ge150",
+          "classification": "AI-like",
+          "calibratedAiProbability": 0.9905,
+          "firstWindowLogits": [
+            -4.75787878036499,
+            5.249655723571777
+          ],
+          "inferMs": 1018,
+          "heapMb": null,
+          "losslessOk": true
+        },
+        {
+          "id": "truncated_gt512_tokens",
+          "classification": "AI-like",
+          "calibratedAiProbability": 0.9885,
+          "firstWindowLogits": [
+            -4.676591873168945,
+            5.0528788566589355
+          ],
+          "inferMs": 5538,
+          "heapMb": null,
+          "losslessOk": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "splitCount": 328,
+  "peakRssMb": 339.76,
+  "candidates": {
+    "prod_510_lex013": {
+      "binary": {
+        "count": 197,
+        "humanCount": 84,
+        "aiCount": 113,
+        "tp": 71,
+        "fp": 0,
+        "tn": 46,
+        "fn": 3,
+        "abstainedHuman": 38,
+        "abstainedAi": 39,
+        "aiPrecision": 1.0,
+        "aiRecall": 0.6283,
+        "aiRecallSelective": 0.9595,
+        "aiF1": 0.7717,
+        "humanRecognitionRate": 0.5476,
+        "explicitFpr": 0.0,
+        "explicitFnr": 0.0265,
+        "effectiveAiMissRate": 0.3717,
+        "abstentionRateOverall": 0.3909,
+        "abstentionRateHuman": 0.4524,
+        "abstentionRateAi": 0.3451,
+        "classificationCoverage": 0.6091,
+        "selectiveAccuracy": 0.975,
+        "auroc": 0.9173,
+        "auprc": 0.9512,
+        "brierScore": 0.1184,
+        "ece": 0.0813,
+        "riskCoverageCurve": [
+          {
+            "coverage": 0.198,
+            "selectiveAccuracy": 1.0,
+            "risk": 0.0
+          },
+          {
+            "coverage": 0.401,
+            "selectiveAccuracy": 0.9873,
+            "risk": 0.0127
+          },
+          {
+            "coverage": 0.599,
+            "selectiveAccuracy": 0.9746,
+            "risk": 0.0254
+          },
+          {
+            "coverage": 0.802,
+            "selectiveAccuracy": 0.8861,
+            "risk": 0.1139
+          },
+          {
+            "coverage": 1.0,
+            "selectiveAccuracy": 0.8426,
+            "risk": 0.1574
+          }
+        ],
+        "confidenceIntervals95": {
+          "explicitFpr": [
+            0.0,
+            0.0437
+          ],
+          "aiRecall": [
+            0.5364,
+            0.7118
+          ],
+          "humanRecognitionRate": [
+            0.4414,
+            0.6496
+          ],
+          "classificationCoverage": [
+            0.5395,
+            0.6746
+          ],
+          "selectiveAccuracy": [
+            0.9291,
+            0.9915
+          ]
+        }
+      },
+      "passageMetrics": {
+        "documentsEvaluated": 80,
+        "passagePrecision": 0.8057,
+        "passageRecall": 0.5513,
+        "passageF1": 0.6547,
+        "meanBoundaryIoU": 0.2895
+      },
+      "mixedHeterogeneousCount": 16,
+      "mixedTotalCount": 80,
+      "mixedHeterogeneousRate": 0.2,
+      "aiRecallCi95": [
+        0.5364,
+        0.7118
+      ],
+      "explicitFprCi95": [
+        0.0,
+        0.0437
+      ],
+      "humanRecogCi95": [
+        0.4414,
+        0.6496
+      ],
+      "latency": {
+        "meanMs": 202.75,
+        "p50Ms": 140.02,
+        "p95Ms": 647.57
+      }
+    },
+    "prod_adap256_lex013": {
+      "binary": {
+        "count": 197,
+        "humanCount": 84,
+        "aiCount": 113,
+        "tp": 65,
+        "fp": 0,
+        "tn": 46,
+        "fn": 3,
+        "abstainedHuman": 38,
+        "abstainedAi": 45,
+        "aiPrecision": 1.0,
+        "aiRecall": 0.5752,
+        "aiRecallSelective": 0.9559,
+        "aiF1": 0.7303,
+        "humanRecognitionRate": 0.5476,
+        "explicitFpr": 0.0,
+        "explicitFnr": 0.0265,
+        "effectiveAiMissRate": 0.4248,
+        "abstentionRateOverall": 0.4213,
+        "abstentionRateHuman": 0.4524,
+        "abstentionRateAi": 0.3982,
+        "classificationCoverage": 0.5787,
+        "selectiveAccuracy": 0.9737,
+        "auroc": 0.9043,
+        "auprc": 0.9415,
+        "brierScore": 0.1309,
+        "ece": 0.0862,
+        "riskCoverageCurve": [
+          {
+            "coverage": 0.198,
+            "selectiveAccuracy": 1.0,
+            "risk": 0.0
+          },
+          {
+            "coverage": 0.401,
+            "selectiveAccuracy": 0.9873,
+            "risk": 0.0127
+          },
+          {
+            "coverage": 0.599,
+            "selectiveAccuracy": 0.9661,
+            "risk": 0.0339
+          },
+          {
+            "coverage": 0.802,
+            "selectiveAccuracy": 0.8797,
+            "risk": 0.1203
+          },
+          {
+            "coverage": 1.0,
+            "selectiveAccuracy": 0.8173,
+            "risk": 0.1827
+          }
+        ],
+        "confidenceIntervals95": {
+          "explicitFpr": [
+            0.0,
+            0.0437
+          ],
+          "aiRecall": [
+            0.4831,
+            0.6624
+          ],
+          "humanRecognitionRate": [
+            0.4414,
+            0.6496
+          ],
+          "classificationCoverage": [
+            0.5089,
+            0.6455
+          ],
+          "selectiveAccuracy": [
+            0.9255,
+            0.991
+          ]
+        }
+      },
+      "passageMetrics": {
+        "documentsEvaluated": 80,
+        "passagePrecision": 0.9874,
+        "passageRecall": 0.7408,
+        "passageF1": 0.8465,
+        "meanBoundaryIoU": 0.6339
+      },
+      "mixedHeterogeneousCount": 53,
+      "mixedTotalCount": 80,
+      "mixedHeterogeneousRate": 0.6625,
+      "aiRecallCi95": [
+        0.4831,
+        0.6624
+      ],
+      "explicitFprCi95": [
+        0.0,
+        0.0437
+      ],
+      "humanRecogCi95": [
+        0.4414,
+        0.6496
+      ],
+      "latency": {
+        "meanMs": 168.76,
+        "p50Ms": 113.31,
+        "p95Ms": 562.93
+      }
+    },
+    "hybrid_510_adap256_lex013": {
+      "binary": {
+        "count": 221,
+        "humanCount": 96,
+        "aiCount": 125,
+        "tp": 77,
+        "fp": 0,
+        "tn": 55,
+        "fn": 3,
+        "abstainedHuman": 41,
+        "abstainedAi": 45,
+        "aiPrecision": 1.0,
+        "aiRecall": 0.616,
+        "aiRecallSelective": 0.9625,
+        "aiF1": 0.7624,
+        "humanRecognitionRate": 0.5729,
+        "explicitFpr": 0.0,
+        "explicitFnr": 0.024,
+        "effectiveAiMissRate": 0.384,
+        "abstentionRateOverall": 0.3891,
+        "abstentionRateHuman": 0.4271,
+        "abstentionRateAi": 0.36,
+        "classificationCoverage": 0.6109,
+        "selectiveAccuracy": 0.9778,
+        "auroc": 0.9197,
+        "auprc": 0.9509,
+        "brierScore": 0.1157,
+        "ece": 0.0748,
+        "riskCoverageCurve": [
+          {
+            "coverage": 0.1991,
+            "selectiveAccuracy": 1.0,
+            "risk": 0.0
+          },
+          {
+            "coverage": 0.3982,
+            "selectiveAccuracy": 0.9886,
+            "risk": 0.0114
+          },
+          {
+            "coverage": 0.6018,
+            "selectiveAccuracy": 0.9699,
+            "risk": 0.0301
+          },
+          {
+            "coverage": 0.8009,
+            "selectiveAccuracy": 0.8927,
+            "risk": 0.1073
+          },
+          {
+            "coverage": 1.0,
+            "selectiveAccuracy": 0.8462,
+            "risk": 0.1538
+          }
+        ],
+        "confidenceIntervals95": {
+          "explicitFpr": [
+            0.0,
+            0.0385
+          ],
+          "aiRecall": [
+            0.5285,
+            0.6966
+          ],
+          "humanRecognitionRate": [
+            0.473,
+            0.6672
+          ],
+          "classificationCoverage": [
+            0.5452,
+            0.6727
+          ],
+          "selectiveAccuracy": [
+            0.9367,
+            0.9924
+          ]
+        }
+      },
+      "passageMetrics": {
+        "documentsEvaluated": 80,
+        "passagePrecision": 0.9879,
+        "passageRecall": 0.7699,
+        "passageF1": 0.8654,
+        "meanBoundaryIoU": 0.6506
+      },
+      "mixedHeterogeneousCount": 37,
+      "mixedTotalCount": 80,
+      "mixedHeterogeneousRate": 0.4625,
+      "aiRecallCi95": [
+        0.5285,
+        0.6966
+      ],
+      "explicitFprCi95": [
+        0.0,
+        0.0385
+      ],
+      "humanRecogCi95": [
+        0.473,
+        0.6672
+      ],
+      "latency": {
+        "meanMs": 278.1,
+        "p50Ms": 172.44,
+        "p95Ms": 907.33
+      }
+    }
+  },
+  "hybridEfficiency": {
+    "totalDocWindowsRun": 426,
+    "totalPassageWindows": 527,
+    "passageWindowsReused": 246,
+    "passageWindowsNew": 281,
+    "reuseRate": 0.4668,
+    "selectiveSkippedDocs": 36,
+    "meanDocMs": 209.69,
+    "meanPassageMs": 66.77
+  },
+  "lex007Invariants": {
+    "docsChecked": 328,
+    "midWordCuts": 0,
+    "spanOverlaps": 0,
+    "losslessFailures": 0
+  }
+}

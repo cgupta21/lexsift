@@ -1,7 +1,9 @@
 {
   "protocolVersion": "phase12f2-preregistered-v1",
   "frozenAt": "2026-12-07T10:07:00Z",
-  "baseCommitSha": "7d63cfcc6bb2826b0b70d48ca24abe86bb8fa6cc",
+  "baseProductionCommitSha": "7d63cfcc6bb2826b0b70d48ca24abe86bb8fa6cc",
+  "candidateCommitSha": "12bca26ee58b54ee78bcce0e0ee1db59ccfe7a03",
+  "candidateBranch": "research/phase12f1b-hybrid-candidate",
   "model": {
     "id": "fakespot-ai/roberta-base-ai-text-detection-v1",
     "revision": "f9cdb14d1f8b105f597d80fa7b56f20c6ea0e9db",
@@ -18,8 +20,16 @@
   "candidateConfiguration": {
     "id": "hybrid_510_adap256_lex013",
     "preprocessing": "clean_markdown_lex013 + clean_text_lex013",
-    "documentWindows": { "contentTokens": 510, "overlapTokens": 64, "maxWindows": 120 },
-    "passageWindows": { "mode": "adaptive_paragraph", "contentTokens": 256, "overlapTokens": 0 },
+    "documentWindows": {
+      "contentTokens": 510,
+      "overlapTokens": 64,
+      "maxWindows": 120
+    },
+    "passageWindows": {
+      "mode": "adaptive_paragraph",
+      "contentTokens": 256,
+      "overlapTokens": 0
+    },
     "sourceMapping": "LEX-007 word-boundary-snapped monotonic resolver",
     "windowReuse": true,
     "selectiveSkipBelowMinWords": true
@@ -34,10 +44,14 @@
     "minCoverageRatio": 0.75
   },
   "frozenHoldoutManifest": {
+    "manifestVersion": "phase12f-holdout-v1.0.0",
     "path": "research/datasets/phase12f_holdout/manifest.json",
-    "manifestSha256": "011e23a42935be1337dbdb490f80c37d87b5d16a7dcadf55ed4ee50ee921b6f3",
+    "manifestSha256": "768833474e0b982841b788414367373fca47970064ee47c311fe65bb61648a12",
     "eligibleHumanSha256": "d513f94fe657f47efebc9c3b736d0a7420de358fcd87e215817cfad9608fed16",
-    "eligibleHumanCount": 667
+    "eligibleHumanCount": 667,
+    "eligibleAiAndDerivativeSha256": "459b4f5675dec125f66f1033b6b86ef4ee312954022a02472156ff3ba65be2a4",
+    "eligibleAiAndDerivativeCount": 700,
+    "totalHoldoutCount": 1367
   },
   "reportingAndIntervals": {
     "reportBothAllInputAndEligibleLength": true,
@@ -48,13 +62,13 @@
   "acceptanceCriteria": {
     "generalDetectionQuality": {
       "explicitHumanFprMax": 0.02,
-      "documentAiRecallMinEligibleLength": 0.60,
+      "documentAiRecallMinEligibleLength": 0.6,
       "humanRecognitionRateMin": 0.55,
-      "aurocMin": 0.90
+      "aurocMin": 0.9
     },
     "passageLocalizationImprovement": {
-      "passageF1Min": 0.80,
-      "boundaryIouMin": 0.60,
+      "passageF1Min": 0.8,
+      "boundaryIouMin": 0.6,
       "sourceMappingDefectsMax": 0
     },
     "experimentalBetaEligibility": {

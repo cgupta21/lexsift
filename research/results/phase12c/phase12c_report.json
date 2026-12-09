@@ -1,0 +1,552 @@
+{
+  "baseline": {
+    "name": "W510_O64_fixed_cov",
+    "segmentation": "fixed",
+    "windowTokens": 510,
+    "overlapTokens": 64,
+    "aggregation": "cov_logit_platt",
+    "binary": {
+      "count": 147,
+      "humanCount": 56,
+      "aiCount": 91,
+      "tp": 44,
+      "fp": 0,
+      "tn": 32,
+      "fn": 3,
+      "abstainedHuman": 24,
+      "abstainedAi": 44,
+      "aiPrecision": 1.0,
+      "aiRecall": 0.4835,
+      "aiRecallSelective": 0.9362,
+      "aiF1": 0.6519,
+      "humanRecognitionRate": 0.5714,
+      "explicitFpr": 0.0,
+      "explicitFnr": 0.033,
+      "effectiveAiMissRate": 0.5165,
+      "abstentionRateOverall": 0.4626,
+      "abstentionRateHuman": 0.4286,
+      "abstentionRateAi": 0.4835,
+      "classificationCoverage": 0.5374,
+      "selectiveAccuracy": 0.962,
+      "auroc": 0.9436,
+      "auprc": 0.9683,
+      "brierScore": 0.0997,
+      "ece": 0.0929,
+      "riskCoverageCurve": [
+        {
+          "coverage": 0.2014,
+          "selectiveAccuracy": 1.0,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.4028,
+          "selectiveAccuracy": 1.0,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.5972,
+          "selectiveAccuracy": 0.9767,
+          "risk": 0.0233
+        },
+        {
+          "coverage": 0.7986,
+          "selectiveAccuracy": 0.913,
+          "risk": 0.087
+        },
+        {
+          "coverage": 1.0,
+          "selectiveAccuracy": 0.8681,
+          "risk": 0.1319
+        }
+      ],
+      "confidenceIntervals95": {
+        "explicitFpr": [
+          0.0,
+          0.0642
+        ],
+        "aiRecall": [
+          0.3836,
+          0.5848
+        ],
+        "humanRecognitionRate": [
+          0.4414,
+          0.6923
+        ],
+        "classificationCoverage": [
+          0.4569,
+          0.616
+        ],
+        "selectiveAccuracy": [
+          0.8942,
+          0.987
+        ]
+      }
+    },
+    "mixedAuthorship": {
+      "count": 60,
+      "aiLikeCount": 18,
+      "humanLikeCount": 8,
+      "uncertainCount": 34,
+      "heterogeneousFlagRate": 0.2333,
+      "abstentionRate": 0.5667,
+      "meanCalibratedAiProb": 0.7842
+    },
+    "passageMetrics": {
+      "documentsEvaluated": 60,
+      "passagePrecision": 0.7082,
+      "passageRecall": 0.537,
+      "passageF1": 0.6108,
+      "meanBoundaryIoU": 0.3685
+    },
+    "meanLatencyMs": 225.42,
+    "maxLatencyMs": 1965.35,
+    "totalWindows": 288,
+    "meanWindows": 1.41,
+    "rssMb": 343.06
+  },
+  "adaptive256": {
+    "name": "W256_O0_adap_cov",
+    "segmentation": "adaptive",
+    "windowTokens": 256,
+    "overlapTokens": 0,
+    "aggregation": "cov_logit_platt",
+    "binary": {
+      "count": 147,
+      "humanCount": 56,
+      "aiCount": 91,
+      "tp": 43,
+      "fp": 0,
+      "tn": 32,
+      "fn": 3,
+      "abstainedHuman": 24,
+      "abstainedAi": 45,
+      "aiPrecision": 1.0,
+      "aiRecall": 0.4725,
+      "aiRecallSelective": 0.9348,
+      "aiF1": 0.6418,
+      "humanRecognitionRate": 0.5714,
+      "explicitFpr": 0.0,
+      "explicitFnr": 0.033,
+      "effectiveAiMissRate": 0.5275,
+      "abstentionRateOverall": 0.4694,
+      "abstentionRateHuman": 0.4286,
+      "abstentionRateAi": 0.4945,
+      "classificationCoverage": 0.5306,
+      "selectiveAccuracy": 0.9615,
+      "auroc": 0.9436,
+      "auprc": 0.9683,
+      "brierScore": 0.0997,
+      "ece": 0.093,
+      "riskCoverageCurve": [
+        {
+          "coverage": 0.2014,
+          "selectiveAccuracy": 1.0,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.4028,
+          "selectiveAccuracy": 1.0,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.5972,
+          "selectiveAccuracy": 0.9767,
+          "risk": 0.0233
+        },
+        {
+          "coverage": 0.7986,
+          "selectiveAccuracy": 0.913,
+          "risk": 0.087
+        },
+        {
+          "coverage": 1.0,
+          "selectiveAccuracy": 0.8681,
+          "risk": 0.1319
+        }
+      ],
+      "confidenceIntervals95": {
+        "explicitFpr": [
+          0.0,
+          0.0642
+        ],
+        "aiRecall": [
+          0.3732,
+          0.5741
+        ],
+        "humanRecognitionRate": [
+          0.4414,
+          0.6923
+        ],
+        "classificationCoverage": [
+          0.4502,
+          0.6095
+        ],
+        "selectiveAccuracy": [
+          0.8929,
+          0.9868
+        ]
+      }
+    },
+    "mixedAuthorship": {
+      "count": 60,
+      "aiLikeCount": 4,
+      "humanLikeCount": 9,
+      "uncertainCount": 47,
+      "heterogeneousFlagRate": 0.6833,
+      "abstentionRate": 0.7833,
+      "meanCalibratedAiProb": 0.6122
+    },
+    "passageMetrics": {
+      "documentsEvaluated": 60,
+      "passagePrecision": 0.981,
+      "passageRecall": 0.5653,
+      "passageF1": 0.7173,
+      "meanBoundaryIoU": 0.5646
+    },
+    "meanLatencyMs": 203.02,
+    "maxLatencyMs": 1906.71,
+    "totalWindows": 366,
+    "meanWindows": 1.79,
+    "rssMb": 344.71,
+    "pairedVsBaseline": {
+      "aiRecallDiff95CI": [
+        -0.0338,
+        0.0
+      ],
+      "explicitFprDiff95CI": [
+        0.0,
+        0.0
+      ],
+      "aiF1Diff95CI": [
+        -0.0307,
+        0.0
+      ],
+      "boundaryIoUDiff95CI": [
+        0.1098,
+        0.2953
+      ]
+    }
+  },
+  "mixedAuthorshipDiagnostics": [
+    {
+      "scenario": "prop_10pct_human_first",
+      "config": "W510_O64_fixed_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_10pct_human_first",
+      "config": "W256_O0_para_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_10pct_human_first",
+      "config": "W256_O0_para_het",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_10pct_ai_first",
+      "config": "W510_O64_fixed_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_10pct_ai_first",
+      "config": "W256_O0_para_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_10pct_ai_first",
+      "config": "W256_O0_para_het",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_25pct_human_first",
+      "config": "W510_O64_fixed_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_25pct_human_first",
+      "config": "W256_O0_para_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_25pct_human_first",
+      "config": "W256_O0_para_het",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_25pct_ai_first",
+      "config": "W510_O64_fixed_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_25pct_ai_first",
+      "config": "W256_O0_para_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_25pct_ai_first",
+      "config": "W256_O0_para_het",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.0316,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_50pct_human_first",
+      "config": "W510_O64_fixed_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.1028,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_50pct_human_first",
+      "config": "W256_O0_para_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.1028,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_50pct_human_first",
+      "config": "W256_O0_para_het",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.1028,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_50pct_ai_first",
+      "config": "W510_O64_fixed_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.1028,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_50pct_ai_first",
+      "config": "W256_O0_para_cov",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.1028,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_50pct_ai_first",
+      "config": "W256_O0_para_het",
+      "classification": "Human-like",
+      "calibratedAiProb": 0.1028,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_75pct_human_first",
+      "config": "W510_O64_fixed_cov",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.5066,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_75pct_human_first",
+      "config": "W256_O0_para_cov",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.5066,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_75pct_human_first",
+      "config": "W256_O0_para_het",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.5066,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_75pct_ai_first",
+      "config": "W510_O64_fixed_cov",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.5066,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_75pct_ai_first",
+      "config": "W256_O0_para_cov",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.5066,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_75pct_ai_first",
+      "config": "W256_O0_para_het",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.5066,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_90pct_human_first",
+      "config": "W510_O64_fixed_cov",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.7965,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_90pct_human_first",
+      "config": "W256_O0_para_cov",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.7965,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_90pct_human_first",
+      "config": "W256_O0_para_het",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.7965,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_90pct_ai_first",
+      "config": "W510_O64_fixed_cov",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.7965,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_90pct_ai_first",
+      "config": "W256_O0_para_cov",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.7965,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "prop_90pct_ai_first",
+      "config": "W256_O0_para_het",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.7965,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "alternating_paragraphs",
+      "config": "W510_O64_fixed_cov",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.9604,
+      "heterogeneous": false,
+      "passageF1": 0.0,
+      "boundaryIoU": 0.0
+    },
+    {
+      "scenario": "alternating_paragraphs",
+      "config": "W256_O0_para_cov",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.659,
+      "heterogeneous": true,
+      "passageF1": 0.685,
+      "boundaryIoU": 0.5209
+    },
+    {
+      "scenario": "alternating_paragraphs",
+      "config": "W256_O0_para_het",
+      "classification": "Uncertain",
+      "calibratedAiProb": 0.659,
+      "heterogeneous": true,
+      "passageF1": 0.685,
+      "boundaryIoU": 0.5209
+    }
+  ],
+  "shortTextDiagnostics": {
+    "lt50w": {
+      "count": 60,
+      "validationErrors": 1,
+      "singleWindowRate": 0.9833,
+      "abstentionRate": 1.0,
+      "meanProbByCategory": {
+        "human": 0.1322,
+        "raw_ai": 0.5456
+      }
+    },
+    "w50_99": {
+      "count": 100,
+      "validationErrors": 2,
+      "singleWindowRate": 0.98,
+      "abstentionRate": 0.39,
+      "meanProbByCategory": {
+        "human": 0.2796,
+        "paraphrased_ai": 0.7959,
+        "raw_ai": 0.8542
+      }
+    }
+  }
+}

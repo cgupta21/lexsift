@@ -1,0 +1,72 @@
+{
+  "protocolFrozen": "phase13e2-preregistered-v1",
+  "manifestStatus": "FROZEN_UNTOUCHED_FOR_PHASE_13E2",
+  "totalHoldoutRecords": 1998,
+  "checksums": {
+    "candidateModelInt8": {
+      "sha256": "89d65df4c6707ebead24da3f92e994af25b77fcdf3ad2153a192d7d261d0bb6c",
+      "bytes": 125487506
+    },
+    "candidateTokenizer": {
+      "sha256": "ebea7a057f31d0c355148f865d22538337d0209d3abf1b21a0336879bf927308",
+      "bytes": 3558896
+    },
+    "productionModelInt8": {
+      "sha256": "b2302357b2e704b66ac5133032169d55b39cf88d068c3244388dab29b22dc051",
+      "bytes": 125487506
+    },
+    "experimentalWorkerTs": {
+      "sha256": "76809364678474da78ceafee40b108ccd8107c3b41a3141a1caaaa982430a6fa"
+    },
+    "experimentalEngineTs": {
+      "sha256": "0a7cd52d5d513fc41332f387c9434f29fcf6757894b2acd81a6bc06975619a13"
+    },
+    "validationProtocol13e": {
+      "sha256": "93ba2051669829c667a10996b0fcea1b799e115f063291f7521f621235023445"
+    },
+    "holdoutManifest": {
+      "sha256": "c26e95f46f2c55a023c78fa8c86d54087fc03dee4b11915aee85ffc9199b2530"
+    }
+  },
+  "calibrationVerified": {
+    "method": "platt",
+    "plattCoef": 0.558691,
+    "plattIntercept": -0.941237,
+    "thrHumanLike": 0.6022,
+    "thrAiLike": 0.9117,
+    "minRecommendedWords": 50
+  },
+  "manifestArtifactsVerified": {
+    "phase13e_human.jsonl": {
+      "records": 1200,
+      "bytes": 2662389,
+      "sha256": "06f6af4b82a9bd8151c5eb04af34c82db387a17543eb5ea48c96350e754f9e43",
+      "verified": true
+    },
+    "phase13e_ai.jsonl": {
+      "records": 598,
+      "bytes": 954451,
+      "sha256": "ce0a48d03997dac2faca7d157cdb0d1e6dd528ba07a7f047b857fb06babb3b17",
+      "verified": true
+    },
+    "phase13e_ai_assisted.jsonl": {
+      "records": 100,
+      "bytes": 411584,
+      "sha256": "aeb0684a4bfd2e343467b78c647daaddb2316c19b6a2c7dc556813257f6b84e7",
+      "verified": true
+    },
+    "phase13e_mixed.jsonl": {
+      "records": 100,
+      "bytes": 180484,
+      "sha256": "fd496a512eb7c194dcfe3e89e01100b248aa229c9ff0019d8074ceaa68196c61",
+      "verified": true
+    }
+  },
+  "lineageIsolation": {
+    "priorFilesChecked": 23,
+    "textHashCollisions": 0,
+    "secondaryLineageKeyCollisions": 0,
+    "isolated": true
+  },
+  "noPreviousInferenceOnHoldout": true
+}

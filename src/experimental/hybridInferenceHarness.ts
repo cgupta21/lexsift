@@ -370,10 +370,11 @@ export function describeHybridGuidance(opts: {
   extractionDegraded?: boolean;
   errorCode?: string | null;
   errorMessage?: string | null;
+  calibration?: typeof PRIMARY_CALIBRATION_CONFIG;
 }): HybridExplanation {
   const scoreDisclaimer =
     'Calibrated likelihood scores (0.00–1.00) reflect model confidence on English prose, not the percentage of AI-written words in the document.';
-  const { thrAiLike, thrHumanLike, minRecommendedWords } = PRIMARY_CALIBRATION_CONFIG;
+  const { thrAiLike, thrHumanLike, minRecommendedWords } = opts.calibration ?? PRIMARY_CALIBRATION_CONFIG;
 
   if (opts.errorCode === 'INVALID_INPUT') {
     return {
@@ -478,8 +479,12 @@ export async function runHybridDocumentInference(options: {
   tokenizer: HybridTokenizerLike;
   runWindow: WindowLogitsRunner;
   signal?: AbortSignal;
+  calibration?: typeof PRIMARY_CALIBRATION_CONFIG;
+  passageCalibration?: typeof PRIMARY_CALIBRATION_CONFIG;
 }): Promise<HybridInferenceResult> {
   const { rawText, tokenizer, runWindow, signal } = options;
+  const calCfg = options.calibration ?? PRIMARY_CALIBRATION_CONFIG;
+  const pasCalCfg = options.passageCalibration ?? calCfg;
   if (!rawText.trim()) {
     return {
       error: 'Input text cannot be empty.',
@@ -565,7 +570,7 @@ export async function runHybridDocumentInference(options: {
     aggA += (docLogits[i]![1] * (weights[i] ?? 0)) / wSum;
   }
 
-  const docProb = applyPlattCalibration(aggH, aggA, PRIMARY_CALIBRATION_CONFIG);
+  const docProb = applyPlattCalibration(aggH, aggA, calCfg);
   const coveredTokens = new Set<number>();
   for (const w of docWins) {
     for (let t = w.tokenStart; t < w.tokenEnd; t += 1) coveredTokens.add(t);
@@ -573,13 +578,13 @@ export async function runHybridDocumentInference(options: {
   const coverageRatio = fullIds.length > 0 ? coveredTokens.size / fullIds.length : 0;
 
   let docClass: ClassificationLabel =
-    docProb >= PRIMARY_CALIBRATION_CONFIG.thrAiLike
+    docProb >= calCfg.thrAiLike
       ? 'AI-like'
-      : docProb <= PRIMARY_CALIBRATION_CONFIG.thrHumanLike
+      : docProb <= calCfg.thrHumanLike
         ? 'Human-like'
         : 'Uncertain';
 
-  if (wordCount < PRIMARY_CALIBRATION_CONFIG.minRecommendedWords || coverageRatio < 0.75) {
+  if (wordCount < calCfg.minRecommendedWords || coverageRatio < 0.75) {
     docClass = 'Uncertain';
   }
 
@@ -588,7 +593,7 @@ export async function runHybridDocumentInference(options: {
   let selectiveSkipped = false;
   const passages: PassageEvidence[] = [];
 
-  if (wordCount < PRIMARY_CALIBRATION_CONFIG.minRecommendedWords) {
+  if (wordCount < calCfg.minRecommendedWords) {
     selectiveSkipped = true;
   } else {
     const { windows: pasWins, totalTokens: pasTotal } = buildAdaptivePassageWindowsLex013(tokenizer, rawText, 256);
@@ -604,13 +609,13 @@ export async function runHybridDocumentInference(options: {
         logitCache.set(key, lg);
         passageWindowsNew += 1;
       }
-      const pProb = applyPlattCalibration(lg[0], lg[1], PRIMARY_CALIBRATION_CONFIG);
+      const pProb = applyPlattCalibration(lg[0], lg[1], calCfg);
       const pClass: ClassificationLabel =
         pw.tokenIds.length < MIN_CONFIDENT_WINDOW_TOKENS
           ? 'Uncertain'
-          : pProb >= PRIMARY_CALIBRATION_CONFIG.thrAiLike
+          : pProb >= pasCalCfg.thrAiLike
             ? 'AI-like'
-            : pProb <= PRIMARY_CALIBRATION_CONFIG.thrHumanLike
+            : pProb <= pasCalCfg.thrHumanLike
               ? 'Human-like'
               : 'Uncertain';
       const [sOff, eOff] = mapWindowToSourceOffsetsLex007(
@@ -627,11 +632,14 @@ export async function runHybridDocumentInference(options: {
         tokenStart: pw.tokenStart,
         tokenEnd: pw.tokenEnd,
         tokenCount: pw.tokenIds.length,
+        uniqueTokenWeight: pw.tokenIds.length,
         startOffset: sOff,
         endOffset: eOff,
+        text: rawText.slice(sOff, eOff),
         aiProbability: Math.round(pProb * 10000) / 10000,
         classification: pClass,
-        textPreview: rawText.slice(sOff, eOff).slice(0, 120),
+        uncertain: pClass === 'Uncertain',
+        shortWindow: pw.tokenIds.length < MIN_CONFIDENT_WINDOW_TOKENS,
       });
     }
   }
@@ -663,6 +671,7 @@ export async function runHybridDocumentInference(options: {
       wordCount,
       heterogeneous,
       coverageRatio,
+      calibration: calCfg,
     }),
   };
 }

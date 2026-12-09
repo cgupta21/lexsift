@@ -1,0 +1,15 @@
+{
+  "status": "ARCHIVED_EVALUATED_HOLDOUT_PHASE13E",
+  "doNotReuseForTrainingOrCalibration": true,
+  "lockedAt": "2026-12-08T12:13:37.809938+00:00",
+  "recommendation": "NO-GO",
+  "artifacts": {
+    "research/datasets/phase13e_holdout/manifest.json": "c26e95f46f2c55a023c78fa8c86d54087fc03dee4b11915aee85ffc9199b2530",
+    "research/datasets/phase13e_holdout/phase13e_human.jsonl": "06f6af4b82a9bd8151c5eb04af34c82db387a17543eb5ea48c96350e754f9e43",
+    "research/datasets/phase13e_holdout/phase13e_ai.jsonl": "ce0a48d03997dac2faca7d157cdb0d1e6dd528ba07a7f047b857fb06babb3b17",
+    "research/datasets/phase13e_holdout/phase13e_ai_assisted.jsonl": "aeb0684a4bfd2e343467b78c647daaddb2316c19b6a2c7dc556813257f6b84e7",
+    "research/datasets/phase13e_holdout/phase13e_mixed.jsonl": "fd496a512eb7c194dcfe3e89e01100b248aa229c9ff0019d8074ceaa68196c61",
+    "research/results/phase13e2/phase13e2_report.json": "e2335b4044369854f7f2fb38be3f19c95ab3a651ddb5bc785c49a525662deeee",
+    "research/results/phase13e2/checkpoints/paired_browser_eval.jsonl": "3d880d4e60ff8da3a144512eb9a3cf8beb5a99e467f489f40a97d727aee44c13"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "plattCoef": 0.5552,
+  "plattIntercept": -0.8457,
+  "devFixtures": [
+    {
+      "id": "short_human_lt50",
+      "tokenCount": 20,
+      "rawLogits": [
+        -1.327115,
+        0.949412
+      ],
+      "margin": 2.276527,
+      "pyCalibratedProb": 0.603059,
+      "plattSlopeAtProb": 0.132903
+    },
+    {
+      "id": "markdown_cleaning",
+      "tokenCount": 24,
+      "rawLogits": [
+        2.123204,
+        -2.97398
+      ],
+      "margin": -5.097185,
+      "pyCalibratedProb": 0.024707,
+      "plattSlopeAtProb": 0.013378
+    },
+    {
+      "id": "unicode_smart_quotes",
+      "tokenCount": 34,
+      "rawLogits": [
+        0.70432,
+        -1.362485
+      ],
+      "margin": -2.066804,
+      "pyCalibratedProb": 0.11992,
+      "plattSlopeAtProb": 0.058595
+    },
+    {
+      "id": "medium_human_50_149",
+      "tokenCount": 97,
+      "rawLogits": [
+        -3.947543,
+        4.303955
+      ],
+      "margin": 8.251497,
+      "pyCalibratedProb": 0.976696,
+      "plattSlopeAtProb": 0.012637
+    },
+    {
+      "id": "long_ai_style_ge150",
+      "tokenCount": 160,
+      "rawLogits": [
+        -4.488856,
+        4.96303
+      ],
+      "margin": 9.451886,
+      "pyCalibratedProb": 0.987895,
+      "plattSlopeAtProb": 0.006639
+    },
+    {
+      "id": "truncated_gt512_tokens",
+      "tokenCount": 510,
+      "rawLogits": [
+        -4.339306,
+        4.752661
+      ],
+      "margin": 9.091967,
+      "pyCalibratedProb": 0.985257,
+      "plattSlopeAtProb": 0.008064
+    }
+  ],
+  "finding": "Sigmoid derivative p*(1-p) peaks at p=0.5 (slope ~0.1388 per unit margin), whereas at tails (p=0.9879 or p=0.0247) slope is ~0.0066\u20130.0134. Thus identical ~0.05\u20130.15 WASM INT8 SIMD vs x86 CPU INT8 logit rounding produces <=0.0033 prob delta at tails and up to ~0.0462 near p=0.5."
+}

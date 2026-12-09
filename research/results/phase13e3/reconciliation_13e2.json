@@ -1,0 +1,50 @@
+{
+  "denominatorsVerified": {
+    "overallBinaryTotal": 1798,
+    "overallHuman": 1200,
+    "overallAi": 598,
+    "eligibleBinaryTotal": 1798,
+    "eligibleMatchReason": "All 1,798 Phase 13E binary records had word_count >= 50 (minWords=55 human, 57 AI)."
+  },
+  "coverageFormulaVerified": {
+    "decided": 1704,
+    "total": 1798,
+    "computedCoverage": 0.9477,
+    "reportedCoverage": 0.9477
+  },
+  "falseHumanHighlightRateDefinition": {
+    "observed": 0.6299,
+    "definition": "Total ground-truth human characters overlapped by predicted AI-like passage windows divided by total ground-truth human characters across the 100 mixed_authorship documents.",
+    "rootCause": "Adaptive 256-token passage windows + aggressive thrAiLike=0.9117 frequently span or bleed across human/AI boundaries and highlight human-adjacent or human-only segments."
+  },
+  "groupedFprMethodology": {
+    "method": "2,000-resample cluster bootstrap grouped by author_id (1,072 clusters across 1,200 human records)",
+    "reportedClusterCi95": [
+      0.0125,
+      0.0285
+    ],
+    "reportedWilsonCi95": [
+      0.0135,
+      0.0296
+    ]
+  },
+  "candidateSnapshotRecorded": {
+    "workerSha256": "76809364678474da78ceafee40b108ccd8107c3b41a3141a1caaaa982430a6fa",
+    "engineSha256": "0a7cd52d5d513fc41332f387c9434f29fcf6757894b2acd81a6bc06975619a13",
+    "modelSha256": "89d65df4c6707ebead24da3f92e994af25b77fcdf3ad2153a192d7d261d0bb6c",
+    "tokenizerSha256": "ebea7a057f31d0c355148f865d22538337d0209d3abf1b21a0336879bf927308"
+  },
+  "devSafetyPowerAssessment": {
+    "calHumanCount": 262,
+    "devEvalHumanCount": 283,
+    "zeroFpUpperWilsonAtDevEval": 0.0134,
+    "oneFpUpperWilsonAtDevEval": 0.0197,
+    "twoFpUpperWilsonAtDevEval": 0.0254,
+    "adequateFor1PctFprGate": false,
+    "recommendedAdditionalHumanSafetyDev": 600,
+    "combinedDevHumanWithTarget": 883,
+    "zeroFpUpperWilsonCombined": 0.0043,
+    "twoFpUpperWilsonCombined": 0.0082,
+    "fourFpUpperWilsonCombined": 0.0116
+  }
+}

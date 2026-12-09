@@ -1,0 +1,665 @@
+{
+  "documentThresholdResearch": {
+    "deployedFakespotInt8_combinedDev": {
+      "total": 1369,
+      "humanCount": 883,
+      "aiCount": 486,
+      "tp": 363,
+      "fp": 0,
+      "tn": 686,
+      "fn": 5,
+      "aiRecall": 0.7469,
+      "humanRecognition": 0.7769,
+      "explicitFpr": 0.0,
+      "fprWilsonCi95": [
+        0.0,
+        0.0043
+      ],
+      "coverage": 0.7699,
+      "selectiveAccuracy": 0.9953
+    },
+    "candidates": {
+      "original_T2_seed2_int8": {
+        "thrHuman": 0.6022,
+        "thrAi": 0.9117,
+        "requireMinWindow": null,
+        "calFit": {
+          "total": 571,
+          "humanCount": 262,
+          "aiCount": 309,
+          "tp": 264,
+          "fp": 1,
+          "tn": 205,
+          "fn": 2,
+          "aiRecall": 0.8544,
+          "humanRecognition": 0.7824,
+          "explicitFpr": 0.0038,
+          "fprWilsonCi95": [
+            0.0007,
+            0.0213
+          ],
+          "coverage": 0.8266,
+          "selectiveAccuracy": 0.9936
+        },
+        "devEval": {
+          "total": 569,
+          "humanCount": 283,
+          "aiCount": 286,
+          "tp": 257,
+          "fp": 2,
+          "tn": 231,
+          "fn": 5,
+          "aiRecall": 0.8986,
+          "humanRecognition": 0.8163,
+          "explicitFpr": 0.0071,
+          "fprWilsonCi95": [
+            0.0019,
+            0.0254
+          ],
+          "coverage": 0.8699,
+          "selectiveAccuracy": 0.9859
+        },
+        "safetyDev": {
+          "total": 800,
+          "humanCount": 600,
+          "aiCount": 200,
+          "tp": 200,
+          "fp": 6,
+          "tn": 579,
+          "fn": 0,
+          "aiRecall": 1.0,
+          "humanRecognition": 0.965,
+          "explicitFpr": 0.01,
+          "fprWilsonCi95": [
+            0.0046,
+            0.0216
+          ],
+          "coverage": 0.9812,
+          "selectiveAccuracy": 0.9924
+        },
+        "combinedDev": {
+          "total": 1369,
+          "humanCount": 883,
+          "aiCount": 486,
+          "tp": 457,
+          "fp": 8,
+          "tn": 810,
+          "fn": 5,
+          "aiRecall": 0.9403,
+          "humanRecognition": 0.9173,
+          "explicitFpr": 0.0091,
+          "fprWilsonCi95": [
+            0.0046,
+            0.0178
+          ],
+          "coverage": 0.935,
+          "selectiveAccuracy": 0.9898
+        }
+      },
+      "C1_thrH50_thrAi95": {
+        "thrHuman": 0.5,
+        "thrAi": 0.95,
+        "requireMinWindow": null,
+        "calFit": {
+          "total": 571,
+          "humanCount": 262,
+          "aiCount": 309,
+          "tp": 259,
+          "fp": 1,
+          "tn": 201,
+          "fn": 2,
+          "aiRecall": 0.8382,
+          "humanRecognition": 0.7672,
+          "explicitFpr": 0.0038,
+          "fprWilsonCi95": [
+            0.0007,
+            0.0213
+          ],
+          "coverage": 0.8109,
+          "selectiveAccuracy": 0.9935
+        },
+        "devEval": {
+          "total": 569,
+          "humanCount": 283,
+          "aiCount": 286,
+          "tp": 253,
+          "fp": 0,
+          "tn": 228,
+          "fn": 4,
+          "aiRecall": 0.8846,
+          "humanRecognition": 0.8057,
+          "explicitFpr": 0.0,
+          "fprWilsonCi95": [
+            0.0,
+            0.0134
+          ],
+          "coverage": 0.8524,
+          "selectiveAccuracy": 0.9918
+        },
+        "safetyDev": {
+          "total": 800,
+          "humanCount": 600,
+          "aiCount": 200,
+          "tp": 200,
+          "fp": 3,
+          "tn": 569,
+          "fn": 0,
+          "aiRecall": 1.0,
+          "humanRecognition": 0.9483,
+          "explicitFpr": 0.005,
+          "fprWilsonCi95": [
+            0.0017,
+            0.0146
+          ],
+          "coverage": 0.965,
+          "selectiveAccuracy": 0.9961
+        },
+        "combinedDev": {
+          "total": 1369,
+          "humanCount": 883,
+          "aiCount": 486,
+          "tp": 453,
+          "fp": 3,
+          "tn": 797,
+          "fn": 4,
+          "aiRecall": 0.9321,
+          "humanRecognition": 0.9026,
+          "explicitFpr": 0.0034,
+          "fprWilsonCi95": [
+            0.0012,
+            0.0099
+          ],
+          "coverage": 0.9182,
+          "selectiveAccuracy": 0.9944
+        }
+      },
+      "C2_thrH50_thrAi97": {
+        "thrHuman": 0.5,
+        "thrAi": 0.97,
+        "requireMinWindow": null,
+        "calFit": {
+          "total": 571,
+          "humanCount": 262,
+          "aiCount": 309,
+          "tp": 250,
+          "fp": 1,
+          "tn": 201,
+          "fn": 2,
+          "aiRecall": 0.8091,
+          "humanRecognition": 0.7672,
+          "explicitFpr": 0.0038,
+          "fprWilsonCi95": [
+            0.0007,
+            0.0213
+          ],
+          "coverage": 0.7951,
+          "selectiveAccuracy": 0.9934
+        },
+        "devEval": {
+          "total": 569,
+          "humanCount": 283,
+          "aiCount": 286,
+          "tp": 249,
+          "fp": 0,
+          "tn": 228,
+          "fn": 4,
+          "aiRecall": 0.8706,
+          "humanRecognition": 0.8057,
+          "explicitFpr": 0.0,
+          "fprWilsonCi95": [
+            0.0,
+            0.0134
+          ],
+          "coverage": 0.8453,
+          "selectiveAccuracy": 0.9917
+        },
+        "safetyDev": {
+          "total": 800,
+          "humanCount": 600,
+          "aiCount": 200,
+          "tp": 198,
+          "fp": 2,
+          "tn": 569,
+          "fn": 0,
+          "aiRecall": 0.99,
+          "humanRecognition": 0.9483,
+          "explicitFpr": 0.0033,
+          "fprWilsonCi95": [
+            0.0009,
+            0.0121
+          ],
+          "coverage": 0.9613,
+          "selectiveAccuracy": 0.9974
+        },
+        "combinedDev": {
+          "total": 1369,
+          "humanCount": 883,
+          "aiCount": 486,
+          "tp": 447,
+          "fp": 2,
+          "tn": 797,
+          "fn": 4,
+          "aiRecall": 0.9198,
+          "humanRecognition": 0.9026,
+          "explicitFpr": 0.0023,
+          "fprWilsonCi95": [
+            0.0006,
+            0.0082
+          ],
+          "coverage": 0.9131,
+          "selectiveAccuracy": 0.9952
+        }
+      },
+      "C3_thrH50_thrAi9769": {
+        "thrHuman": 0.5,
+        "thrAi": 0.9769,
+        "requireMinWindow": null,
+        "calFit": {
+          "total": 571,
+          "humanCount": 262,
+          "aiCount": 309,
+          "tp": 245,
+          "fp": 0,
+          "tn": 201,
+          "fn": 2,
+          "aiRecall": 0.7929,
+          "humanRecognition": 0.7672,
+          "explicitFpr": 0.0,
+          "fprWilsonCi95": [
+            0.0,
+            0.0145
+          ],
+          "coverage": 0.7846,
+          "selectiveAccuracy": 0.9955
+        },
+        "devEval": {
+          "total": 569,
+          "humanCount": 283,
+          "aiCount": 286,
+          "tp": 244,
+          "fp": 0,
+          "tn": 228,
+          "fn": 4,
+          "aiRecall": 0.8531,
+          "humanRecognition": 0.8057,
+          "explicitFpr": 0.0,
+          "fprWilsonCi95": [
+            0.0,
+            0.0134
+          ],
+          "coverage": 0.8366,
+          "selectiveAccuracy": 0.9916
+        },
+        "safetyDev": {
+          "total": 800,
+          "humanCount": 600,
+          "aiCount": 200,
+          "tp": 197,
+          "fp": 2,
+          "tn": 569,
+          "fn": 0,
+          "aiRecall": 0.985,
+          "humanRecognition": 0.9483,
+          "explicitFpr": 0.0033,
+          "fprWilsonCi95": [
+            0.0009,
+            0.0121
+          ],
+          "coverage": 0.96,
+          "selectiveAccuracy": 0.9974
+        },
+        "combinedDev": {
+          "total": 1369,
+          "humanCount": 883,
+          "aiCount": 486,
+          "tp": 441,
+          "fp": 2,
+          "tn": 797,
+          "fn": 4,
+          "aiRecall": 0.9074,
+          "humanRecognition": 0.9026,
+          "explicitFpr": 0.0023,
+          "fprWilsonCi95": [
+            0.0006,
+            0.0082
+          ],
+          "coverage": 0.9087,
+          "selectiveAccuracy": 0.9952
+        }
+      },
+      "C4_thrH40_thrAi9850": {
+        "thrHuman": 0.4,
+        "thrAi": 0.985,
+        "requireMinWindow": null,
+        "calFit": {
+          "total": 571,
+          "humanCount": 262,
+          "aiCount": 309,
+          "tp": 236,
+          "fp": 0,
+          "tn": 196,
+          "fn": 1,
+          "aiRecall": 0.7638,
+          "humanRecognition": 0.7481,
+          "explicitFpr": 0.0,
+          "fprWilsonCi95": [
+            0.0,
+            0.0145
+          ],
+          "coverage": 0.7583,
+          "selectiveAccuracy": 0.9977
+        },
+        "devEval": {
+          "total": 569,
+          "humanCount": 283,
+          "aiCount": 286,
+          "tp": 221,
+          "fp": 0,
+          "tn": 221,
+          "fn": 4,
+          "aiRecall": 0.7727,
+          "humanRecognition": 0.7809,
+          "explicitFpr": 0.0,
+          "fprWilsonCi95": [
+            0.0,
+            0.0134
+          ],
+          "coverage": 0.7838,
+          "selectiveAccuracy": 0.991
+        },
+        "safetyDev": {
+          "total": 800,
+          "humanCount": 600,
+          "aiCount": 200,
+          "tp": 195,
+          "fp": 2,
+          "tn": 556,
+          "fn": 0,
+          "aiRecall": 0.975,
+          "humanRecognition": 0.9267,
+          "explicitFpr": 0.0033,
+          "fprWilsonCi95": [
+            0.0009,
+            0.0121
+          ],
+          "coverage": 0.9413,
+          "selectiveAccuracy": 0.9973
+        },
+        "combinedDev": {
+          "total": 1369,
+          "humanCount": 883,
+          "aiCount": 486,
+          "tp": 416,
+          "fp": 2,
+          "tn": 777,
+          "fn": 4,
+          "aiRecall": 0.856,
+          "humanRecognition": 0.88,
+          "explicitFpr": 0.0023,
+          "fprWilsonCi95": [
+            0.0006,
+            0.0082
+          ],
+          "coverage": 0.8758,
+          "selectiveAccuracy": 0.995
+        }
+      },
+      "C5_thrH50_thrAi9769_winMin50": {
+        "thrHuman": 0.5,
+        "thrAi": 0.9769,
+        "requireMinWindow": 0.5,
+        "calFit": {
+          "total": 571,
+          "humanCount": 262,
+          "aiCount": 309,
+          "tp": 245,
+          "fp": 0,
+          "tn": 201,
+          "fn": 2,
+          "aiRecall": 0.7929,
+          "humanRecognition": 0.7672,
+          "explicitFpr": 0.0,
+          "fprWilsonCi95": [
+            0.0,
+            0.0145
+          ],
+          "coverage": 0.7846,
+          "selectiveAccuracy": 0.9955
+        },
+        "devEval": {
+          "total": 569,
+          "humanCount": 283,
+          "aiCount": 286,
+          "tp": 244,
+          "fp": 0,
+          "tn": 228,
+          "fn": 4,
+          "aiRecall": 0.8531,
+          "humanRecognition": 0.8057,
+          "explicitFpr": 0.0,
+          "fprWilsonCi95": [
+            0.0,
+            0.0134
+          ],
+          "coverage": 0.8366,
+          "selectiveAccuracy": 0.9916
+        },
+        "safetyDev": {
+          "total": 800,
+          "humanCount": 600,
+          "aiCount": 200,
+          "tp": 197,
+          "fp": 2,
+          "tn": 569,
+          "fn": 0,
+          "aiRecall": 0.985,
+          "humanRecognition": 0.9483,
+          "explicitFpr": 0.0033,
+          "fprWilsonCi95": [
+            0.0009,
+            0.0121
+          ],
+          "coverage": 0.96,
+          "selectiveAccuracy": 0.9974
+        },
+        "combinedDev": {
+          "total": 1369,
+          "humanCount": 883,
+          "aiCount": 486,
+          "tp": 441,
+          "fp": 2,
+          "tn": 797,
+          "fn": 4,
+          "aiRecall": 0.9074,
+          "humanRecognition": 0.9026,
+          "explicitFpr": 0.0023,
+          "fprWilsonCi95": [
+            0.0006,
+            0.0082
+          ],
+          "coverage": 0.9087,
+          "selectiveAccuracy": 0.9952
+        }
+      },
+      "C6_thrH50_thrAi9700_winMin50": {
+        "thrHuman": 0.5,
+        "thrAi": 0.97,
+        "requireMinWindow": 0.5,
+        "calFit": {
+          "total": 571,
+          "humanCount": 262,
+          "aiCount": 309,
+          "tp": 250,
+          "fp": 1,
+          "tn": 201,
+          "fn": 2,
+          "aiRecall": 0.8091,
+          "humanRecognition": 0.7672,
+          "explicitFpr": 0.0038,
+          "fprWilsonCi95": [
+            0.0007,
+            0.0213
+          ],
+          "coverage": 0.7951,
+          "selectiveAccuracy": 0.9934
+        },
+        "devEval": {
+          "total": 569,
+          "humanCount": 283,
+          "aiCount": 286,
+          "tp": 249,
+          "fp": 0,
+          "tn": 228,
+          "fn": 4,
+          "aiRecall": 0.8706,
+          "humanRecognition": 0.8057,
+          "explicitFpr": 0.0,
+          "fprWilsonCi95": [
+            0.0,
+            0.0134
+          ],
+          "coverage": 0.8453,
+          "selectiveAccuracy": 0.9917
+        },
+        "safetyDev": {
+          "total": 800,
+          "humanCount": 600,
+          "aiCount": 200,
+          "tp": 198,
+          "fp": 2,
+          "tn": 569,
+          "fn": 0,
+          "aiRecall": 0.99,
+          "humanRecognition": 0.9483,
+          "explicitFpr": 0.0033,
+          "fprWilsonCi95": [
+            0.0009,
+            0.0121
+          ],
+          "coverage": 0.9613,
+          "selectiveAccuracy": 0.9974
+        },
+        "combinedDev": {
+          "total": 1369,
+          "humanCount": 883,
+          "aiCount": 486,
+          "tp": 447,
+          "fp": 2,
+          "tn": 797,
+          "fn": 4,
+          "aiRecall": 0.9198,
+          "humanRecognition": 0.9026,
+          "explicitFpr": 0.0023,
+          "fprWilsonCi95": [
+            0.0006,
+            0.0082
+          ],
+          "coverage": 0.9131,
+          "selectiveAccuracy": 0.9952
+        }
+      }
+    }
+  },
+  "passageHighlightingSafety": {
+    "mixedControlsCount": 54,
+    "pureHumanDocsTested": 200,
+    "sweep": [
+      {
+        "thrPassageHuman": 0.6022,
+        "thrPassageAi": 0.9117,
+        "documentsEvaluated": 54,
+        "passagePrecision": 0.8573,
+        "passageRecall": 0.8355,
+        "passageF1": 0.8463,
+        "meanBoundaryIoU": 0.6799,
+        "falseHumanHighlightRate": 0.194,
+        "falseHumanHighlightChars": 6330,
+        "totalHumanCharsInMixed": 32634,
+        "heterogeneousRate": 0.2778,
+        "pureHumanDocsHighlighted": 5,
+        "pureHumanDocHighlightRate": 0.025,
+        "losslessFailures": 0
+      },
+      {
+        "thrPassageHuman": 0.5,
+        "thrPassageAi": 0.95,
+        "documentsEvaluated": 54,
+        "passagePrecision": 0.8752,
+        "passageRecall": 0.784,
+        "passageF1": 0.8271,
+        "meanBoundaryIoU": 0.6299,
+        "falseHumanHighlightRate": 0.1559,
+        "falseHumanHighlightChars": 5088,
+        "totalHumanCharsInMixed": 32634,
+        "heterogeneousRate": 0.2778,
+        "pureHumanDocsHighlighted": 2,
+        "pureHumanDocHighlightRate": 0.01,
+        "losslessFailures": 0
+      },
+      {
+        "thrPassageHuman": 0.5,
+        "thrPassageAi": 0.97,
+        "documentsEvaluated": 54,
+        "passagePrecision": 0.8934,
+        "passageRecall": 0.683,
+        "passageF1": 0.7742,
+        "meanBoundaryIoU": 0.5475,
+        "falseHumanHighlightRate": 0.1136,
+        "falseHumanHighlightChars": 3707,
+        "totalHumanCharsInMixed": 32634,
+        "heterogeneousRate": 0.2778,
+        "pureHumanDocsHighlighted": 1,
+        "pureHumanDocHighlightRate": 0.005,
+        "losslessFailures": 0
+      },
+      {
+        "thrPassageHuman": 0.5,
+        "thrPassageAi": 0.9769,
+        "documentsEvaluated": 54,
+        "passagePrecision": 0.8971,
+        "passageRecall": 0.6209,
+        "passageF1": 0.7339,
+        "meanBoundaryIoU": 0.5028,
+        "falseHumanHighlightRate": 0.0993,
+        "falseHumanHighlightChars": 3240,
+        "totalHumanCharsInMixed": 32634,
+        "heterogeneousRate": 0.2593,
+        "pureHumanDocsHighlighted": 1,
+        "pureHumanDocHighlightRate": 0.005,
+        "losslessFailures": 0
+      },
+      {
+        "thrPassageHuman": 0.5,
+        "thrPassageAi": 0.985,
+        "documentsEvaluated": 54,
+        "passagePrecision": 0.9256,
+        "passageRecall": 0.4591,
+        "passageF1": 0.6137,
+        "meanBoundaryIoU": 0.3632,
+        "falseHumanHighlightRate": 0.0514,
+        "falseHumanHighlightChars": 1676,
+        "totalHumanCharsInMixed": 32634,
+        "heterogeneousRate": 0.2222,
+        "pureHumanDocsHighlighted": 1,
+        "pureHumanDocHighlightRate": 0.005,
+        "losslessFailures": 0
+      },
+      {
+        "thrPassageHuman": 0.5,
+        "thrPassageAi": 0.99,
+        "documentsEvaluated": 54,
+        "passagePrecision": 0.9847,
+        "passageRecall": 0.2271,
+        "passageF1": 0.3691,
+        "meanBoundaryIoU": 0.1797,
+        "falseHumanHighlightRate": 0.0049,
+        "falseHumanHighlightChars": 160,
+        "totalHumanCharsInMixed": 32634,
+        "heterogeneousRate": 0.1667,
+        "pureHumanDocsHighlighted": 0,
+        "pureHumanDocHighlightRate": 0.0,
+        "losslessFailures": 0
+      }
+    ]
+  }
+}

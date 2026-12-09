@@ -1,0 +1,36 @@
+{
+  "sourceCheckpointSha256": "aa1d575bf2412ffb3c2369514fb0ab6a78715f8eac82de5f1ad89e9bea873e90",
+  "hadUnmergedLora": true,
+  "mergedVsUnmergedMaxLogitDiff": 5.78e-06,
+  "id2label": {
+    "0": "Human",
+    "1": "AI"
+  },
+  "artifacts": {
+    "model_fp32.onnx": {
+      "bytes": 498857067,
+      "mib": 475.75,
+      "sha256": "4a7a2306e5c10c4e23b18f8828dff17f025c324591bfc153cbe367cc3c41f38d"
+    },
+    "model_int8.onnx": {
+      "bytes": 125487506,
+      "mib": 119.67,
+      "sha256": "89d65df4c6707ebead24da3f92e994af25b77fcdf3ad2153a192d7d261d0bb6c"
+    },
+    "config.json": {
+      "bytes": 920,
+      "mib": 0.0,
+      "sha256": "f059f865ae3911177b31aa2f5a1ed17af1e64160c09b37b67b22395c33bcf132"
+    },
+    "tokenizer.json": {
+      "bytes": 3558896,
+      "mib": 3.39,
+      "sha256": "ebea7a057f31d0c355148f865d22538337d0209d3abf1b21a0336879bf927308"
+    },
+    "tokenizer_config.json": {
+      "bytes": 645,
+      "mib": 0.0,
+      "sha256": "89b8001f64e7faf45992ba43ea6e9f8d10744170b179216b0bdadb3722ab7ec4"
+    }
+  }
+}

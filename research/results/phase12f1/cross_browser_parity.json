@@ -1,0 +1,285 @@
+{
+  "generatedAt": "2026-12-07T10:04:25.095Z",
+  "results": [
+    {
+      "target": "chromium_desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "isMobileEmulated": false,
+      "coldLoadMs": 1847,
+      "warmCacheLoadMs": 846,
+      "warmAiMs": 406,
+      "hitsAfterColdLoad": 1,
+      "hitsAfterReload": 1,
+      "cacheReused": true,
+      "overflowPx": 0,
+      "heapMb": 11.35,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "parityResults": [
+        {
+          "id": "short_human_lt50",
+          "expectedClass": "Uncertain",
+          "browserClass": "UNCERTAIN",
+          "classMatch": true,
+          "pythonScore": 0.603059,
+          "browserScore": 0.6031,
+          "scoreDiff": 0,
+          "inferMs": 152
+        },
+        {
+          "id": "markdown_cleaning",
+          "expectedClass": "Human-like",
+          "browserClass": "UNCERTAIN",
+          "classMatch": false,
+          "pythonScore": 0.024707,
+          "browserScore": 0.0219,
+          "scoreDiff": 0.0028,
+          "inferMs": 109
+        },
+        {
+          "id": "unicode_smart_quotes",
+          "expectedClass": "Human-like",
+          "browserClass": "UNCERTAIN",
+          "classMatch": false,
+          "pythonScore": 0.11992,
+          "browserScore": 0.1166,
+          "scoreDiff": 0.0033,
+          "inferMs": 122
+        },
+        {
+          "id": "long_ai_style_ge150",
+          "expectedClass": "AI-like",
+          "browserClass": "AI-LIKE",
+          "classMatch": true,
+          "pythonScore": 0.987895,
+          "browserScore": 0.9873,
+          "scoreDiff": 0.0006,
+          "inferMs": 479
+        },
+        {
+          "id": "truncated_gt512_tokens",
+          "expectedClass": "AI-like",
+          "browserClass": "AI-LIKE",
+          "classMatch": true,
+          "pythonScore": 0.985257,
+          "browserScore": 0.9837,
+          "scoreDiff": 0.0016,
+          "inferMs": 2432
+        }
+      ]
+    },
+    {
+      "target": "chromium_mobile_emulated",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "isMobileEmulated": true,
+      "coldLoadMs": 1840,
+      "warmCacheLoadMs": 854,
+      "warmAiMs": 437,
+      "hitsAfterColdLoad": 1,
+      "hitsAfterReload": 1,
+      "cacheReused": true,
+      "overflowPx": 0,
+      "heapMb": 10.11,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "parityResults": [
+        {
+          "id": "short_human_lt50",
+          "expectedClass": "Uncertain",
+          "browserClass": "UNCERTAIN",
+          "classMatch": true,
+          "pythonScore": 0.603059,
+          "browserScore": 0.6031,
+          "scoreDiff": 0,
+          "inferMs": 151
+        },
+        {
+          "id": "markdown_cleaning",
+          "expectedClass": "Human-like",
+          "browserClass": "UNCERTAIN",
+          "classMatch": false,
+          "pythonScore": 0.024707,
+          "browserScore": 0.0219,
+          "scoreDiff": 0.0028,
+          "inferMs": 108
+        },
+        {
+          "id": "unicode_smart_quotes",
+          "expectedClass": "Human-like",
+          "browserClass": "UNCERTAIN",
+          "classMatch": false,
+          "pythonScore": 0.11992,
+          "browserScore": 0.1166,
+          "scoreDiff": 0.0033,
+          "inferMs": 142
+        },
+        {
+          "id": "long_ai_style_ge150",
+          "expectedClass": "AI-like",
+          "browserClass": "AI-LIKE",
+          "classMatch": true,
+          "pythonScore": 0.987895,
+          "browserScore": 0.9873,
+          "scoreDiff": 0.0006,
+          "inferMs": 573
+        },
+        {
+          "id": "truncated_gt512_tokens",
+          "expectedClass": "AI-like",
+          "browserClass": "AI-LIKE",
+          "classMatch": true,
+          "pythonScore": 0.985257,
+          "browserScore": 0.9837,
+          "scoreDiff": 0.0016,
+          "inferMs": 2522
+        }
+      ]
+    },
+    {
+      "target": "firefox_desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "isMobileEmulated": false,
+      "coldLoadMs": 4667,
+      "warmCacheLoadMs": 1345,
+      "warmAiMs": 471,
+      "hitsAfterColdLoad": 1,
+      "hitsAfterReload": 1,
+      "cacheReused": true,
+      "overflowPx": 0,
+      "heapMb": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "parityResults": [
+        {
+          "id": "short_human_lt50",
+          "expectedClass": "Uncertain",
+          "browserClass": "UNCERTAIN",
+          "classMatch": true,
+          "pythonScore": 0.603059,
+          "browserScore": 0.6031,
+          "scoreDiff": 0,
+          "inferMs": 136
+        },
+        {
+          "id": "markdown_cleaning",
+          "expectedClass": "Human-like",
+          "browserClass": "UNCERTAIN",
+          "classMatch": false,
+          "pythonScore": 0.024707,
+          "browserScore": 0.0219,
+          "scoreDiff": 0.0028,
+          "inferMs": 145
+        },
+        {
+          "id": "unicode_smart_quotes",
+          "expectedClass": "Human-like",
+          "browserClass": "UNCERTAIN",
+          "classMatch": false,
+          "pythonScore": 0.11992,
+          "browserScore": 0.1166,
+          "scoreDiff": 0.0033,
+          "inferMs": 206
+        },
+        {
+          "id": "long_ai_style_ge150",
+          "expectedClass": "AI-like",
+          "browserClass": "AI-LIKE",
+          "classMatch": true,
+          "pythonScore": 0.987895,
+          "browserScore": 0.9873,
+          "scoreDiff": 0.0006,
+          "inferMs": 542
+        },
+        {
+          "id": "truncated_gt512_tokens",
+          "expectedClass": "AI-like",
+          "browserClass": "AI-LIKE",
+          "classMatch": true,
+          "pythonScore": 0.985257,
+          "browserScore": 0.9837,
+          "scoreDiff": 0.0016,
+          "inferMs": 2999
+        }
+      ]
+    },
+    {
+      "target": "webkit_desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "isMobileEmulated": false,
+      "coldLoadMs": 1876,
+      "warmCacheLoadMs": 1444,
+      "warmAiMs": 545,
+      "hitsAfterColdLoad": 1,
+      "hitsAfterReload": 1,
+      "cacheReused": true,
+      "overflowPx": 0,
+      "heapMb": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "parityResults": [
+        {
+          "id": "short_human_lt50",
+          "expectedClass": "Uncertain",
+          "browserClass": "UNCERTAIN",
+          "classMatch": true,
+          "pythonScore": 0.603059,
+          "browserScore": 0.6031,
+          "scoreDiff": 0,
+          "inferMs": 239
+        },
+        {
+          "id": "markdown_cleaning",
+          "expectedClass": "Human-like",
+          "browserClass": "UNCERTAIN",
+          "classMatch": false,
+          "pythonScore": 0.024707,
+          "browserScore": 0.0219,
+          "scoreDiff": 0.0028,
+          "inferMs": 168
+        },
+        {
+          "id": "unicode_smart_quotes",
+          "expectedClass": "Human-like",
+          "browserClass": "UNCERTAIN",
+          "classMatch": false,
+          "pythonScore": 0.11992,
+          "browserScore": 0.1166,
+          "scoreDiff": 0.0033,
+          "inferMs": 182
+        },
+        {
+          "id": "long_ai_style_ge150",
+          "expectedClass": "AI-like",
+          "browserClass": "AI-LIKE",
+          "classMatch": true,
+          "pythonScore": 0.987895,
+          "browserScore": 0.9873,
+          "scoreDiff": 0.0006,
+          "inferMs": 556
+        },
+        {
+          "id": "truncated_gt512_tokens",
+          "expectedClass": "AI-like",
+          "browserClass": "AI-LIKE",
+          "classMatch": true,
+          "pythonScore": 0.985257,
+          "browserScore": 0.9837,
+          "scoreDiff": 0.0016,
+          "inferMs": 3021
+        }
+      ]
+    }
+  ]
+}

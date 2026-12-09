@@ -1,0 +1,53 @@
+{
+  "protocolVersion": "phase13e6b-doc-only-preregistered-v1",
+  "frozenAt": "2026-12-08T15:35:00Z",
+  "scope": "Document-only classification (Option B). Experimental passage localization is explicitly OUTSIDE this release scope and NOT exposed in UI or exported reports.",
+  "experimentalCandidate": {
+    "id": "T2_seed2_ONNX_INT8_doc_only",
+    "workerEntry": "src/experimental/docOnlyExperimentalWorker.ts",
+    "engineEntry": "src/experimental/docOnlyExperimentalEngine.ts",
+    "model": {
+      "artifact": "model_int8.onnx",
+      "sha256": "89d65df4c6707ebead24da3f92e994af25b77fcdf3ad2153a192d7d261d0bb6c",
+      "expectedBytes": 125487506
+    },
+    "tokenizer": {
+      "artifact": "tokenizer.json",
+      "sha256": "ebea7a057f31d0c355148f865d22538337d0209d3abf1b21a0336879bf927308"
+    },
+    "calibration": {
+      "method": "platt",
+      "plattCoef": 0.558691,
+      "plattIntercept": -0.941237,
+      "thrHumanLike": 0.6022,
+      "thrAiLike": 0.9700,
+      "scriptedDialogueThrAiLike": 0.9950,
+      "minRecommendedWords": 50
+    }
+  },
+  "plannedHoldoutComposition": {
+    "humanMin": 1200,
+    "aiMin": 500,
+    "aiAssistedDiagnosticMax": 100,
+    "requiredHumanDomains": [
+      "scripted_dialogue (>= 100)",
+      "natural_conversational (>= 100)",
+      "academic (>= 250)",
+      "professional (>= 200)",
+      "personal (>= 100)",
+      "creative_and_technical (>= 350)"
+    ],
+    "strictExclusion": "Zero overlap with release_holdout, phase12f_holdout, phase13b, phase13c_splits, phase13e_holdout, phase13e3_safety_dev, phase13e4_holdout, phase13e5_dialogue_dev"
+  },
+  "mandatoryAcceptanceCriteria": {
+    "eligibleAiRecallMin": 0.80,
+    "eligibleHumanRecognitionMin": 0.90,
+    "eligibleClassificationCoverageMin": 0.85,
+    "humanFprUpper95WilsonCiMax": 0.01,
+    "groupedFprClusterBootstrap": "2,000 resamples grouped by author_id; upper bound reported",
+    "browserTechnicalFailuresMax": 0,
+    "authoritativeRuntime": "Chromium ONNX Runtime Web WASM via DocOnlyExperimentalEngine + lexsift-model-cache-v1",
+    "crossBrowserVerification": ["chromium", "firefox", "webkit"],
+    "maxMeanWarmInferMs": 2000
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "chromium": {
+    "browser": "chromium",
+    "coldLoadMs": 1993.6,
+    "offlineLoadMs": 942.1,
+    "cacheReusedOffline": true,
+    "integrityRejected": true,
+    "meanWarmMs": 708.24,
+    "noPassageExposure": true,
+    "consoleErrorCount": 0,
+    "runs": [
+      {
+        "id": "short_human_lt50",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.8572,
+        "docWindowsRun": 1,
+        "totalMs": 138.7,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "markdown_cleaning",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.3272,
+        "docWindowsRun": 1,
+        "totalMs": 75.4,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "unicode_smart_quotes",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.9694,
+        "docWindowsRun": 1,
+        "totalMs": 111.1,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "long_ai_style_ge150",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9905,
+        "docWindowsRun": 1,
+        "totalMs": 487.5,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "truncated_gt512_tokens",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9885,
+        "docWindowsRun": 2,
+        "totalMs": 2728.5,
+        "hasPassagesKey": false
+      }
+    ]
+  },
+  "firefox": {
+    "browser": "firefox",
+    "coldLoadMs": 4424,
+    "offlineLoadMs": 1088,
+    "cacheReusedOffline": true,
+    "integrityRejected": true,
+    "meanWarmMs": 674,
+    "noPassageExposure": true,
+    "consoleErrorCount": 0,
+    "runs": [
+      {
+        "id": "short_human_lt50",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.8572,
+        "docWindowsRun": 1,
+        "totalMs": 86,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "markdown_cleaning",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.3272,
+        "docWindowsRun": 1,
+        "totalMs": 94,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "unicode_smart_quotes",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.9694,
+        "docWindowsRun": 1,
+        "totalMs": 111,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "long_ai_style_ge150",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9905,
+        "docWindowsRun": 1,
+        "totalMs": 475,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "truncated_gt512_tokens",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9885,
+        "docWindowsRun": 2,
+        "totalMs": 2604,
+        "hasPassagesKey": false
+      }
+    ]
+  },
+  "webkit": {
+    "browser": "webkit",
+    "coldLoadMs": 2149,
+    "offlineLoadMs": 1395,
+    "cacheReusedOffline": true,
+    "integrityRejected": true,
+    "meanWarmMs": 834,
+    "noPassageExposure": true,
+    "consoleErrorCount": 0,
+    "runs": [
+      {
+        "id": "short_human_lt50",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.8572,
+        "docWindowsRun": 1,
+        "totalMs": 167,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "markdown_cleaning",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.3272,
+        "docWindowsRun": 1,
+        "totalMs": 129,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "unicode_smart_quotes",
+        "classification": "Uncertain",
+        "calibratedAiProbability": 0.9694,
+        "docWindowsRun": 1,
+        "totalMs": 142,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "long_ai_style_ge150",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9905,
+        "docWindowsRun": 1,
+        "totalMs": 601,
+        "hasPassagesKey": false
+      },
+      {
+        "id": "truncated_gt512_tokens",
+        "classification": "AI-like",
+        "calibratedAiProbability": 0.9885,
+        "docWindowsRun": 2,
+        "totalMs": 3131,
+        "hasPassagesKey": false
+      }
+    ]
+  }
+}

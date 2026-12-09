@@ -163,7 +163,7 @@ const api = {
       inferMs: Math.round((performance.now() - t0) * 100) / 100,
     };
   },
-  async runHybrid(rawText: string) {
+  async runHybrid(rawText: string, calibration?: typeof PRIMARY_CALIBRATION_CONFIG) {
     const t0 = performance.now();
     const [tokenizer, session] = await Promise.all([getTokenizer(), getSession()]);
     const cleaned = cleanTextLex013(rawText.trim());
@@ -172,6 +172,7 @@ const api = {
     const res = await runHybridDocumentInference({
       rawText,
       tokenizer,
+      ...(calibration ? { calibration } : {}),
       runWindow: async (ids) => {
         const lg = await runWindowLogits(session, ids);
         if (!firstWindowLogits) firstWindowLogits = lg;
