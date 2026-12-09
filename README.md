@@ -1,83 +1,140 @@
-# LEXSIFT (`v1.0.0-beta.5`)
+<p align="center">
+  <img src="public/assets/logo-mark.svg" alt="LEXSIFT logo" width="56" height="56" />
+</p>
 
-**Look beyond the words.** A private, zero-cost, 100% client-side document extraction and experimental AI-text analysis workspace.
+<h1 align="center">LEXSIFT</h1>
 
-- **Production**: https://lexsift.pages.dev
-- **Repository**: https://github.com/cgupta21/lexsift
+<p align="center">
+  Client-side document extraction and statistical AI-text analysis in the browser.
+</p>
+
+<p align="center">
+  <a href="https://lexsift.pages.dev/">Live App</a> ·
+  <a href="MODEL_CARD.md">Model Card</a> ·
+  <a href="PRIVACY.md">Privacy</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="https://github.com/cgupta21">Developer</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-v1.0.0--beta.6-C9A85C?style=flat-square" alt="Version v1.0.0-beta.6" />
+  <img src="https://img.shields.io/badge/license-MIT-17171A?style=flat-square" alt="License MIT" />
+  <img src="https://github.com/cgupta21/lexsift/actions/workflows/ci.yml/badge.svg" alt="CI" />
+</p>
 
 ---
 
 ## Overview
 
-LEXSIFT inspects written content locally inside your browser using Web Workers, WebAssembly (ONNX Runtime Web & Tesseract.js), and persistent Cache Storage. No document text, files, or analysis reports are ever uploaded to a backend, stored in a database, or sent to paid APIs.
+LEXSIFT extracts text from documents and images and runs calibrated AI-text likelihood estimation entirely inside your browser using Web Workers, WebAssembly (ONNX Runtime Web and Tesseract.js), and persistent Cache Storage. No uploaded files, pasted text, or analysis reports are sent to a backend server.
 
-> **Important Safeguard**: LEXSIFT estimates statistical and linguistic patterns—it cannot prove authorship, plagiarism, or academic misconduct, and does not achieve 100% accuracy.
-
----
-
-## Supported Document Formats
-
-- **Plain Text & Markdown**: `.txt`, `.md` (`5 MiB` / `500,000` characters)
-- **PDF**: `.pdf` (`20 MiB`, `pdfjs-dist@6.5.438` in Web Worker; detects scanned/image-only pages)
-- **Word Documents**: `.docx` (`20 MiB` compressed / `50 MiB` decompressed, `mammoth@1.13.1` + Central Directory ZIP-bomb pre-scan)
-- **Rich Text**: `.rtf` (`20 MiB`, safe group-depth & embedded-object skipping)
-- **Images & Scanned PDFs (Opt-In OCR)**: `.png`, `.jpg`/`.jpeg`, `.webp`, and scanned/mixed PDF pages (`20 MiB`, `4096px` / `12 MP`, max `20` OCR pages via `tesseract.js@7.0.0` English)
+> **Important**: LEXSIFT produces statistical estimates of linguistic patterns, not proof of authorship, plagiarism, or misconduct. Do not use it as the sole basis for academic penalties, employment decisions, or formal accusations.
 
 ---
 
-## Privacy, Local & Offline Operation
+## Key Features
 
-- **Zero Server Uploads**: All extraction, tokenization, neural inference, passage highlighting, and report generation execute locally in the browser.
-- **Explicit Consent & Separate Caches**:
-  - AI inference is **inactive by default** (`NOT CONNECTED`). Using experimental AI detection requires explicit user consent directly in the Detector workspace (or **Engine manager**) to download the `119.67 MiB` INT8 ONNX model (`lexsift-model-cache-v1`).
-  - Client-side OCR requires separate explicit consent to download `eng.traineddata.gz` (`10.42 MiB`) into an isolated cache (`lexsift-ocr-cache-v1`).
-- **Service Worker & Cache Lifecycle**: `public/sw.js` uses build-versioned shell caching (`lexsift-shell-v1.0.0-beta.3`) and purges obsolete shell caches while preserving `lexsift-model-cache-v1` and `lexsift-ocr-cache-v1`.
-- **Documentation**: Historical phase, research, security, and release reports are organized under `docs/phases/`, `docs/research/`, `docs/security/`, and `docs/release/`.
-- **Report Privacy Default**: Exported PDF, JSON, CSV, and TXT reports **exclude original document text by default**.
+- **100% Client-Side Execution**: Document parsing, OCR, tokenization, neural inference, and report export run locally in Web Workers.
+- **Explicit Consent & Offline Caching**: AI detection and OCR are inactive by default and only download assets after explicit user action.
+- **Calibrated Scoring & Safeguards**: Reports Human-like, Uncertain, or AI-like classifications with 4-decimal thresholds, passage-level inspection, and mandatory abstention below 50 words.
+- **Privacy-First Exports**: Exported PDF, JSON, CSV, and TXT reports exclude original document text by default.
 
 ---
 
-## Experimental AI Model, Benchmarks & Limitations
+## Supported Formats
 
-- **Model**: `fakespot-ai/roberta-base-ai-text-detection-v1` (revision `f9cdb14d1f8b105f597d80fa7b56f20c6ea0e9db`), dynamic INT8 ONNX (`119.67 MiB`, SHA-256 `b2302357b2e704b66ac5133032169d55b39cf88d068c3244388dab29b22dc051`), served from Hugging Face (`cgupta21/lexsift-roberta-onnx-int8` at immutable commit `7462f5bce6b317b8468c304069d5f302bad15b60`).
-- **Calibration & Windowing**: Phase 03B Platt scaling (`thrAiLike=0.9769`, `thrHumanLike=0.2907`) over overlapping `510`-token windows (`64`-token overlap, deduplicated `cov_logit_platt` aggregation, `MAX_DOCUMENT_WINDOWS=120`).
-- **Independent Release Holdout (`release_holdout.jsonl`, `n = 447`: `201` Human / `246` AI)**:
-  - **FPR**: **`0.0%`** (`0/201`, 95% CI `[0.0%, 1.88%]`), **Precision**: `100.0%`
-  - **Overall AI Recall**: **`59.76%`** (`[53.52%, 65.69%]`) — **`85.71%`** on documents `>= 300` words (`n = 53`), `63.46%` on `100–299` words, `32.73%` on `< 100` words
-  - **Overall Coverage**: **`64.43%`** (`288/447` classified, `159` abstained) — **`83.02%`** on `>= 300` words
-  - **AUROC / ECE**: `0.9698` / `0.0257`
-- **Realistic Document-Font OCR**: `0.0` CER / `0.0` WER / `95%` confidence in `2,407 ms` (`realistic_clean_scan.png`); degraded OCR (`< 60%` confidence) automatically abstains from AI classification.
-- **Known Limitations**: Recommended for **300+ English words**. Reliability is reduced on short text (`< 150` words), paraphrased or human-edited AI text, dialogue/short-fragment text, non-English text, and severely degraded scans.
+| Category | Formats | Limits & Engine |
+| --- | --- | --- |
+| Plain Text & Markdown | `.txt`, `.md` | `5 MiB` / `500,000` characters |
+| PDF | `.pdf` | `20 MiB`, `pdfjs-dist@6.5.438` (detects scanned pages) |
+| Word Documents | `.docx` | `20 MiB` compressed / `50 MiB` decompressed, `mammoth@1.13.1` + ZIP-bomb pre-scan |
+| Rich Text | `.rtf` | `20 MiB`, bounded group-depth & embedded-object skipping |
+| Images & Scanned PDFs | `.png`, `.jpg`, `.jpeg`, `.webp` | `20 MiB`, `4096px` / `12 MP`, up to `20` OCR pages via `tesseract.js@7.0.0` (English) |
 
 ---
 
-## Browser Compatibility
+## Architecture & Caching
 
-Verified in desktop **Chromium**, **Firefox**, and **WebKit** (`playwright`):
-- Core extraction, offline caching, multi-window WASM inference, passage highlighting, and offline PDF/JSON/CSV/TXT exports verified across all 3 engines.
-- Hardware tested: Windows desktop browsers (`1280x800` and `390x844` responsive viewports); physical mobile hardware was not tested.
+- **Inference**: `onnxruntime-web@1.31.1` (WASM) + `@huggingface/transformers@4.3.2` tokenizer inside `src/workers/inferenceWorker.ts`.
+- **Model Asset**: `fakespot-ai/roberta-base-ai-text-detection-v1` (dynamic INT8 ONNX, `119.67 MiB`, SHA-256 verified) stored in `lexsift-model-cache-v1`.
+- **OCR Asset**: `eng.traineddata.gz` (`10.42 MiB`) stored separately in `lexsift-ocr-cache-v1`.
+- **App Shell**: Service Worker (`public/sw.js`) caches static shell assets for offline use while preserving model and OCR caches.
 
 ---
 
-## Installation & Development
+## Technology Stack & Requirements
 
-Requires **Node.js `26.13.1`** (`.nvmrc`).
+- **Frontend**: React 19, TypeScript 5.8, Vite 7
+- **Runtime**: Modern desktop or mobile browser with WebAssembly, Web Workers, and Cache Storage
+- **Development**: Node.js (see `.nvmrc`) and npm
+
+---
+
+## Local Development & Build
 
 ```bash
+git clone https://github.com/cgupta21/lexsift.git
+cd lexsift
 npm ci
-npm run dev          # Local dev server
-npm run typecheck    # Strict TypeScript check
-npm run lint         # ESLint
-npm test             # Vitest unit suite (35 tests)
-npm run build        # Production build (dist/)
-npm run check:assets # Verify all dist/ files <= 25 MiB Cloudflare Pages limit
-npm run test:e2e     # Playwright E2E suite
+npm run dev
+```
+
+Verification and production build commands:
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run check:assets
+```
+
+Deploy the `dist/` output to Cloudflare Pages (configured with `public/_headers` for CSP and cache control).
+
+---
+
+## Project Structure
+
+```text
+src/
+  components/    UI panels, dialogs, navigation, and footer
+  extraction/    TXT, MD, PDF, DOCX, RTF, and OCR extractors + ZIP security
+  hooks/         Document input, browser inference, and dialog focus hooks
+  inference/     Model manifest, Cache Storage manager, calibration, and guidance
+  reporting/     PDF, JSON, CSV, TXT, and clipboard report builders
+  styles/        Global CSS theme and responsive layout
+  workers/       Dedicated extraction and ONNX inference Web Workers
 ```
 
 ---
 
-## Licensing & Attribution
+## Detection Methodology & Benchmarks
 
-- Application source code: project repository (`cgupta21/lexsift`).
-- Primary model weights & tokenizer: `fakespot-ai/roberta-base-ai-text-detection-v1` (Apache-2.0 License, Fakespot).
-- Runtime libraries: ONNX Runtime Web (MIT), Transformers.js (Apache-2.0), PDF.js (Apache-2.0), Mammoth.js (BSD-2-Clause), Tesseract.js (Apache-2.0).
+- **Windowing**: Overlapping `510`-token windows (`64`-token overlap, `MAX_DOCUMENT_WINDOWS = 120`) with `cov_logit_platt` aggregation.
+- **Thresholds**: Platt-calibrated bands (`Human-like <= 0.2907`, `Uncertain 0.2907–0.9769`, `AI-like >= 0.9769`).
+- **Independent Holdout (`release_holdout.jsonl`, `n = 447`: `201` Human / `246` AI)**:
+  - **Human FPR**: `0.0%` (`0/201`, 95% CI `[0.0%, 1.88%]`)
+  - **Precision**: `100.0%`
+  - **Overall AI Recall**: `59.76%` (`85.71%` on `>= 300` words, `n = 53`)
+  - **Overall Coverage**: `64.43%` (`288/447` classified; `83.02%` on `>= 300` words)
+  - **AUROC / ECE**: `0.9698` / `0.0257`
+
+### Known Limitations
+
+Recommended for **300+ English words**. Accuracy degrades on short inputs (`< 150` words), paraphrased or AI-assisted text, scripted dialogue, non-English text, and low-quality scans (`< 60%` OCR confidence abstains automatically). See [MODEL_CARD.md](MODEL_CARD.md) for full details.
+
+---
+
+## Privacy, Security & Contributing
+
+- **Privacy**: [PRIVACY.md](PRIVACY.md)
+- **Security**: [SECURITY.md](SECURITY.md)
+- **Contributing**: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+---
+
+## License & Acknowledgments
+
+- Application source code: [MIT License](LICENSE)
+- Third-party models and dependencies: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- Maintainer: [cgupta21](https://github.com/cgupta21)

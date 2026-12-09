@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.0-beta.6 (2026-12-09) — Results UI, Accessibility & Documentation Release
+
+Note: The production detection model (`fakespot-ai/roberta-base-ai-text-detection-v1` INT8) and calibration thresholds remain unchanged.
+
+### Improved
+- **Detection Results Action Buttons**: Enhanced `View passages`, `Export report`, and `Copy summary` in `ResultsPanel.tsx` and `global.css` with stronger visual hierarchy (gold-filled primary `Export report`, gold-outlined secondary actions), minimal inline SVG icons, smooth `180ms` hover/active transitions, `Copied` confirmation with checkmark, accessible `#report-actions-hint` explanations when actions are unavailable, and `44px` minimum mobile touch targets.
+- **Footer Documentation Links**: Added direct access to Detection methodology (`Method`), Model limitations (`Benchmarks`), Privacy (`PrivacyDialog`), and developer GitHub (`https://github.com/cgupta21`) in `Footer.tsx`.
+
+### Documentation
+- Rewrote `README.md` with accurate architecture, benchmarks, system requirements, and development instructions.
+- Added `LICENSE` (MIT), `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `THIRD_PARTY_NOTICES.md`, and `MODEL_CARD.md`.
+
 ## v1.0.0-beta.5 (2026-12-07) — TypeScript Maintenance Release
 
 ### Fixed

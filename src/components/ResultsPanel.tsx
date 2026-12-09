@@ -21,7 +21,7 @@ interface ResultsPanelProps {
 export function ResultsPanel({ input, inference }: ResultsPanelProps) {
   const [passagesOpen, setPassagesOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
-  const [copiedNotice, setCopiedNotice] = useState<string | null>(null);
+  const [copiedNotice, setCopiedNotice] = useState<'copied' | 'error' | null>(null);
 
   const isExperimental = Boolean(inference?.enabled);
   const report = isExperimental ? inference?.report : null;
@@ -105,12 +105,15 @@ export function ResultsPanel({ input, inference }: ResultsPanelProps) {
     const summary = buildClipboardSummary(payload);
     try {
       await navigator.clipboard.writeText(summary);
-      setCopiedNotice('Summary copied');
+      setCopiedNotice('copied');
       setTimeout(() => {
         setCopiedNotice(null);
       }, 2000);
     } catch {
-      setCopiedNotice('Clipboard unavailable');
+      setCopiedNotice('error');
+      setTimeout(() => {
+        setCopiedNotice(null);
+      }, 2500);
     }
   };
 
@@ -249,39 +252,130 @@ export function ResultsPanel({ input, inference }: ResultsPanelProps) {
         </div>
       </div>
 
-      <div className="report-actions">
+      <div
+        className="report-actions"
+        role="group"
+        aria-label="Detection report actions"
+        aria-describedby={!report || resolvedSpans.length === 0 ? 'report-actions-hint' : undefined}
+      >
         <button
           id="view-passages-btn"
           type="button"
+          className="report-action-btn report-action-secondary"
           disabled={!report || resolvedSpans.length === 0}
+          title={
+            !report
+              ? 'Run an analysis first to view passages'
+              : resolvedSpans.length === 0
+                ? 'No passage spans available for this result'
+                : 'Inspect passage-level evidence'
+          }
           onClick={() => {
             setPassagesOpen(true);
           }}
         >
-          View passages
+          <svg
+            className="report-action-icon"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9.5 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V5.5L9.5 2Z" />
+            <path d="M9.5 2v3.5H13" />
+            <circle cx="7.5" cy="9.5" r="1.75" />
+            <path d="m8.8 10.8 1.4 1.4" />
+          </svg>
+          <span>View passages</span>
         </button>
         <button
           id="export-report-btn"
           type="button"
+          className="report-action-btn report-action-primary"
           disabled={!report}
+          title={!report ? 'Run an analysis first to export a report' : 'Export detection report'}
           onClick={() => {
             setExportOpen(true);
           }}
         >
-          Export report
-        </button>
-        {report && (
-          <button
-            id="copy-summary-btn"
-            type="button"
-            onClick={() => {
-              void handleCopySummary();
-            }}
+          <svg
+            className="report-action-icon"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            {copiedNotice ?? 'Copy summary'}
-          </button>
-        )}
+            <path d="M8 2.5v7.5" />
+            <path d="m5 7.5 3 3 3-3" />
+            <path d="M2.5 11.5v1.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1.5" />
+          </svg>
+          <span>Export report</span>
+        </button>
+        <button
+          id="copy-summary-btn"
+          type="button"
+          className="report-action-btn report-action-secondary"
+          disabled={!report}
+          title={
+            !report
+              ? 'Run an analysis first to copy a summary'
+              : 'Copy detection summary to clipboard'
+          }
+          onClick={() => {
+            void handleCopySummary();
+          }}
+        >
+          {copiedNotice === 'copied' ? (
+            <svg
+              className="report-action-icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m3.5 8.5 3 3 6-6.5" />
+            </svg>
+          ) : (
+            <svg
+              className="report-action-icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="5" y="4.5" width="8" height="9" rx="1" />
+              <path d="M11 4.5V3.5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h1" />
+            </svg>
+          )}
+          <span>
+            {copiedNotice === 'copied'
+              ? 'Copied'
+              : copiedNotice === 'error'
+                ? 'Clipboard unavailable'
+                : 'Copy summary'}
+          </span>
+        </button>
       </div>
+
+      {(!report || resolvedSpans.length === 0) && (
+        <p id="report-actions-hint" className="small-note" style={{ marginTop: '6px' }}>
+          {!report
+            ? 'Run an analysis to enable passage inspection, report export, and summary copy.'
+            : 'Passage inspection is unavailable because no passage spans were produced for this result.'}
+        </p>
+      )}
 
       <p className="small-note">
         Estimates linguistic patterns; detection scores are not proof of authorship.

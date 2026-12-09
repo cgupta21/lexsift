@@ -448,14 +448,89 @@ textarea::placeholder {
   margin-top: 12px;
 }
 
-.report-actions button {
-  flex: 1;
-  border: 1px solid var(--line);
+.report-actions .report-action-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border-radius: 4px;
-  padding: 9px 5px;
-  font-size: 11px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.report-action-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.report-actions .report-action-primary {
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.report-actions .report-action-primary:hover:not(:disabled) {
+  background: #d6b66d;
+  border-color: #d6b66d;
+  transform: translateY(-1px);
+}
+
+.report-actions .report-action-primary:active:not(:disabled) {
+  background: #b8964b;
+  border-color: #b8964b;
+  transform: translateY(0);
+}
+
+.report-actions .report-action-secondary {
+  background: rgba(201, 168, 92, 0.06);
+  border: 1px solid rgba(201, 168, 92, 0.55);
+  color: var(--text);
+}
+
+.report-actions .report-action-secondary:hover:not(:disabled) {
+  background: rgba(201, 168, 92, 0.14);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.report-actions .report-action-secondary:active:not(:disabled) {
+  background: rgba(201, 168, 92, 0.2);
+  transform: translateY(0);
+}
+
+.report-actions .report-action-btn:disabled {
+  background: var(--surface);
+  border-color: var(--line);
   color: var(--muted);
-  opacity: 0.65;
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 560px) {
+  .report-actions {
+    flex-direction: column;
+  }
+
+  .report-actions .report-action-btn {
+    flex: none;
+    width: 100%;
+    min-height: 44px;
+  }
 }
 
 .features {

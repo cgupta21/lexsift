@@ -26,9 +26,32 @@ export function Footer({ onNavigate, onOpenPrivacy }: FooterProps) {
         Runs entirely in your browser · No document uploads · No account required · On-device AI
         analysis · Beta · v{APP_VERSION}
       </span>
-      <button type="button" id="privacy-btn" onClick={onOpenPrivacy}>
-        Privacy
-      </button>
+      <nav aria-label="Footer links" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+        <button
+          type="button"
+          className="text-btn"
+          onClick={() => {
+            onNavigate('method');
+          }}
+        >
+          Methodology
+        </button>
+        <button
+          type="button"
+          className="text-btn"
+          onClick={() => {
+            onNavigate('benchmarks');
+          }}
+        >
+          Model limitations
+        </button>
+        <button type="button" id="privacy-btn" onClick={onOpenPrivacy}>
+          Privacy
+        </button>
+        <a href="https://github.com/cgupta21" target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+      </nav>
     </footer>
   );
 }
